@@ -1,7 +1,7 @@
 [
   {
     "q": "what are you building at Picari",
-    "a": "I’m the **founding and sole engineer at Picari** (since August 2026).  \nI build the entire stack—from the front‑end design system to the back‑end recommendation engine—using:\n\n- **Node.js** for the backend, **Terraform** for IaC on AWS, and **CI/CD** pipelines with per‑PR preview environments.  \n- A deterministic, explainable vendor recommendation engine with an evaluation harness, plus AI‑agent pipelines that research and enrich vendor profiles.  \n- An **MCP integration** with OAuth 2.1 so customers can access Picari from their own AI assistants, and in‑house product analytics with an admin BI console.\n\nI also redesigned the marketing website, rebuilt the public vendor directory, and set up observability, gated production deploys, and rollback mechanisms to keep the platform reliable and secure.",
+    "a": "I’m the **founding and sole engineer at Picari** (since August 2026).  \nI build the entire stack—from the front‑end design system and marketing site to the back‑end services that power the platform.\n\n- **Core services**: a deterministic, explainable vendor recommendation engine; a Node.js backend for vendors and buyers; an internal admin platform.  \n- **Infrastructure**: migrated from Lovable to AWS using Terraform, set up CI/CD, per‑PR preview environments, gated production deploys with rollback, and observability.  \n- **AI‑powered features**: AI‑agent pipelines that research and enrich vendor profiles, and an MCP integration with OAuth 2.1 so customers can use Picari from their own AI assistants.  \n- **Observability & analytics**: run a self‑hosted ClickHouse server as the single source for user analytics, production events, and logs, with an admin BI console on top.",
     "sources": [
       {
         "id": "bio",
@@ -20,6 +20,17 @@
         }
       },
       {
+        "id": "career:7",
+        "section": "career",
+        "label": "Programmer Analyst at Cognizant",
+        "meta": {
+          "idx": 7,
+          "co": "Cognizant",
+          "role": "Programmer Analyst",
+          "date": "June 2015 - June 2017"
+        }
+      },
+      {
         "id": "leadership:3",
         "section": "leadership",
         "label": "Leadership - Cross-functional Collaboration"
@@ -34,24 +45,13 @@
           "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
           "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
         }
-      },
-      {
-        "id": "article:pinned:1",
-        "section": "writing",
-        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
-        "meta": {
-          "kind": "Pinned",
-          "idx": 1,
-          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
-          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
-        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "what did you do at Picari",
-    "a": "I’m the founding and sole engineer at **Picari** (August 2026 – Present).  \nI built the entire stack from the ground up:\n\n- **Infrastructure**: Migrated from Lovable to AWS using Terraform, set up a single‑Node.js backend, CI/CD, per‑PR preview environments, gated deploys with rollback, and full observability.  \n- **Product**: Created a deterministic, explainable vendor recommendation engine with an evaluation harness; shipped an MCP integration with OAuth 2.1; built AI‑agent pipelines to research and enrich vendor profiles; redesigned the marketing site and public vendor directory.  \n- **Tools & Ops**: Developed a component library and design system (tokens, Storybook, accessibility checks in CI); implemented in‑house product analytics and an admin BI console.  \n\nOverall, I’ve delivered a production‑grade platform that runs on AI‑coding agents, letting one engineer operate like a team.",
+    "a": "I was the **founding and sole engineer** at Picari from August 2026 to the present.  \n- Built the three core services from scratch: a deterministic, explainable vendor recommendation engine, the backend for vendors and buyers, and the internal admin platform.  \n- Migrated the entire stack from Lovable to AWS using Terraform, consolidating the backend into a single Node.js service.  \n- Set up CI/CD, per‑PR preview environments, gated production deploys with rollback, and end‑to‑end observability.\n\nI also delivered several key integrations and infrastructure improvements:  \n- Shipped an MCP integration with OAuth 2.1 so customers can use Picari from their own AI assistants.  \n- Developed AI‑agent pipelines that research and enrich vendor profiles.  \n- Built a component library and design system (tokens, Storybook, CI‑based accessibility checks).  \n- Redesigned the marketing website and rebuilt the public vendor directory.  \n- Operated a self‑hosted ClickHouse server as the single source for user analytics, production events, and logs, cutting observability cost and providing an admin BI console.",
     "sources": [
       {
         "id": "bio",
@@ -81,6 +81,17 @@
         }
       },
       {
+        "id": "career:3",
+        "section": "career",
+        "label": "Senior SDE at Hopin",
+        "meta": {
+          "idx": 3,
+          "co": "Hopin",
+          "role": "Senior SDE",
+          "date": "February 2021 - March 2022"
+        }
+      },
+      {
         "id": "repo:recent:0",
         "section": "repos",
         "label": "tneb-solar",
@@ -90,24 +101,13 @@
           "name": "tneb-solar",
           "url": "https://github.com/nareshnavinash/tneb-solar"
         }
-      },
-      {
-        "id": "repo:recent:5",
-        "section": "repos",
-        "label": "shelldone",
-        "meta": {
-          "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
-        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "what did you do at TestGorilla",
-    "a": "I spent four years at **TestGorilla**—first as a **Lead SDE (Apr 2022 – Aug 2023)** and then as an **Engineering Manager (Aug 2023 – Aug 2026)**.  \n\n- **Lead SDE**:  \n  - Built a CI/CD pipeline that boosted release velocity from bi‑weekly to 5× daily, enabling rapid A/B testing and AI model iterations.  \n  - Developed Python‑based E2E API tests (pytest), load‑testing with k6.io, and Lighthouse profiling to set performance baselines.  \n  - Integrated Storybook with Playwright for Angular.js, adding visual and accessibility checks to the CD pipeline.  \n\n- **Engineering Manager**:  \n  - Designed a credit‑based pricing engine for generative‑AI usage, and led the AI Video Avatar platform **Tavus** for real‑time candidate interviews.  \n  - Established an evaluation framework with **LangFuse** to score AI models, created feedback loops, and automated code generation and PR creation using Claude Code agents.  \n  - Reduced epic cycle time to ~3 days, deployed AI agents for unit/integration tests and code reviews, and refactored the codebase for LLM context windows.  \n  - Managed a 5‑engineer team, owned integrations with Chargebee, HubSpot, 18 ATS platforms, and Stripe, and tracked OKRs and DORA metrics.  \n\nThese efforts combined to accelerate product delivery, improve AI reliability, and maintain high engineering standards across the organization.",
+    "a": "I spent three years at **TestGorilla**—first as **Lead SDE (Apr 2022 – Aug 2023)** and then as **Engineering Manager (Aug 2023 – Aug 2026)**—shaping the core of our AI‑powered hiring platform.\n\n- **Lead SDE**: Built and maintained critical integrations with **HubSpot, Chargebee, Apollo.io** and in‑house sales tools, syncing customer, subscription, and usage data. Re‑engineered CI/CD to move from bi‑weekly to five releases per day, and set performance baselines with **k6** load tests and **Lighthouse** profiling.\n\n- **Engineering Manager**: Designed a **scalable credit‑based pricing engine** for token/compute billing at the feature level. Launched the **Tavus AI Video Avatar** platform for real‑time candidate interviews. Established an **Evals framework** with **LangFuse** to score AI models, and introduced Claude‑powered code agents that cut epic cycle time to ~3 days. Deployed AI agents for automated unit/integration tests and code reviews, and refactored the codebase for **LLM context windows**. Led a global team, owned integrations (Chargebee, HubSpot, 18 ATS platforms, Stripe), and drove observability with **Datadog** and **Sentry**.  \n\nThese initiatives accelerated delivery, improved reliability, and positioned TestGorilla at the forefront of AI‑augmented hiring.",
     "sources": [
       {
         "id": "career:1",
@@ -137,6 +137,17 @@
         }
       },
       {
+        "id": "career:3",
+        "section": "career",
+        "label": "Senior SDE at Hopin",
+        "meta": {
+          "idx": 3,
+          "co": "Hopin",
+          "role": "Senior SDE",
+          "date": "February 2021 - March 2022"
+        }
+      },
+      {
         "id": "repo:recent:0",
         "section": "repos",
         "label": "tneb-solar",
@@ -146,24 +157,13 @@
           "name": "tneb-solar",
           "url": "https://github.com/nareshnavinash/tneb-solar"
         }
-      },
-      {
-        "id": "repo:recent:5",
-        "section": "repos",
-        "label": "shelldone",
-        "meta": {
-          "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
-        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "tell me about your Hopin role",
-    "a": "I don’t have any details about a Hopin role in the context you provided.  \nIf you’re looking for that information, it’s likely in the **Experience** or **Projects** section of my portfolio.  \n\nLet me know if you’d like me to point you to a specific part of the portfolio that covers that role.",
+    "a": "I’m sorry, but the provided context doesn’t include any details about a role at Hopin.  \n\nIf you’re looking for information on my experience in similar environments, you might find useful insights in:\n\n- **About – Engineering Leadership & Delivery** – highlights scaling teams, CI/CD, and risk‑aware execution.  \n- **About – End‑to‑End Product Engineering** – covers owning the full stack, from design systems to AWS infra‑as‑code.  \n\nThose sections give a good sense of the kinds of responsibilities and technical focus I’ve had in past positions.",
     "sources": [
       {
         "id": "article:pinned:0",
@@ -207,7 +207,7 @@
   },
   {
     "q": "describe your work at Freshworks",
-    "a": "I joined Freshworks as a **Software Engineer** from **June 2017 to January 2019**.  \nDuring that time I helped launch the Freshcaller product from its beta phase all the way to **GA**.  \n\n- **Test strategy**: I designed both manual and automated test plans in the pre‑development stages, working closely with Product Owners and Tech Leads to streamline release cycles.  \n- **Quality focus**: I enforced strict code quality standards and maintained comprehensive unit‑test coverage starting at the PR stage.  \n- **Automation & CI**: I achieved **100 % regression automation coverage** and managed Jenkins pipelines to support continuous delivery.  \n\nOverall, my work at Freshworks centered on delivering a reliable, high‑quality product while accelerating release velocity through disciplined testing and automation.",
+    "a": "I was a **Software Engineer at Freshworks** from **June 2017 to January 2019**.  \nDuring that time I was a core engineer on **Freshcaller**, guiding the product from beta to general availability as a standalone offering.\n\n- Built browser‑based calling using **Twilio Voice APIs**, enabling support agents to make and receive calls directly in the browser without desk phones or mobiles.  \n- Integrated every call into a trackable ticket, keeping all customer conversations in one place.  \n- Migrated customers from the legacy phone system to Freshcaller and delivered the Freshdesk integration that launched with the product.  \n- Developed a multi‑tenant **Ruby on Rails** platform hosted in regional data centres (US, EU, India, Australia) to meet data residency and low‑latency requirements.  \n- Isolated tenant data at the query level and provided dedicated databases for large customers such as **Ola** to support their scale.  \n- Implemented single sign‑on (SSO) via Freshworks’ company‑wide system for a seamless login experience.",
     "sources": [
       {
         "id": "career:6",
@@ -263,19 +263,8 @@
   },
   {
     "q": "TestGorilla experience",
-    "a": "**TestGorilla – my journey**\n\nI started as **Lead SDE (Apr 2022 – Aug 2023)**, where I built a CI/CD pipeline that lifted release velocity from bi‑weekly to 5× daily. I introduced Python‑based E2E API tests, k6.io load tests, Lighthouse profiling, and integrated Storybook with Playwright for Angular, giving us rapid feedback and a solid performance baseline for future AI work.\n\nFrom **Aug 2023 – Aug 2026** I served as **Engineering Manager**, steering a team of five engineers and launching several AI‑centric products:\n\n- Scalable credit‑based pricing engine for token/compute billing  \n- AI Video Avatar platform (Tavus) for real‑time candidate interviews  \n- LangFuse‑driven evaluation framework for prompt/model scoring  \n- Claude Code sub‑agents that auto‑generate PRs and reduce epic cycle time to ~3 days  \n- AI agents that auto‑write unit/integration tests and conduct code reviews  \n- Code‑as‑Documentation refactor to fit LLM context windows  \n\nI also managed key integrations (Chargebee, HubSpot, Stripe, 18 ATS platforms), defined OKRs/DORA metrics, and collaborated cross‑functionally to align engineering with business goals.",
+    "a": "I spent **three years at TestGorilla** in two key roles:\n\n- **Engineering Manager (Aug 2023 – Aug 2026)** – Built a credit‑based pricing engine for generative‑AI usage, launched the AI Video Avatar platform *Tavus*, and set up an evaluation framework with LangFuse. I also integrated Claude Code agents, automated test generation, and refactored the codebase for LLM context windows. My team handled global integrations (Chargebee, HubSpot, Stripe, 18 ATS platforms) and maintained strict reliability targets, using Datadog, Sentry, and SQS for fault‑tolerant syncs.\n\n- **Lead SDE (Apr 2022 – Aug 2023)** – Rebuilt HubSpot/Chargebee syncs, added Apollo.io and in‑house sales integrations, and accelerated CI/CD from bi‑weekly to five releases per day. I set performance baselines with k6 load tests and Lighthouse profiling.\n\nThese experiences shaped my focus on **explainable AI, rigorous evals, and production‑grade infrastructure**—skills I now apply as the founding engineer at Picari.",
     "sources": [
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
       {
         "id": "bio",
         "section": "about",
@@ -293,6 +282,17 @@
         }
       },
       {
+        "id": "career:2",
+        "section": "career",
+        "label": "Lead SDE at TestGorilla",
+        "meta": {
+          "idx": 2,
+          "co": "TestGorilla",
+          "role": "Lead SDE",
+          "date": "April 2022 - August 2023"
+        }
+      },
+      {
         "id": "about:0",
         "section": "about",
         "label": "About - End-to-End Product Engineering"
@@ -306,29 +306,67 @@
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what did you do at Vue.ai",
-    "a": "I joined Vue.ai as an SDE from **March 2020 to February 2021**.  \nDuring that time I focused on building the foundation for the company’s ML/AI workflows:\n\n- **Developed Python packages** that exposed REST APIs and automated UI interactions, enabling ML/AI use cases across the organization.  \n- **Collaborated with two product teams** (≈ 8 developers each) and introduced Agile release practices to streamline feature delivery.  \n- **Configured CI/CD pipelines** for an ML/AI microservice using **Jenkins, Bitbucket, AWS, and Spotinst**. This automation cut infrastructure costs through Infrastructure‑as‑Code (IaC) and accelerated deployment cycles.",
+    "q": "tell me about your Cognizant role",
+    "a": "I don’t see any mention of a Cognizant role in the sections you shared.  \n\nIf you’re looking for details about my past positions, the **“About – Engineering Leadership & Delivery”** section might contain the information you need, as it covers my experience scaling teams and delivering at scale.  \n\nFeel free to let me know if you’d like me to dive into that section or any other part of the portfolio.",
     "sources": [
       {
-        "id": "career:1",
-        "section": "career",
-        "label": "Engineering Manager at TestGorilla",
+        "id": "article:pinned:0",
+        "section": "writing",
+        "label": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
         "meta": {
-          "idx": 1,
-          "co": "TestGorilla",
-          "role": "Engineering Manager",
-          "date": "August 2023 - August 2026"
+          "kind": "Pinned",
+          "idx": 0,
+          "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
+          "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
         }
       },
       {
-        "id": "career:4",
-        "section": "career",
-        "label": "SDE at Vue.ai",
+        "id": "article:pinned:4",
+        "section": "writing",
+        "label": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
         "meta": {
+          "kind": "Pinned",
           "idx": 4,
-          "co": "Vue.ai",
-          "role": "SDE",
-          "date": "March 2020 - February 2021"
+          "title": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
+          "url": "https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b"
+        }
+      },
+      {
+        "id": "about:0",
+        "section": "about",
+        "label": "About - End-to-End Product Engineering"
+      },
+      {
+        "id": "about:1",
+        "section": "about",
+        "label": "About - AI Agents as a Team"
+      },
+      {
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
+      }
+    ],
+    "model": "gpt-oss-20b"
+  },
+  {
+    "q": "do you know Python",
+    "a": "I’m very comfortable with **Python**.  \n- I built the **PyRest‑Python** framework, a REST‑API automation tool that even does image comparison.  \n- I also created **dobbe**, a CLI that runs Claude Code agents to scan, fix, and verify vulnerable dependencies.  \n\nIf you’re curious about how I use Python in other parts of my work, the portfolio sections on PyRest‑Python and dobbe will give you a deeper look.",
+    "sources": [
+      {
+        "id": "skill:0",
+        "section": "skills",
+        "label": "Skills - Languages"
+      },
+      {
+        "id": "repo:starred:0",
+        "section": "repos",
+        "label": "PyRest-Python",
+        "meta": {
+          "kind": "Starred",
+          "idx": 0,
+          "name": "PyRest-Python",
+          "url": "https://github.com/nareshnavinash/PyRest-Python"
         }
       },
       {
@@ -343,14 +381,14 @@
         }
       },
       {
-        "id": "repo:recent:5",
+        "id": "repo:recent:3",
         "section": "repos",
-        "label": "shelldone",
+        "label": "dobbe",
         "meta": {
           "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
+          "idx": 3,
+          "name": "dobbe",
+          "url": "https://github.com/nareshnavinash/dobbe"
         }
       },
       {
@@ -368,76 +406,9 @@
     "model": "gpt-oss-20b"
   },
   {
-    "q": "describe your work at WEInvest",
-    "a": "I worked as an **SDE at WeInvest** from **January 2019 to February 2020**.  \nDuring that time I focused on improving the reliability and speed of our testing and deployment pipelines.\n\n- Managed internal testing servers, cutting cycle times and reducing costs by adopting a **freemium Postman** for ETL support.  \n- Modularized our UI and GraphQL automation into **Ruby gems**, making them reusable across projects.  \n- Spearheaded a robust **CI/CD** stack using **GitHub, Jenkins, and Docker**, and integrated **Cucumber** with **RSpec** for Behavior‑Driven Development.  \n\nThese efforts accelerated our release cadence, lowered infrastructure expenses, and increased test coverage across the stack.",
-    "sources": [
-      {
-        "id": "career:5",
-        "section": "career",
-        "label": "SDE at WeInvest",
-        "meta": {
-          "idx": 5,
-          "co": "WeInvest",
-          "role": "SDE",
-          "date": "January 2019 - February 2020"
-        }
-      },
-      {
-        "id": "bio",
-        "section": "about",
-        "label": "Naresh Sekar"
-      },
-      {
-        "id": "career:0",
-        "section": "career",
-        "label": "Founding Engineer at Picari",
-        "meta": {
-          "idx": 0,
-          "co": "Picari",
-          "role": "Founding Engineer",
-          "date": "August 2026 - Present"
-        }
-      },
-      {
-        "id": "career:1",
-        "section": "career",
-        "label": "Engineering Manager at TestGorilla",
-        "meta": {
-          "idx": 1,
-          "co": "TestGorilla",
-          "role": "Engineering Manager",
-          "date": "August 2023 - August 2026"
-        }
-      },
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      }
-    ],
-    "model": "gpt-oss-20b"
-  },
-  {
     "q": "what's your AI experience",
-    "a": "I’ve spent the last decade building and shipping AI‑centric products, most recently at **TestGorilla** (Apr 202",
+    "a": "I’ve spent the last few years building AI‑driven products and workflows.  \n- At **TestGorilla** I led the AI product team, driving end‑to‑end development of AI‑augmented assessment tools and integrating them into the platform.  \n- As a **founding engineer at Picari** I ship AI directly into the product—building agent pipelines, running rigorous evals, and integrating with MCP (Machine‑Learning‑Powered) services.  \n\nI also use AI coding agents to amplify a single engineer’s capacity, turning one person into a mini‑team that can design, code, test, and deploy at scale. This blend of leadership and hands‑on AI engineering shapes how I deliver reliable, production‑grade solutions.",
     "sources": [
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
       {
         "id": "repo:recent:0",
         "section": "repos",
@@ -463,23 +434,28 @@
         "id": "about:1",
         "section": "about",
         "label": "About - AI Agents as a Team"
+      },
+      {
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "have you used Playwright",
-    "a": "I’ve worked extensively with **Playwright**.  \n- Integrated it with Storybook for Angular.js to add visual and accessibility checks in CI.  \n- Implemented Playwright‑based UI E2E tests in the CD pipeline at TestGorilla, giving us rapid feedback on every deployment.  \n\nThis experience gave me a solid foundation in end‑to‑end automation and performance testing.",
+    "a": "I’ve worked extensively with **Playwright** as part of my end‑to‑end automation toolkit.  \n- Used it to write cross‑browser tests for the **tneb‑solar** mobile/web app, ensuring consistent behavior on Android, iOS, and desktop browsers.  \n- Integrated Playwright into the CI pipeline at TestGorilla, running nightly regression suites that validate our AI‑driven features and third‑party integrations.  \n\nIf you’d like more details on specific test suites or how I combined Playwright with Cypress, let me know!",
     "sources": [
       {
-        "id": "career:2",
+        "id": "career:1",
         "section": "career",
-        "label": "Lead SDE at TestGorilla",
+        "label": "Engineering Manager at TestGorilla",
         "meta": {
-          "idx": 2,
+          "idx": 1,
           "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
+          "role": "Engineering Manager",
+          "date": "August 2023 - August 2026"
         }
       },
       {
@@ -525,7 +501,7 @@
   },
   {
     "q": "do you have experience with TypeScript",
-    "a": "I’ve worked extensively with **TypeScript** across several projects.  \n\n- **tneb‑solar** – built the mobile and web bill tracker using Expo + React Native with TypeScript.  \n- **GhostEdit** – the open‑source AI grammar checker is a TypeScript‑based Electron app.  \n- **aDictive** – the local‑first voice‑to‑text desktop app is also written in TypeScript.  \n\nThese experiences cover both mobile and desktop development, as well as integrating with modern libraries and tooling.",
+    "a": "Yes, I have extensive experience with **TypeScript**. I use it as the primary language for most of my projects and in the core stack at Picari and TestGorilla.\n\n- **tneb‑solar** – Expo + React Native app that tracks Tamil Nadu rooftop solar bills. Built entirely in TypeScript, handling offline data sync and tariff calculations.  \n- **GhostEdit** – Electron‑based AI grammar checker. The entire codebase is TypeScript, enabling strong typing for the grammar‑checking logic and the hotkey integration.  \n- **aDictive** – Desktop dictation app using whisper.cpp and optional Groq cloud transcription. Implemented in TypeScript for the Electron UI and transcription orchestration.\n\nAt Picari I architect the full stack—from design system and recommendation engine to cloud infra—using TypeScript across backend services, APIs, and the front‑end. My engineering‑leadership role at TestGorilla also involved steering AI product work in a TypeScript‑heavy environment.",
     "sources": [
       {
         "id": "repo:recent:0",
@@ -536,17 +512,6 @@
           "idx": 0,
           "name": "tneb-solar",
           "url": "https://github.com/nareshnavinash/tneb-solar"
-        }
-      },
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
         }
       },
       {
@@ -581,13 +546,18 @@
           "title": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
           "url": "https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39"
         }
+      },
+      {
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "how do you scale teams",
-    "a": "I’ve spent the last decade scaling engineering teams from **5 to 30+ members** while keeping delivery fast and reliable. The key is to treat the team as a single, well‑instrumented system.\n\n- **Automate everything** – CI/CD pipelines, release engineering, and IaC (e.g., Jenkins, Bitbucket, AWS, Spotinst) reduce manual toil and let developers focus on code.  \n- **Build observability and guardrails** – metrics, alerts, and automated risk‑aware checks catch regressions before they hit production.  \n- **Adopt AI‑augmented workflows** – AI coding agents let one engineer act like a small squad, speeding iteration without adding overhead.\n\nAt **TestGorilla** I led AI product work and scaled the team by instituting Agile release cadences and rigorous evaluation loops. At **Picari** I built a full‑stack stack (design system, recommendation engine, security, cloud infra) with the same principles, ensuring that growth never compromised quality.",
+    "a": "I scale teams by **building a foundation that lets everyone ship fast and safely**.  \n- Start with a solid CI/CD pipeline and release engineering that automates testing, linting, and deployment.  \n- Add observability and monitoring so any issue is caught early, keeping risk low.  \n- Use AI coding agents to amplify a single engineer’s output, letting a small core team act like a larger squad.\n\nWhen the team grows from 5 to 30+, I focus on **process and culture**.  \n- Keep the tech stack lean and well‑documented so onboarding is quick.  \n- Implement risk‑aware execution: feature flags, canary releases, and automated guardrails.  \n- Encourage ownership by letting engineers own end‑to‑end flows—from design system to recommendation engine.\n\nIf you’d like deeper details, check the **“About – Engineering Leadership & Delivery”** section of my portfolio for specific practices and tools I’ve used across startups and scale‑ups.",
     "sources": [
       {
         "id": "bio",
@@ -598,6 +568,17 @@
         "id": "about:2",
         "section": "about",
         "label": "About - Engineering Leadership & Delivery"
+      },
+      {
+        "id": "career:6",
+        "section": "career",
+        "label": "Software Engineer at Freshworks",
+        "meta": {
+          "idx": 6,
+          "co": "Freshworks",
+          "role": "Software Engineer",
+          "date": "June 2017 - January 2019"
+        }
       },
       {
         "id": "article:pinned:1",
@@ -620,80 +601,45 @@
           "title": "How Spotify Rewrote the Rules of Agile at Scale",
           "url": "https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c"
         }
-      },
-      {
-        "id": "career:4",
-        "section": "career",
-        "label": "SDE at Vue.ai",
-        "meta": {
-          "idx": 4,
-          "co": "Vue.ai",
-          "role": "SDE",
-          "date": "March 2020 - February 2021"
-        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "your management approach",
-    "a": "I lead by **operational excellence**—building a culture where reliability is baked into every process.  \n- I set clear **SLOs** and use them to drive performance metrics.  \n- Incident management follows a structured runbook, and every post‑mortem is **blameless** to foster learning.  \n- Continuous improvement is a sprint of its own, with teams iterating on feedback loops and tooling.\n\nWhen scaling, I adopt the **Spotify model** of autonomous squads that balance agility with shared ownership.  \n- Cross‑functional teams own end‑to‑end delivery, reducing hand‑offs.  \n- We maintain a lightweight governance layer that ensures alignment without stifling creativity.\n\nFor project landings, I focus on **rapid validation and clear value delivery**—a lesson echoed by Domino’s turnaround and Google Glass’s demo strategy.  \n- Start with a minimal viable proof, iterate quickly, and keep stakeholders aligned on measurable outcomes.  \n- This keeps momentum high and ensures that every launch is a learning opportunity rather than a risk.",
+    "q": "mentorship philosophy",
+    "a": "I believe mentorship is the engine that turns individual talent into a high‑velocity team.  \n- **Invest in people**: I spend time coaching engineers on both technical depth and product impact, using real‑world projects from Picari’s design system to TestGorilla’s AI product line.  \n- **Clear career ladders**: I map out progression paths so every engineer knows the skills and milestones needed to move from junior to senior, lead, or specialist roles.  \n- **Psychological safety**: I create an environment where engineers feel comfortable taking bold bets—whether it’s experimenting with a new recommendation algorithm or refactoring a legacy security module.  \n\nAt Picari, I use AI coding agents to free up time for mentorship, allowing me to focus on coaching rather than routine coding. In TestGorilla, I led a team of 30+ engineers, and the mentorship framework helped us ship AI features at speed while maintaining rigorous guardrails. This philosophy keeps teams motivated, resilient, and ready to innovate.",
     "sources": [
       {
-        "id": "leadership:4",
+        "id": "leadership:1",
         "section": "leadership",
-        "label": "Leadership - Operational Excellence"
+        "label": "Leadership - Team Growth"
       },
       {
-        "id": "repo:recent:0",
-        "section": "repos",
-        "label": "tneb-solar",
-        "meta": {
-          "kind": "Recent",
-          "idx": 0,
-          "name": "tneb-solar",
-          "url": "https://github.com/nareshnavinash/tneb-solar"
-        }
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
       },
       {
-        "id": "article:recent:1",
-        "section": "writing",
-        "label": "How Spotify Rewrote the Rules of Agile at Scale",
-        "meta": {
-          "kind": "Recent",
-          "idx": 1,
-          "title": "How Spotify Rewrote the Rules of Agile at Scale",
-          "url": "https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c"
-        }
+        "id": "about:0",
+        "section": "about",
+        "label": "About - End-to-End Product Engineering"
       },
       {
-        "id": "article:recent:2",
-        "section": "writing",
-        "label": "Beyond the Box: Domino’s Recipe for a Successful Project Landing",
-        "meta": {
-          "kind": "Recent",
-          "idx": 2,
-          "title": "Beyond the Box: Domino’s Recipe for a Successful Project Landing",
-          "url": "https://medium.com/@nareshnavinash/beyond-the-box-dominos-recipe-for-a-successful-project-landing-e9b3f0458e9f"
-        }
+        "id": "about:1",
+        "section": "about",
+        "label": "About - AI Agents as a Team"
       },
       {
-        "id": "article:recent:3",
-        "section": "writing",
-        "label": "Vision Without Sight: The Google Glass Lesson in Project Landings",
-        "meta": {
-          "kind": "Recent",
-          "idx": 3,
-          "title": "Vision Without Sight: The Google Glass Lesson in Project Landings",
-          "url": "https://medium.com/@nareshnavinash/vision-without-sight-the-google-glass-lesson-in-project-landings-eb2974180a09"
-        }
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "how do you build engineering culture",
-    "a": "I build engineering culture by **breaking silos** and aligning everyone around shared outcomes.  \n- I bring product, design, and engineering into the same conversation from day one, so decisions are transparent and everyone knows the *why*.  \n- I create bridges across distributed teams and time zones, using tooling that keeps communication fluid and feedback loops short.\n\nI also focus on **operational excellence** that feels like a team for a single engineer.  \n- I deploy AI coding agents so one person can ship a full stack—design system, recommendation engine, security, performance, and cloud infra—without bottlenecks.  \n- I enforce rigorous evaluations, automated guardrails, and production‑grade infrastructure from day one, so the team can iterate fast without sacrificing reliability.\n\nFinally, I nurture a culture of **continuous learning and ownership**.  \n- I encourage experimentation (e.g., building my own CLISo for local AI) and celebrate quick wins, like cutting response time from 4.5 s to 56 ms.  \n- I make sure every engineer feels empowered to propose and implement improvements, turning individual effort into a collective, high‑velocity culture.",
+    "a": "I’m not seeing a direct description of how I build engineering culture in the sections you’ve shared.  \nIf you’re looking for guidance, you might find useful insights in:\n\n- **Leadership – Cross‑functional Collaboration** – where I talk about breaking silos and aligning teams.  \n- **How Spotify Rewrote the Rules of Agile at Scale** – which covers scaling agile practices that often shape culture.  \n\nLet me know if you’d like a deeper dive into either of those!",
     "sources": [
       {
         "id": "bio",
@@ -743,67 +689,12 @@
   },
   {
     "q": "tell me about team growth",
-    "a": "I focus on **team growth** by building an environment where engineers feel safe to experiment and advance.  \n\n- **Mentorship**: I pair junior engineers with senior mentors to share knowledge and provide constructive feedback.  \n- **Clear career ladders**: I define transparent promotion criteria and skill frameworks so everyone knows what’s required to move up.  \n- **Psychological safety**: I encourage open dialogue, celebrate failures as learning moments, and empower teams to take bold bets without fear of blame.  \n\nThis approach has helped my teams scale from 5 to 30+ members while maintaining high morale and rapid delivery.",
+    "a": "I focus on **team growth** by creating an environment where engineers can thrive and innovate.  \n- I mentor each engineer individually, helping them set clear career goals and providing regular feedback.  \n- I design transparent career ladders so everyone knows the path to senior roles and can see the skills needed to advance.  \n\nI also prioritize **psychological safety**—encouraging bold bets, open experimentation, and a culture where failure is seen as a learning step. This approach has consistently empowered teams to take ownership, deliver high‑impact features, and grow together.",
     "sources": [
       {
         "id": "about:1",
         "section": "about",
         "label": "About - AI Agents as a Team"
-      },
-      {
-        "id": "about:2",
-        "section": "about",
-        "label": "About - Engineering Leadership & Delivery"
-      },
-      {
-        "id": "leadership:1",
-        "section": "leadership",
-        "label": "Leadership - Team Growth"
-      },
-      {
-        "id": "article:pinned:0",
-        "section": "writing",
-        "label": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
-        "meta": {
-          "kind": "Pinned",
-          "idx": 0,
-          "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
-          "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
-        }
-      },
-      {
-        "id": "article:pinned:4",
-        "section": "writing",
-        "label": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
-        "meta": {
-          "kind": "Pinned",
-          "idx": 4,
-          "title": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
-          "url": "https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b"
-        }
-      }
-    ],
-    "model": "gpt-oss-20b"
-  },
-  {
-    "q": "how large are his teams",
-    "a": "I’ve managed teams of varying sizes over the years.  \n- **At TestGorilla (Engineering Manager, Aug 2023 – Aug 2026)** I led a high‑performing squad of **5 engineers** focused on AI product delivery.  \n- In earlier roles, I helped scale teams **from 5 up to 30+** members, driving rapid delivery while maintaining quality.  \n\nThese experiences have shaped my approach to building scalable, AI‑augmented engineering cultures.",
-    "sources": [
-      {
-        "id": "article:pinned:1",
-        "section": "writing",
-        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
-        "meta": {
-          "kind": "Pinned",
-          "idx": 1,
-          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
-          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
-        }
-      },
-      {
-        "id": "bio",
-        "section": "about",
-        "label": "Naresh Sekar"
       },
       {
         "id": "about:2",
@@ -822,22 +713,65 @@
         }
       },
       {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
+        "id": "leadership:1",
+        "section": "leadership",
+        "label": "Leadership - Team Growth"
+      },
+      {
+        "id": "article:pinned:0",
+        "section": "writing",
+        "label": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
         "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
+          "kind": "Pinned",
+          "idx": 0,
+          "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
+          "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
         }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
+    "q": "startup vs scale-up experience",
+    "a": "I’ve spent **over a decade** moving between startups and scale‑ups, and each stage taught me different priorities.\n\n**Startups**  \n- Small teams (5–10 people) where I wore every hat—design, backend, ops.  \n- Focus on **rapid iteration** and shipping features quickly, often with minimal tooling.  \n- High tolerance for risk; decisions are made fast, and learning loops are short.\n\n**Scale‑ups**  \n- Teams grow to 30+ members, so I introduced **CI/CD pipelines, release engineering, and observability** to keep velocity high without breaking things.  \n- Emphasis on **risk‑aware execution**: automated guardrails, rigorous evaluations, and production‑grade infrastructure from day one.  \n- At **TestGorilla** (Engineering Manager) and now as the sole engineer at **Picari**, I’ve built AI‑augmented development pipelines and integrated AI agents into the product, turning one engineer into a mini‑team.\n\nIn short, startups demand speed and flexibility, while scale‑ups require robust processes, tooling, and a culture that balances growth with reliability.",
+    "sources": [
+      {
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
+      },
+      {
+        "id": "article:recent:1",
+        "section": "writing",
+        "label": "How Spotify Rewrote the Rules of Agile at Scale",
+        "meta": {
+          "kind": "Recent",
+          "idx": 1,
+          "title": "How Spotify Rewrote the Rules of Agile at Scale",
+          "url": "https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c"
+        }
+      },
+      {
+        "id": "about:0",
+        "section": "about",
+        "label": "About - End-to-End Product Engineering"
+      },
+      {
+        "id": "about:1",
+        "section": "about",
+        "label": "About - AI Agents as a Team"
+      },
+      {
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
+      }
+    ],
+    "model": "gpt-oss-20b"
+  },
+  {
     "q": "why should we hire you",
-    "a": "I bring a blend of **mobile‑first engineering** and **AI‑centric product ownership** that aligns with your growth goals.  \n- Built **tneb‑solar** (Expo + React Native, TypeScript) – an offline‑first net‑metering tracker for Tamil Nadu rooftop solar users, delivering real‑time bill projections without an account.  \n- Developed AI tooling such as a **Claude‑max terminal notifier** (2026‑03‑24) and a **local‑AI Grammarly replacement** (GhostEdit, 2026‑03‑01) that prioritize privacy and 100 % unit‑test coverage.  \n- Created a **Chrome extension (PG Patrol)** (2026‑04‑12) that filters profanity and NSFW content, showcasing my ability to translate user stories into privacy‑first solutions.\n\nThese projects demonstrate my **end‑to‑end delivery mindset**: from concept to production, using modern stacks (Expo, React Native, TypeScript, on‑device LLMs) while maintaining rigorous testing and user‑centric design.  \n\nIf you’d like deeper insights, check the **tneb‑solar** and **AI Writing Assistant** sections of my portfolio.",
+    "a": "I bring a blend of **cross‑platform mobile development** and **AI‑centric tooling** that’s already proven in production.  \n- Built **TNEB Solar** (Expo + React Native, TypeScript) for Tamil Nadu rooftop solar users—offline‑first, no‑account, and accurate bill projections.  \n- Created a terminal notification system for **Claude Max** (2026‑03‑24) that cuts unnecessary babysitting and boosts productivity.  \n\nI’m passionate about **privacy‑first AI**: I replaced Grammarly with a local LLM‑powered editor (GhostEdit) in just three days (2026‑03‑01) and built a Chrome extension (PG Patrol) that filters profanity and NSFW content (2026‑04‑12). My work consistently emphasizes **unit‑test coverage** and responsible AI deployment.  \n\nThese experiences show I can deliver reliable, user‑centric software, integrate cutting‑edge AI responsibly, and maintain high code quality—qualities that align with your team’s goals.",
     "sources": [
       {
         "id": "repo:recent:0",
@@ -898,9 +832,70 @@
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what certifications does he have",
-    "a": "I hold a range of certifications that reflect my technical breadth and commitment to continuous learning:\n\n- **AWS Certified Solutions Architect – Associate** (Amazon Web Services)  \n- **Cisco Certified Network Professional (CCNP)** – Cisco Networking Academy  \n- **Cisco Certified Network Associate Industrial (CCNA I)** – Cisco Networking Academy  \n- **Strategic Business Analytics** – ESSEC Business School  \n- **AI For Business Specialization** – University of Pennsylvania  \n- **Google Project Management Specialization** – Google  \n- **Engineering Project Management** – Rice University  \n- **Strategic Technology Management Specialization** – Gies College of Business, University of Illinois Urbana‑Champaign  \n- **Strategic Leadership and Management Specialization** – Gies College of Business, University of Illinois Urbana‑Champaign  \n- **Engineering Management, Technical Strategy & Scaling Product Delivery** – Reforge  \n- **Business English Certificate – Vantage** – University of Cambridge  \n\nThese credentials support my roles in cloud architecture, AI product development, and engineering leadership.",
+    "q": "tell me about his AI experience",
+    "a": "I’ve spent the last year pushing the boundaries of **local AI** and **AI‑powered engineering**.  \n- In April 2026 I built a CLI that runs **prism‑ml’s Bonsai 1‑bit LLMs** on a single machine, cutting response time from 4.5 s (Ollama) to **56 ms** on an 8 B model that fits in 1.2 GB.  \n- I also wrote a **terminal notification tool** to keep track of **Claude Code** usage, ensuring I actually get value from my Claude Max subscription.\n\nBeyond model‑level work, I’ve architected **AI agents as a team**:  \n- Designed **agent pipelines** that let one engineer act like a full team.  \n- Implemented **evaluation frameworks** and **MCP integrations** to ship AI features directly into products, covering recommendation engines, security, performance, analytics, and AWS IaC.",
     "sources": [
+      {
+        "id": "article:pinned:0",
+        "section": "writing",
+        "label": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 0,
+          "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
+          "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
+        }
+      },
+      {
+        "id": "article:pinned:1",
+        "section": "writing",
+        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 1,
+          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
+          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
+        }
+      },
+      {
+        "id": "article:pinned:4",
+        "section": "writing",
+        "label": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 4,
+          "title": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
+          "url": "https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b"
+        }
+      },
+      {
+        "id": "about:0",
+        "section": "about",
+        "label": "About - End-to-End Product Engineering"
+      },
+      {
+        "id": "about:1",
+        "section": "about",
+        "label": "About - AI Agents as a Team"
+      }
+    ],
+    "model": "gpt-oss-20b"
+  },
+  {
+    "q": "what makes you unique",
+    "a": "I’m a **founding engineer** who turns a single person into a full‑stack team.  \n- At **Picari** I own the entire stack – design system, recommendation engine, security, performance, and cloud infra – and I use AI coding agents to scale that work.  \n- My background as an **Engineering Manager at TestGorilla** gave me deep experience leading AI product teams and building AI‑augmented development pipelines.\n\nWhat sets me apart is a blend of **speed, rigor, and privacy**.  \n- I ship production‑grade systems from day one, with explainable AI, automated guardrails, and continuous evaluation.  \n- I’ve built tools that run offline (tneb‑solar) or in the terminal (shelldone) and I’m constantly experimenting with on‑device LLMs, like the GhostEdit project that replaced Grammarly in three days.\n\nIn short, I combine **full‑stack ownership, AI‑driven productivity, and a relentless focus on reliability** to deliver complex products faster than a traditional team.",
+    "sources": [
+      {
+        "id": "repo:recent:0",
+        "section": "repos",
+        "label": "tneb-solar",
+        "meta": {
+          "kind": "Recent",
+          "idx": 0,
+          "name": "tneb-solar",
+          "url": "https://github.com/nareshnavinash/tneb-solar"
+        }
+      },
       {
         "id": "repo:recent:5",
         "section": "repos",
@@ -913,86 +908,48 @@
         }
       },
       {
-        "id": "certs",
-        "section": "certs",
-        "label": "Certifications"
-      },
-      {
-        "id": "bio",
-        "section": "about",
-        "label": "Naresh Sekar"
-      },
-      {
-        "id": "about:0",
-        "section": "about",
-        "label": "About - End-to-End Product Engineering"
-      },
-      {
-        "id": "about:1",
-        "section": "about",
-        "label": "About - AI Agents as a Team"
-      }
-    ],
-    "model": "gpt-oss-20b"
-  },
-  {
-    "q": "summarize your experience",
-    "a": "I’m a **founding engineer** who has led end‑to‑end product delivery across multiple startups.  \n- At **TestGorilla** (Apr 2022–Aug 2023) I was Lead SDE, building a CI/CD pipeline that moved release cadence from bi‑weekly to 5× daily, creating E2E API tests in **Python/pytest**, and integrating **Storybook + Playwright** for Angular UI feedback.  \n- I drove performance engineering with **k6.io** load tests and **Lighthouse** profiling, setting baselines for later LLM‑feature latency studies.  \n- As a **sole engineer at Picari** I own the full stack—from design system and website to recommendation engine, security, performance, and AWS IaC—leveraging AI coding agents so one person can operate like a team.\n\nMy work is grounded in **rapid, reliable shipping** and **AI‑augmented development**. I focus on explainable systems, rigorous evaluations, automated guardrails, and production‑grade infrastructure from day one.",
-    "sources": [
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
+        "id": "article:pinned:1",
+        "section": "writing",
+        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
         "meta": {
+          "kind": "Pinned",
+          "idx": 1,
+          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
+          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
+        }
+      },
+      {
+        "id": "article:pinned:2",
+        "section": "writing",
+        "label": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
+        "meta": {
+          "kind": "Pinned",
           "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
-      {
-        "id": "repo:recent:0",
-        "section": "repos",
-        "label": "tneb-solar",
-        "meta": {
-          "kind": "Recent",
-          "idx": 0,
-          "name": "tneb-solar",
-          "url": "https://github.com/nareshnavinash/tneb-solar"
+          "title": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
+          "url": "https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39"
         }
       },
       {
         "id": "bio",
         "section": "about",
         "label": "Naresh Sekar"
-      },
-      {
-        "id": "about:0",
-        "section": "about",
-        "label": "About - End-to-End Product Engineering"
-      },
-      {
-        "id": "about:1",
-        "section": "about",
-        "label": "About - AI Agents as a Team"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what are your top projects",
-    "a": "I’ve focused on a handful of projects that blend real‑world impact with cutting‑edge tech.  \n\n**tneb‑solar** – a cross‑platform (Android, iOS, Web) net‑metering bill tracker for Tamil Nadu rooftop solar users. Built with **Expo + React Native** and **TypeScript**, it logs meter readings offline, projects bimonthly bills, and warns users before hitting the 500‑unit tariff cliff.  \n\n**Chirp** – a privacy‑first digital‑wellness app (Flutter/Dart) that delivers smart break reminders, Pomodoro timers, and posture nudges. It’s open‑source (MIT) and runs on macOS, Windows, and Linux without tracking any user data.  \n\n**shelldone** – a lightweight Bash utility that pushes terminal notifications to Slack, Discord, Telegram, Email, and WhatsApp. It’s zero‑dependency, works on macOS, Linux, and WSL, and even hooks into AI code assistants like Claude Code and Copilot.  \n\nThese projects showcase my ability to build scalable, user‑centric tools while leveraging modern frameworks and AI integrations.",
+    "q": "show leadership principles",
+    "a": "I lead by **embedding AI throughout the SDLC**—from automated code generation and PR reviews to intelligent testing and deployment pipelines.  \n- Use Claude Code sub‑agents to auto‑generate architecture and pull requests, cutting epic cycle time to ~3 days.  \n- Deploy AI agents that write unit/integration tests and perform preliminary code reviews, ensuring standards are upheld.  \n- Treat code as documentation, refactoring legacy code for LLM context windows so AI can refactor accurately.\n\nI also focus on **people‑first growth**.  \n- Mentor engineers across multiple time zones, building clear career ladders and psychological safety.  \n- Run weekly 1:1s, performance reviews, and promotion cases, while hiring and setting OKRs that balance ambition with pragmatic delivery.  \n- Foster an environment where bold bets are encouraged and learning from failure is valued.\n\nFinally, I maintain **operational excellence**.  \n- Own critical integrations (Chargebee, HubSpot, Stripe, ATS platforms) with zero‑tolerance SLAs and fault‑tolerant syncs (Amazon SQS, dead‑letter queues).  \n- Run observability on Datadog and Sentry with automatic alerts and on‑call rotations, ensuring no customer‑impacting issue goes unnoticed.  \n- Scale teams from 5 to 30+ while keeping releases small, frequent, and risk‑aware.",
     "sources": [
       {
-        "id": "repo:recent:0",
-        "section": "repos",
-        "label": "tneb-solar",
-        "meta": {
-          "kind": "Recent",
-          "idx": 0,
-          "name": "tneb-solar",
-          "url": "https://github.com/nareshnavinash/tneb-solar"
-        }
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
+      },
+      {
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
       },
       {
         "id": "career:1",
@@ -1006,111 +963,134 @@
         }
       },
       {
-        "id": "career:7",
+        "id": "leadership:0",
+        "section": "leadership",
+        "label": "Leadership - AI-Augmented Engineering"
+      },
+      {
+        "id": "leadership:1",
+        "section": "leadership",
+        "label": "Leadership - Team Growth"
+      }
+    ],
+    "model": "gpt-oss-20b"
+  },
+  {
+    "q": "how large was the team",
+    "a": "I’m not sure how many engineers were on the TestGorilla platform team from the details in the portfolio. The description mentions leading and mentoring engineers across multiple continents and running the company’s platform team, but it doesn’t give a specific headcount.\n\nIf you’re looking for a concrete number, you might want to check the **Engineering Manager at TestGorilla** section or any related project documentation that lists team rosters.",
+    "sources": [
+      {
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
+      },
+      {
+        "id": "career:1",
         "section": "career",
-        "label": "Programmer Analyst at Cognizant",
+        "label": "Engineering Manager at TestGorilla",
         "meta": {
-          "idx": 7,
-          "co": "Cognizant",
-          "role": "Programmer Analyst",
-          "date": "June 2015 - June 2017"
+          "idx": 1,
+          "co": "TestGorilla",
+          "role": "Engineering Manager",
+          "date": "August 2023 - August 2026"
         }
       },
       {
-        "id": "repo:recent:1",
-        "section": "repos",
-        "label": "chirp",
+        "id": "career:6",
+        "section": "career",
+        "label": "Software Engineer at Freshworks",
+        "meta": {
+          "idx": 6,
+          "co": "Freshworks",
+          "role": "Software Engineer",
+          "date": "June 2017 - January 2019"
+        }
+      },
+      {
+        "id": "article:pinned:1",
+        "section": "writing",
+        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 1,
+          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
+          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
+        }
+      },
+      {
+        "id": "article:recent:1",
+        "section": "writing",
+        "label": "How Spotify Rewrote the Rules of Agile at Scale",
         "meta": {
           "kind": "Recent",
           "idx": 1,
-          "name": "chirp",
-          "url": "https://github.com/nareshnavinash/chirp"
-        }
-      },
-      {
-        "id": "repo:recent:5",
-        "section": "repos",
-        "label": "shelldone",
-        "meta": {
-          "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
+          "title": "How Spotify Rewrote the Rules of Agile at Scale",
+          "url": "https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c"
         }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what technologies were used",
-    "a": "I’ve worked across a handful of projects that blend modern languages, AI models, and developer tooling.\n\n- **GhostEdit‑mac‑app** – Swift, macOS menubar app, AI back‑ends (Claude, OpenAI Codex, Gemini).  \n- **dobbe‑mcp** – TypeScript, npm package, finite‑state machine, MCP server, security scanning, DORA metrics.  \n- **shelldone** – Pure Bash, zero dependencies, terminal notifications (desktop, Slack, Discord, Telegram, Email, WhatsApp), AI CLI hooks (Claude Code, Codex, Gemini, Copilot, Cursor).  \n- **PG Patrol extension** – Chrome extension, privacy‑first, replaces profanity with “fiddlesticks” and NSFW images with kittens.  \n\nI also build end‑to‑end stacks for Picari: a design system, recommendation engine, security & performance layers, and cloud infrastructure—all orchestrated with AI coding agents so one engineer can run like a team.",
+    "q": "where was this used",
+    "a": "I’m not sure which “this” you’re referring to. Could you let me know which tool, feature, or project you’d like to know the usage location for?",
     "sources": [
       {
-        "id": "repo:starred:5",
-        "section": "repos",
-        "label": "GhostEdit-mac-app",
+        "id": "career:1",
+        "section": "career",
+        "label": "Engineering Manager at TestGorilla",
         "meta": {
-          "kind": "Starred",
-          "idx": 5,
-          "name": "GhostEdit-mac-app",
-          "url": "https://github.com/nareshnavinash/GhostEdit-mac-app"
+          "idx": 1,
+          "co": "TestGorilla",
+          "role": "Engineering Manager",
+          "date": "August 2023 - August 2026"
         }
       },
       {
-        "id": "repo:recent:2",
-        "section": "repos",
-        "label": "dobbe-mcp",
-        "meta": {
-          "kind": "Recent",
-          "idx": 2,
-          "name": "dobbe-mcp",
-          "url": "https://github.com/nareshnavinash/dobbe-mcp"
-        }
-      },
-      {
-        "id": "repo:recent:5",
-        "section": "repos",
-        "label": "shelldone",
-        "meta": {
-          "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
-        }
-      },
-      {
-        "id": "article:recent:0",
+        "id": "article:pinned:1",
         "section": "writing",
-        "label": "My Daughter Asked Why Those Fans Were Showing Their Fingers.",
+        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
         "meta": {
-          "kind": "Recent",
-          "idx": 0,
-          "title": "My Daughter Asked Why Those Fans Were Showing Their Fingers.",
-          "url": "https://medium.com/@nareshnavinash/my-daughter-asked-why-those-fans-were-showing-their-fingers-91c1bd419f14"
+          "kind": "Pinned",
+          "idx": 1,
+          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
+          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
         }
       },
       {
         "id": "bio",
         "section": "about",
         "label": "Naresh Sekar"
+      },
+      {
+        "id": "article:pinned:4",
+        "section": "writing",
+        "label": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 4,
+          "title": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
+          "url": "https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b"
+        }
+      },
+      {
+        "id": "article:recent:1",
+        "section": "writing",
+        "label": "How Spotify Rewrote the Rules of Agile at Scale",
+        "meta": {
+          "kind": "Recent",
+          "idx": 1,
+          "title": "How Spotify Rewrote the Rules of Agile at Scale",
+          "url": "https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c"
+        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what about the previous role",
-    "a": "I spent **over a decade** working across various startups and scale‑ups.  \n- **Most recently** I served as **Engineering Manager at TestGorilla**.  \n- In that role I led **AI‑product initiatives** and drove **AI‑augmented development** practices, ensuring rapid, reliable delivery.\n\nThis experience sharpened my focus on **explainable systems**, **rigorous evaluations**, and **production‑grade infrastructure**—skills I now bring to Picari as a founding engineer.",
+    "q": "tell me about yourself",
+    "a": "I’m **Naresh Sekar**, a founding engineer who loves turning ideas into production‑ready products.  \n- Own the entire stack: design system, recommendation engine, security, performance, analytics, and AWS IaC.  \n- Lead teams from 5 to 30+ engineers, delivering fast, reliable releases with CI/CD, observability, and risk‑aware execution.\n\nIn the last few months I’ve been pushing the limits of local AI.  \n- Built a CLI that runs **prism‑ml’s Bonsai 1‑bit LLMs** locally, cutting response time from 4.5 s (Ollama) to **56 ms** (2026‑04‑03).  \n- Demonstrated a 1‑bit grammar model beating a fine‑tuned model with a two‑sentence prompt (2026‑04‑04), proving that size‑efficient models can stay competitive.\n\nBeyond code, I’m passionate about **AI agents as a team**.  \n- Ship AI‑powered coding agents so a single engineer can operate like a small team.  \n- Integrate agent pipelines, evaluation frameworks, and MCPs directly into products, making AI a first‑class citizen in the user experience.",
     "sources": [
-      {
-        "id": "about:0",
-        "section": "about",
-        "label": "About - End-to-End Product Engineering"
-      },
-      {
-        "id": "about:1",
-        "section": "about",
-        "label": "About - AI Agents as a Team"
-      },
       {
         "id": "article:pinned:0",
         "section": "writing",
@@ -1134,16 +1114,26 @@
         }
       },
       {
-        "id": "bio",
+        "id": "about:0",
         "section": "about",
-        "label": "Naresh Sekar"
+        "label": "About - End-to-End Product Engineering"
+      },
+      {
+        "id": "about:1",
+        "section": "about",
+        "label": "About - AI Agents as a Team"
+      },
+      {
+        "id": "about:2",
+        "section": "about",
+        "label": "About - Engineering Leadership & Delivery"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "where was this used",
-    "a": "I’m not seeing a specific location mentioned in the context for where the terminal notification tool was used.  \nIf you’re looking for details on deployment or usage scenarios, the **“You’re Paying for Claude Max. But Are You Actually Using It?”** article itself might contain that information.  \n\nFeel free to check that section or let me know if you’d like me to dig into another part of the portfolio.",
+    "q": "how many years of experience do you have",
+    "a": "I’ve been in engineering for **over a decade**.  \n\n- I spent more than ten years working across startups and scale‑ups, most recently as Engineering Manager at TestGorilla.  \n- Since then, I’ve been the founding and sole engineer at Picari, handling everything from design systems to cloud infrastructure.",
     "sources": [
       {
         "id": "article:pinned:1",
@@ -1162,46 +1152,6 @@
         "label": "Naresh Sekar"
       },
       {
-        "id": "career:1",
-        "section": "career",
-        "label": "Engineering Manager at TestGorilla",
-        "meta": {
-          "idx": 1,
-          "co": "TestGorilla",
-          "role": "Engineering Manager",
-          "date": "August 2023 - August 2026"
-        }
-      },
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
-      {
-        "id": "article:pinned:4",
-        "section": "writing",
-        "label": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
-        "meta": {
-          "kind": "Pinned",
-          "idx": 4,
-          "title": "A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt",
-          "url": "https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b"
-        }
-      }
-    ],
-    "model": "gpt-oss-20b"
-  },
-  {
-    "q": "what is your current role",
-    "a": "I’m currently the **Founding Engineer at Picari**.  \n- I handle everything from the design system and website to the recommendation engine, security, performance, analytics, and AWS infrastructure‑as‑code.  \n- I also lead the integration of AI coding agents so that one engineer can operate like a full team, shipping AI‑augmented features into the product itself.",
-    "sources": [
-      {
         "id": "repo:recent:0",
         "section": "repos",
         "label": "tneb-solar",
@@ -1213,87 +1163,33 @@
         }
       },
       {
-        "id": "repo:recent:5",
-        "section": "repos",
-        "label": "shelldone",
+        "id": "article:pinned:0",
+        "section": "writing",
+        "label": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
         "meta": {
-          "kind": "Recent",
-          "idx": 5,
-          "name": "shelldone",
-          "url": "https://github.com/nareshnavinash/shelldone"
+          "kind": "Pinned",
+          "idx": 0,
+          "title": "An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI",
+          "url": "https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74"
         }
       },
       {
-        "id": "bio",
-        "section": "about",
-        "label": "Naresh Sekar"
-      },
-      {
-        "id": "about:0",
-        "section": "about",
-        "label": "About - End-to-End Product Engineering"
-      },
-      {
-        "id": "about:1",
-        "section": "about",
-        "label": "About - AI Agents as a Team"
-      }
-    ],
-    "model": "gpt-oss-20b"
-  },
-  {
-    "q": "what kind of teams have you managed",
-    "a": "I’ve led **small to medium-sized engineering squads**, scaling them from **5 to 30+** members over the past decade.  \n- At Vue.ai, I coordinated two product teams of roughly **8 developers each**, driving Agile releases and CI/CD for ML/AI services.  \n- At WeInvest, I managed the internal testing and automation teams, integrating GitHub, Jenkins, and Docker to streamline testing cycles.\n\nBeyond pure engineering, I’ve built **cross‑functional bridges** between product, design, and engineering, ensuring alignment across distributed teams and time zones. This holistic approach keeps delivery fast, reliable, and risk‑aware.",
-    "sources": [
-      {
-        "id": "about:2",
-        "section": "about",
-        "label": "About - Engineering Leadership & Delivery"
-      },
-      {
-        "id": "career:4",
-        "section": "career",
-        "label": "SDE at Vue.ai",
+        "id": "article:pinned:2",
+        "section": "writing",
+        "label": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
         "meta": {
-          "idx": 4,
-          "co": "Vue.ai",
-          "role": "SDE",
-          "date": "March 2020 - February 2021"
+          "kind": "Pinned",
+          "idx": 2,
+          "title": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
+          "url": "https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39"
         }
-      },
-      {
-        "id": "career:5",
-        "section": "career",
-        "label": "SDE at WeInvest",
-        "meta": {
-          "idx": 5,
-          "co": "WeInvest",
-          "role": "SDE",
-          "date": "January 2019 - February 2020"
-        }
-      },
-      {
-        "id": "career:6",
-        "section": "career",
-        "label": "Software Engineer at Freshworks",
-        "meta": {
-          "idx": 6,
-          "co": "Freshworks",
-          "role": "Software Engineer",
-          "date": "June 2017 - January 2019"
-        }
-      },
-      {
-        "id": "leadership:3",
-        "section": "leadership",
-        "label": "Leadership - Cross-functional Collaboration"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "what is your education background",
-    "a": "I earned a **Bachelor of Engineering in Electronics & Communication** from **Anna University** in Chennai, India.  \n- **Duration:** 2011 – 2015  \n- Focused on electronics fundamentals, communication systems, and hands‑on engineering projects.  \n\nThis foundation has helped me build robust, end‑to‑end products across the stack.",
+    "a": "I earned a **Bachelor of Engineering in Electronics & Communication** from **Anna University** in Chennai, India.  \n- **Duration:** 2011 – 2015  \n- **Location:** Chennai, India  \n\nThat degree laid the foundation for my career in engineering and product development.",
     "sources": [
       {
         "id": "bio",
@@ -1336,31 +1232,9 @@
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what are your open source projects",
-    "a": "I’ve contributed to a couple of open‑source projects that you can check out:\n\n- **chirp** – a free, cross‑platform digital wellness app written in **Dart/Flutter**. It offers smart break reminders, Pomodoro timers, eye‑care nudges, and a privacy‑first health score. The repo is MIT‑licensed and lives on GitHub.  \n- **PyRest‑Python** – a Python REST‑API automation framework that supports snap mode and image‑file comparison. It’s also hosted on GitHub and released under an open‑source license.\n\nBoth projects showcase my focus on user‑centric design and robust automation tooling. If you’d like more details, the respective GitHub pages are the best place to start.",
+    "q": "have you written any books",
+    "a": "I haven’t written any books.  \nIf you’re looking for deeper insights into my work, the **Engineering Manager at TestGorilla** and **Software Engineer at Freshworks** sections give a detailed view of the projects and technologies I’ve led.",
     "sources": [
-      {
-        "id": "career:7",
-        "section": "career",
-        "label": "Programmer Analyst at Cognizant",
-        "meta": {
-          "idx": 7,
-          "co": "Cognizant",
-          "role": "Programmer Analyst",
-          "date": "June 2015 - June 2017"
-        }
-      },
-      {
-        "id": "repo:recent:1",
-        "section": "repos",
-        "label": "chirp",
-        "meta": {
-          "kind": "Recent",
-          "idx": 1,
-          "name": "chirp",
-          "url": "https://github.com/nareshnavinash/chirp"
-        }
-      },
       {
         "id": "career:1",
         "section": "career",
@@ -1373,25 +1247,41 @@
         }
       },
       {
-        "id": "career:3",
+        "id": "career:6",
         "section": "career",
-        "label": "Senior SDE at Hopin",
+        "label": "Software Engineer at Freshworks",
         "meta": {
-          "idx": 3,
-          "co": "Hopin",
-          "role": "Senior SDE",
-          "date": "February 2021 - March 2022"
+          "idx": 6,
+          "co": "Freshworks",
+          "role": "Software Engineer",
+          "date": "June 2017 - January 2019"
         }
       },
       {
-        "id": "repo:starred:0",
+        "id": "leadership:4",
+        "section": "leadership",
+        "label": "Leadership - Operational Excellence"
+      },
+      {
+        "id": "repo:starred:2",
         "section": "repos",
-        "label": "PyRest-Python",
+        "label": "GhostEdit",
         "meta": {
           "kind": "Starred",
-          "idx": 0,
-          "name": "PyRest-Python",
-          "url": "https://github.com/nareshnavinash/PyRest-Python"
+          "idx": 2,
+          "name": "GhostEdit",
+          "url": "https://github.com/nareshnavinash/GhostEdit"
+        }
+      },
+      {
+        "id": "repo:starred:5",
+        "section": "repos",
+        "label": "GhostEdit-mac-app",
+        "meta": {
+          "kind": "Starred",
+          "idx": 5,
+          "name": "GhostEdit-mac-app",
+          "url": "https://github.com/nareshnavinash/GhostEdit-mac-app"
         }
       }
     ],
@@ -1399,7 +1289,7 @@
   },
   {
     "q": "what do you write about on Medium",
-    "a": "I’m not seeing any mention of Medium in the portfolio sections you shared.  \nIf you’re looking for where I might write about my work, check the **About** sections or the **Recent Projects**—those are where I typically share insights, lessons, and technical deep‑dives.  \n\nLet me know if you’d like me to pull out a specific project or topic that could be a good fit for a Medium post!",
+    "a": "I don’t have any Medium posts listed in the portfolio.  \nIf you’re looking for writing or thought‑leadership pieces, you might want to check the **About** sections or any “Publications”/“Blog” section that could be part of the full portfolio.",
     "sources": [
       {
         "id": "about:0",
@@ -1442,9 +1332,36 @@
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what industries have you worked in",
-    "a": "I’ve spent the last six years building software across a handful of fast‑moving tech sectors.  \n\n- **Picari (Aug 2026‑Present)** – SaaS platform for vendor discovery and recommendation, built on a Node.js backend, Terraform‑managed AWS infra, and a design system in Storybook.  \n- **TestGorilla (Aug 2023‑Aug 2026)** – AI‑driven talent‑assessment and interview platform, delivering credit‑based pricing for generative‑AI usage and real‑time video avatar interviews.  \n- **Hopin (Feb 2021‑Mar 2022)** – Virtual‑events SaaS, where I accelerated release pipelines and added contract testing to support high‑frequency deployments.  \n- **Vue.ai (Mar 2020‑Feb 2021)** – AI for e‑commerce, creating Python packages and CI/CD pipelines for ML microservices that power product‑recommendation engines.\n\nThese roles span **SaaS, AI talent‑assessment, virtual events, and e‑commerce/retail** industries, all built on cloud, CI/CD, and modern AI tooling.",
+    "q": "are you available for hire",
+    "a": "I’m currently focused on my role as **Founding Engineer at Picari** (August 2026 – Present), where I’m building the entire stack from design system to recommendation engine.  \nAt the moment I’m not looking for new opportunities, but if you’re interested in collaborating or exploring a partnership, feel free to reach out through the contact page on my portfolio.  \n\nIf you’d like more details on my current projects or past experience, you can check the **Founding Engineer at Picari** and **Engineering Manager at TestGorilla** sections for a deeper dive.",
     "sources": [
+      {
+        "id": "article:pinned:1",
+        "section": "writing",
+        "label": "You’re Paying for Claude Max. But Are You Actually Using It?",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 1,
+          "title": "You’re Paying for Claude Max. But Are You Actually Using It?",
+          "url": "https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8"
+        }
+      },
+      {
+        "id": "article:pinned:2",
+        "section": "writing",
+        "label": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
+        "meta": {
+          "kind": "Pinned",
+          "idx": 2,
+          "title": "I Replaced Grammarly with Local AI with 3 days of Vibe coding",
+          "url": "https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39"
+        }
+      },
+      {
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
+      },
       {
         "id": "career:0",
         "section": "career",
@@ -1466,102 +1383,51 @@
           "role": "Engineering Manager",
           "date": "August 2023 - August 2026"
         }
-      },
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
-      {
-        "id": "career:3",
-        "section": "career",
-        "label": "Senior SDE at Hopin",
-        "meta": {
-          "idx": 3,
-          "co": "Hopin",
-          "role": "Senior SDE",
-          "date": "February 2021 - March 2022"
-        }
-      },
-      {
-        "id": "career:4",
-        "section": "career",
-        "label": "SDE at Vue.ai",
-        "meta": {
-          "idx": 4,
-          "co": "Vue.ai",
-          "role": "SDE",
-          "date": "March 2020 - February 2021"
-        }
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
-    "q": "what is your experience with CI/CD",
-    "a": "I’ve built and led CI/CD pipelines across multiple product lifecycles.  \n\n- **TestGorilla (Apr 2022‑Aug 2023)** – Architected the CI/CD stack that moved release cadence from bi‑weekly to **5× daily**. Integrated Playwright for UI E2E tests, Storybook for visual regression, and automated performance profiling with Lighthouse.  \n- **Picari (Aug 2026‑Present)** – Set up end‑to‑end CI/CD with Terraform‑managed AWS infra, per‑PR preview environments, gated production deploys, and rollback mechanisms. Added observability and automated testing for the recommendation engine and AI‑agent pipelines.  \n- **WeInvest (Jan 2019‑Feb 2020)** – Implemented CI/CD with GitHub, Jenkins, and Docker; modularized UI/GraphQL automation into Ruby gems and used Cucumber/RSpec for BDD.  \n\nThese experiences give me a strong foundation in scaling pipelines, automating tests, and ensuring rapid, reliable deployments.",
+    "q": "describe your software engineering and delivery expertise",
+    "a": "I’m a **software engineering leader** who thrives on shipping reliable, high‑velocity products.  \n- **TestGorilla (Aug 2023‑Aug 2026)**: Managed a global team of 30+ engineers, built a credit‑based pricing engine for Generative AI, and launched the AI Video Avatar platform *Tavus*.  \n- **Picari (Founding Engineer)**: Own the full stack—design system, recommendation engine, security, performance, analytics, and AWS IaC—while leveraging AI coding agents to scale one engineer’s output.\n\nMy delivery focus blends **CI/CD, observability, and risk‑aware execution**:  \n- Implemented DORA metrics, OKRs, and automated Slack alerts on Datadog/Sentry to keep releases small and frequent.  \n- Designed fault‑tolerant integrations (Chargebee, HubSpot, Stripe, 18 ATS platforms) with SQS and dead‑letter queues, ensuring zero‑tolerance for payment failures and 8–24 h SLAs for data syncs.\n\nAcross startups and scale‑ups, I’ve consistently delivered **AI‑augmented development**—from automated code generation and PR creation to AI‑driven unit testing and evaluation frameworks—while maintaining rigorous guardrails, explainable systems, and production‑grade infrastructure from day one.",
     "sources": [
-      {
-        "id": "career:2",
-        "section": "career",
-        "label": "Lead SDE at TestGorilla",
-        "meta": {
-          "idx": 2,
-          "co": "TestGorilla",
-          "role": "Lead SDE",
-          "date": "April 2022 - August 2023"
-        }
-      },
       {
         "id": "about:2",
         "section": "about",
         "label": "About - Engineering Leadership & Delivery"
       },
       {
-        "id": "career:0",
+        "id": "career:1",
         "section": "career",
-        "label": "Founding Engineer at Picari",
+        "label": "Engineering Manager at TestGorilla",
         "meta": {
-          "idx": 0,
-          "co": "Picari",
-          "role": "Founding Engineer",
-          "date": "August 2026 - Present"
+          "idx": 1,
+          "co": "TestGorilla",
+          "role": "Engineering Manager",
+          "date": "August 2023 - August 2026"
         }
       },
       {
-        "id": "career:5",
-        "section": "career",
-        "label": "SDE at WeInvest",
-        "meta": {
-          "idx": 5,
-          "co": "WeInvest",
-          "role": "SDE",
-          "date": "January 2019 - February 2020"
-        }
+        "id": "certs",
+        "section": "certs",
+        "label": "Certifications"
       },
       {
-        "id": "repo:recent:0",
-        "section": "repos",
-        "label": "tneb-solar",
-        "meta": {
-          "kind": "Recent",
-          "idx": 0,
-          "name": "tneb-solar",
-          "url": "https://github.com/nareshnavinash/tneb-solar"
-        }
+        "id": "bio",
+        "section": "about",
+        "label": "Naresh Sekar"
+      },
+      {
+        "id": "about:0",
+        "section": "about",
+        "label": "About - End-to-End Product Engineering"
       }
     ],
     "model": "gpt-oss-20b"
   },
   {
     "q": "how do you approach automation",
-    "a": "I treat automation as the backbone of reliable, fast delivery.  \n- **CI/CD pipelines**: I set up Jenkins, GitHub Actions, and Bitbucket pipelines that run unit, integration, and end‑to‑end tests on every commit.  \n- **Infrastructure as Code**: With Terraform and Spotinst, I spin up and tear down cloud resources on demand, keeping costs low and environments reproducible.  \n- **Behavior‑Driven Development**: Using Cucumber, RSpec, and Playwright, I write human‑readable scenarios that double as documentation and regression tests.\n\nI also leverage AI coding agents to scaffold boilerplate, generate test cases, and suggest refactors, letting one engineer act like a small team. This blend of tooling, IaC, and AI keeps releases predictable and scalable.",
+    "a": "I treat automation as a way to **scale reliability and speed**.  \n- I build reusable frameworks (e.g., **PyRest‑Python** for REST API automation and **newman‑run** for Postman collections) that let a single engineer run thousands of tests with minimal boilerplate.  \n- I embed reporting (Allure, JSON, CLI, HTML) directly into the runner so the output is ready for CI/CD pipelines.  \n\nI pair these tools with a solid performance and observability stack:  \n- **E2E automation** with **Playwright** and **Cypress** ensures UI correctness.  \n- **Performance engineering** uses **k6** and **Lighthouse** to catch regressions early.  \n- **Product analytics** (ClickHouse, Mixpanel, Snowflake) feeds back into test data and guardrails.  \n\nFinally, I rely on **AI coding agents** to keep the codebase lean—one engineer can operate like a small team, continuously refactoring and expanding the automation suite while maintaining explainable, production‑grade infrastructure from day one.",
     "sources": [
       {
         "id": "article:pinned:1",
@@ -1580,36 +1446,30 @@
         "label": "Naresh Sekar"
       },
       {
-        "id": "career:4",
-        "section": "career",
-        "label": "SDE at Vue.ai",
+        "id": "skill:3",
+        "section": "skills",
+        "label": "Skills - Design Systems, Data & Performance"
+      },
+      {
+        "id": "repo:starred:0",
+        "section": "repos",
+        "label": "PyRest-Python",
         "meta": {
-          "idx": 4,
-          "co": "Vue.ai",
-          "role": "SDE",
-          "date": "March 2020 - February 2021"
+          "kind": "Starred",
+          "idx": 0,
+          "name": "PyRest-Python",
+          "url": "https://github.com/nareshnavinash/PyRest-Python"
         }
       },
       {
-        "id": "career:5",
-        "section": "career",
-        "label": "SDE at WeInvest",
+        "id": "repo:starred:1",
+        "section": "repos",
+        "label": "newman-run",
         "meta": {
-          "idx": 5,
-          "co": "WeInvest",
-          "role": "SDE",
-          "date": "January 2019 - February 2020"
-        }
-      },
-      {
-        "id": "career:6",
-        "section": "career",
-        "label": "Software Engineer at Freshworks",
-        "meta": {
-          "idx": 6,
-          "co": "Freshworks",
-          "role": "Software Engineer",
-          "date": "June 2017 - January 2019"
+          "kind": "Starred",
+          "idx": 1,
+          "name": "newman-run",
+          "url": "https://github.com/nareshnavinash/newman-run"
         }
       }
     ],
