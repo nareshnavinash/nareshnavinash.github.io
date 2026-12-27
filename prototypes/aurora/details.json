@@ -1,0 +1,1527 @@
+{
+ "picari": {
+  "kicker": "Picari / 2026 / Founding Engineer · Engineering Manager",
+  "headline": "Three core services, from scratch",
+  "summary": "Founding and sole engineer, with AI agents as the team: I built the recommendation engine, the vendor and buyer backend and the internal admin platform.",
+  "nodes": [
+   {
+    "id": "assistant",
+    "label": "Customer’s AI assistant",
+    "tag": "Customer side",
+    "glyph": "spark",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "mcp",
+    "label": "MCP + OAuth 2.1",
+    "tag": "Integration",
+    "glyph": "lock",
+    "lane": "request",
+    "at": 0.18
+   },
+   {
+    "id": "backend",
+    "label": "Vendor + buyer backend",
+    "tag": "Service 02",
+    "glyph": "server",
+    "lane": "request",
+    "at": 0.52
+   },
+   {
+    "id": "reco",
+    "label": "Recommendation engine",
+    "tag": "Service 01",
+    "glyph": "rank",
+    "lane": "request",
+    "at": 0.9
+   },
+   {
+    "id": "admin",
+    "label": "Internal admin platform",
+    "tag": "Service 03",
+    "glyph": "grid",
+    "lane": "branch",
+    "at": 0.7,
+    "from": "backend"
+   },
+   {
+    "id": "clickhouse",
+    "label": "Self-hosted ClickHouse",
+    "tag": "Analytics",
+    "glyph": "db",
+    "lane": "branch",
+    "at": 0.4,
+    "from": "backend"
+   }
+  ],
+  "base": "AWS · Terraform · single Node.js backend",
+  "flows": [
+   {
+    "name": "A recommendation",
+    "steps": [
+     {
+      "node": "assistant",
+      "caption": "A customer asks from their own AI assistant."
+     },
+     {
+      "node": "mcp",
+      "caption": "The request reaches Picari over MCP, authorised with OAuth 2.1.",
+      "path": "request"
+     },
+     {
+      "node": "backend",
+      "caption": "The vendor and buyer backend takes the request.",
+      "path": "request"
+     },
+     {
+      "node": "reco",
+      "caption": "The recommendation engine answers. It is deterministic and explainable.",
+      "path": "request"
+     },
+     {
+      "node": "reco",
+      "caption": "An evaluation harness measures recommendation quality."
+     },
+     {
+      "node": "assistant",
+      "caption": "The customer gets the answer in their own AI assistant.",
+      "path": "return"
+     }
+    ]
+   },
+   {
+    "name": "Analytics in one place",
+    "steps": [
+     {
+      "node": "backend",
+      "caption": "The platform produces user analytics, production events and logs."
+     },
+     {
+      "node": "clickhouse",
+      "caption": "They all land in self-hosted ClickHouse, the single source."
+     },
+     {
+      "node": "clickhouse",
+      "caption": "An admin BI console sits on top of it."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Services",
+     "items": [
+      {
+       "title": "Recommendation engine",
+       "text": "Deterministic and explainable, with an evaluation harness measuring quality."
+      },
+      {
+       "title": "Backend for vendors and buyers"
+      },
+      {
+       "title": "Internal admin platform"
+      }
+     ]
+    },
+    {
+     "label": "Integration and AI",
+     "items": [
+      {
+       "title": "MCP + OAuth 2.1",
+       "text": "Customers use Picari from their own AI assistants."
+      },
+      {
+       "title": "AI-agent pipelines",
+       "text": "Research and enrich vendor profiles."
+      }
+     ]
+    },
+    {
+     "label": "Platform",
+     "items": [
+      {
+       "title": "Lovable → AWS",
+       "text": "Moved the platform to AWS with Terraform and a single Node.js backend."
+      },
+      {
+       "title": "Delivery",
+       "text": "CI/CD, staging, per-PR preview environments, gated production deploys with rollback, and observability."
+      },
+      {
+       "title": "ClickHouse",
+       "text": "Single source for user analytics, production events and logs, with an admin BI console on top."
+      }
+     ]
+    },
+    {
+     "label": "Front end",
+     "items": [
+      {
+       "title": "Design system",
+       "text": "Component library with tokens, Storybook and accessibility checks in CI."
+      },
+      {
+       "title": "Website and directory",
+       "text": "Redesigned the marketing website and rebuilt the public vendor directory."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Node.js",
+    "AWS",
+    "Terraform",
+    "MCP · OAuth 2.1",
+    "AI-agent pipelines",
+    "ClickHouse",
+    "Storybook"
+   ]
+  }
+ },
+ "tg-em": {
+  "kicker": "TestGorilla / 2023 / Engineering Manager",
+  "headline": "~3 days complex-epic cycle time, with Claude Code sub-agents",
+  "summary": "My team owned payments, pricing and every third-party integration, and acted as the company platform team.",
+  "nodes": [
+   {
+    "id": "product",
+    "label": "TestGorilla product",
+    "tag": "Source",
+    "glyph": "server",
+    "lane": "request",
+    "at": 0.0
+   },
+   {
+    "id": "sqs",
+    "label": "Amazon SQS",
+    "tag": "Queue",
+    "glyph": "queue",
+    "lane": "request",
+    "at": 0.33
+   },
+   {
+    "id": "worker",
+    "label": "HubSpot sync worker",
+    "tag": "Sync",
+    "glyph": "gear",
+    "lane": "request",
+    "at": 0.66
+   },
+   {
+    "id": "hubspot",
+    "label": "HubSpot",
+    "tag": "External",
+    "glyph": "cloud",
+    "lane": "request",
+    "at": 1.0
+   },
+   {
+    "id": "dlq",
+    "label": "Dead-letter queue",
+    "tag": "Backlog",
+    "glyph": "queue",
+    "lane": "branch",
+    "at": 0.55,
+    "from": "worker"
+   },
+   {
+    "id": "monitor",
+    "label": "Datadog + Sentry",
+    "tag": "Monitoring",
+    "glyph": "chart",
+    "lane": "branch",
+    "at": 0.85,
+    "from": "worker"
+   }
+  ],
+  "base": "",
+  "flows": [
+   {
+    "name": "HubSpot outage",
+    "steps": [
+     {
+      "node": "product",
+      "caption": "The product emits an event for HubSpot."
+     },
+     {
+      "node": "sqs",
+      "caption": "The event goes onto Amazon SQS.",
+      "path": "request"
+     },
+     {
+      "node": "worker",
+      "caption": "The HubSpot sync worker takes it off the queue.",
+      "path": "request"
+     },
+     {
+      "node": "hubspot",
+      "caption": "HubSpot is down, so the write fails.",
+      "path": "request",
+      "state": "fail"
+     },
+     {
+      "node": "dlq",
+      "caption": "The failed event is kept in the dead-letter queue instead of being lost.",
+      "state": "fail"
+     },
+     {
+      "node": "worker",
+      "caption": "HubSpot recovers, and the event is replayed from the backlog."
+     },
+     {
+      "node": "hubspot",
+      "caption": "This time the write succeeds. Nothing was dropped.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "A normal sync",
+    "steps": [
+     {
+      "node": "product",
+      "caption": "The product emits an event for HubSpot."
+     },
+     {
+      "node": "sqs",
+      "caption": "The event goes onto Amazon SQS.",
+      "path": "request"
+     },
+     {
+      "node": "worker",
+      "caption": "The HubSpot sync worker takes it off the queue.",
+      "path": "request"
+     },
+     {
+      "node": "hubspot",
+      "caption": "The worker writes it to HubSpot.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "An alert fires",
+    "steps": [
+     {
+      "node": "worker",
+      "caption": "Datadog and Sentry watch payments and integrations."
+     },
+     {
+      "node": "monitor",
+      "caption": "An alert lands in Slack."
+     },
+     {
+      "node": "monitor",
+      "caption": "The on-call rotation picks it up."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Team",
+     "items": [
+      {
+       "title": "People",
+       "text": "Weekly 1:1s, performance reviews, career-growth plans and promotion cases; hiring manager for the team."
+      },
+      {
+       "title": "Distributed",
+       "text": "Led engineers across Europe, Asia and the Americas."
+      },
+      {
+       "title": "Ownership",
+       "text": "Onboarding, payments and subscriptions, plus the company platform work: all third-party integrations, pricing and login."
+      }
+     ]
+    },
+    {
+     "label": "AI",
+     "items": [
+      {
+       "title": "Credit-based pricing engine",
+       "text": "Meters and bills Generative AI usage (tokens / compute) per feature."
+      },
+      {
+       "title": "AI video interviewer",
+       "text": "Built on Tavus, with a LangFuse evals framework scoring prompts in production."
+      },
+      {
+       "title": "Claude Code sub-agents",
+       "text": "In the dev workflow, cutting complex-epic cycle time to ~3 days."
+      }
+     ]
+    },
+    {
+     "label": "Integrations",
+     "items": [
+      {
+       "title": "Stripe, Chargebee, HubSpot and 18 ATS platforms",
+       "text": "8–24 hour SLAs for HubSpot and ATS integrations."
+      }
+     ]
+    },
+    {
+     "label": "Reliability",
+     "items": [
+      {
+       "title": "Payments",
+       "text": "Zero tolerance for failed payments and billing errors."
+      },
+      {
+       "title": "Fault-tolerant HubSpot sync",
+       "text": "Amazon SQS and dead-letter queues keep failed events and replay them."
+      },
+      {
+       "title": "Alerting",
+       "text": "Datadog and Sentry to Slack alerts to an on-call rotation."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Claude Code",
+    "Tavus",
+    "LangFuse",
+    "Stripe",
+    "Chargebee",
+    "HubSpot",
+    "Amazon SQS",
+    "Datadog",
+    "Sentry"
+   ]
+  }
+ },
+ "tg-lead": {
+  "kicker": "TestGorilla / 2022 / Lead Software Development Engineer",
+  "headline": "Bi-weekly → 5× a day releases, after rebuilding CI/CD",
+  "summary": "A faster release pipeline, and the integrations that carry billing and usage data.",
+  "nodes": [
+   {
+    "id": "commit",
+    "label": "Commit",
+    "tag": "A change",
+    "glyph": "code",
+    "lane": "request",
+    "at": 0.0
+   },
+   {
+    "id": "ci",
+    "label": "Rebuilt CI/CD pipeline",
+    "tag": "Pipeline",
+    "glyph": "gear",
+    "lane": "request",
+    "at": 0.3
+   },
+   {
+    "id": "perf",
+    "label": "k6 + Lighthouse baselines",
+    "tag": "Checks",
+    "glyph": "chart",
+    "lane": "request",
+    "at": 0.6
+   },
+   {
+    "id": "product",
+    "label": "TestGorilla product",
+    "tag": "Production",
+    "glyph": "server",
+    "lane": "request",
+    "at": 0.9
+   },
+   {
+    "id": "hubspot",
+    "label": "HubSpot",
+    "tag": "Billing data",
+    "glyph": "cloud",
+    "lane": "branch",
+    "at": 0.6,
+    "from": "product"
+   },
+   {
+    "id": "chargebee",
+    "label": "Chargebee",
+    "tag": "Billing data",
+    "glyph": "cloud",
+    "lane": "branch",
+    "at": 0.8,
+    "from": "product"
+   },
+   {
+    "id": "usage",
+    "label": "Apollo.io + in-house sales platform",
+    "tag": "Usage data",
+    "glyph": "user",
+    "lane": "branch",
+    "at": 1.0,
+    "from": "product"
+   }
+  ],
+  "base": "",
+  "flows": [
+   {
+    "name": "A release ships",
+    "steps": [
+     {
+      "node": "commit",
+      "caption": "A change is committed."
+     },
+     {
+      "node": "ci",
+      "caption": "It enters the CI/CD pipeline I rebuilt.",
+      "path": "request"
+     },
+     {
+      "node": "perf",
+      "caption": "k6 load tests and Lighthouse performance baselines run.",
+      "path": "request"
+     },
+     {
+      "node": "product",
+      "caption": "It is released. Releases went from bi-weekly to 5× a day.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "Billing data syncs",
+    "steps": [
+     {
+      "node": "product",
+      "caption": "Customer, subscription and billing data leaves the product."
+     },
+     {
+      "node": "hubspot",
+      "caption": "It is synced to HubSpot."
+     },
+     {
+      "node": "chargebee",
+      "caption": "And to Chargebee."
+     }
+    ]
+   },
+   {
+    "name": "Usage is tracked",
+    "steps": [
+     {
+      "node": "product",
+      "caption": "Product usage is tracked per customer."
+     },
+     {
+      "node": "usage",
+      "caption": "It flows into Apollo.io."
+     },
+     {
+      "node": "usage",
+      "caption": "And into the in-house sales platform."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Delivery",
+     "items": [
+      {
+       "title": "Rebuilt CI/CD",
+       "text": "Releases went from bi-weekly to 5× a day."
+      },
+      {
+       "title": "Performance",
+       "text": "k6 load tests and Lighthouse performance baselines."
+      }
+     ]
+    },
+    {
+     "label": "Integrations",
+     "items": [
+      {
+       "title": "HubSpot and Chargebee",
+       "text": "Syncing customer, subscription and billing data."
+      },
+      {
+       "title": "Apollo.io and in-house sales platform",
+       "text": "Tracking product usage per customer."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "CI/CD",
+    "k6",
+    "Lighthouse",
+    "HubSpot",
+    "Chargebee",
+    "Apollo.io"
+   ]
+  }
+ },
+ "hopin": {
+  "kicker": "Hopin / 2021 / Senior Software Development Engineer",
+  "headline": "45 → ~15 min release pipeline, enabling ~20 releases a day",
+  "summary": "A new registration and ticketing platform for events, replacing the legacy registration system.",
+  "nodes": [
+   {
+    "id": "attendee",
+    "label": "Attendee",
+    "tag": "Outside",
+    "glyph": "user",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "page",
+    "label": "Registration page",
+    "tag": "Sign-up",
+    "glyph": "doc",
+    "lane": "request",
+    "at": 0.15
+   },
+   {
+    "id": "platform",
+    "label": "Registration + ticketing platform",
+    "tag": "New platform",
+    "glyph": "server",
+    "lane": "request",
+    "at": 0.55
+   },
+   {
+    "id": "access",
+    "label": "Per-event access",
+    "tag": "Ticketing",
+    "glyph": "lock",
+    "lane": "request",
+    "at": 0.95
+   },
+   {
+    "id": "builder",
+    "label": "Drag-and-drop page builder",
+    "tag": "Organiser",
+    "glyph": "screen",
+    "lane": "branch",
+    "at": 0.15,
+    "from": "page"
+   },
+   {
+    "id": "emails",
+    "label": "Confirmation + reminder emails",
+    "tag": "Automated",
+    "glyph": "doc",
+    "lane": "branch",
+    "at": 0.45,
+    "from": "platform"
+   },
+   {
+    "id": "pipeline",
+    "label": "Release pipeline",
+    "tag": "Shipping",
+    "glyph": "gear",
+    "lane": "branch",
+    "at": 0.68,
+    "from": "platform"
+   }
+  ],
+  "base": "",
+  "flows": [
+   {
+    "name": "An attendee registers",
+    "steps": [
+     {
+      "node": "attendee",
+      "caption": "Someone signs up for an event."
+     },
+     {
+      "node": "page",
+      "caption": "They register on the event’s page.",
+      "path": "request"
+     },
+     {
+      "node": "platform",
+      "caption": "The new registration and ticketing platform takes the registration.",
+      "path": "request"
+     },
+     {
+      "node": "access",
+      "caption": "Per-event ticketing works out which events this ticket covers.",
+      "path": "request"
+     },
+     {
+      "node": "access",
+      "caption": "The attendee is routed into only the events they can join."
+     },
+     {
+      "node": "emails",
+      "caption": "Confirmation and reminder emails go out automatically."
+     }
+    ]
+   },
+   {
+    "name": "An organiser builds a page",
+    "steps": [
+     {
+      "node": "builder",
+      "caption": "An organiser lays out their registration page on a drag-and-drop canvas."
+     },
+     {
+      "node": "builder",
+      "caption": "The page is composed from configurable dynamic UI blocks."
+     },
+     {
+      "node": "page",
+      "caption": "The result is the page attendees register on."
+     }
+    ]
+   },
+   {
+    "name": "A release ships",
+    "steps": [
+     {
+      "node": "pipeline",
+      "caption": "A change goes through the release pipeline."
+     },
+     {
+      "node": "pipeline",
+      "caption": "The pipeline was cut from 45 to ~15 minutes."
+     },
+     {
+      "node": "platform",
+      "caption": "That enables ~20 releases a day."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Platform",
+     "items": [
+      {
+       "title": "Registration + ticketing",
+       "text": "Replaced the legacy event registration system with a new platform."
+      },
+      {
+       "title": "Per-event ticketing",
+       "text": "Routes attendees into only the events they can join, with automated confirmation and reminder emails."
+      }
+     ]
+    },
+    {
+     "label": "Page builder",
+     "items": [
+      {
+       "title": "Drag-and-drop canvas",
+       "text": "Configurable dynamic UI blocks."
+      }
+     ]
+    },
+    {
+     "label": "Delivery",
+     "items": [
+      {
+       "title": "Release pipeline",
+       "text": "Cut from 45 to ~15 minutes, enabling ~20 releases a day."
+      }
+     ]
+    },
+    {
+     "label": "People",
+     "items": [
+      {
+       "title": "Interviewed candidates and mentored engineers"
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Registration + ticketing",
+    "Canvas page builder",
+    "Release pipeline"
+   ]
+  }
+ },
+ "vueai": {
+  "kicker": "Vue.ai / 2020 / Software Development Engineer",
+  "headline": "Auto-tagged on upload",
+  "summary": "Computer-vision models tag fashion product images the moment they are uploaded, so catalogues can be searched by attribute.",
+  "nodes": [
+   {
+    "id": "upload",
+    "label": "Product image upload",
+    "tag": "Input",
+    "glyph": "doc",
+    "lane": "request",
+    "at": 0.0
+   },
+   {
+    "id": "cv",
+    "label": "Computer-vision models",
+    "tag": "ML microservices",
+    "glyph": "spark",
+    "lane": "request",
+    "at": 0.4
+   },
+   {
+    "id": "dynamo",
+    "label": "Amazon DynamoDB",
+    "tag": "Tags",
+    "glyph": "db",
+    "lane": "request",
+    "at": 0.85
+   },
+   {
+    "id": "search",
+    "label": "Attribute search",
+    "tag": "Search",
+    "glyph": "rank",
+    "lane": "return",
+    "at": 0.6
+   },
+   {
+    "id": "catalogue",
+    "label": "Product catalogue",
+    "tag": "Catalogue",
+    "glyph": "grid",
+    "lane": "return",
+    "at": 0.15
+   },
+   {
+    "id": "cicd",
+    "label": "Jenkins + Spotinst",
+    "tag": "CI/CD",
+    "glyph": "gear",
+    "lane": "branch",
+    "at": 0.4,
+    "from": "cv"
+   }
+  ],
+  "base": "AWS",
+  "flows": [
+   {
+    "name": "An image is uploaded",
+    "steps": [
+     {
+      "node": "upload",
+      "caption": "A fashion product image is uploaded."
+     },
+     {
+      "node": "cv",
+      "caption": "Computer-vision models tag it: category, colour, pattern, sleeve.",
+      "path": "request"
+     },
+     {
+      "node": "dynamo",
+      "caption": "The tags are stored in Amazon DynamoDB, keyed by product ID.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "A catalogue search",
+    "steps": [
+     {
+      "node": "catalogue",
+      "caption": "Someone searches the catalogue by attribute."
+     },
+     {
+      "node": "search",
+      "caption": "The attribute search takes the query.",
+      "path": "return"
+     },
+     {
+      "node": "dynamo",
+      "caption": "It reads the stored tags."
+     },
+     {
+      "node": "catalogue",
+      "caption": "Matching products come back.",
+      "path": "return"
+     }
+    ]
+   },
+   {
+    "name": "A model service ships",
+    "steps": [
+     {
+      "node": "cicd",
+      "caption": "CI/CD for the ML microservices runs on Jenkins."
+     },
+     {
+      "node": "cicd",
+      "caption": "Spotinst is used alongside it, on AWS."
+     },
+     {
+      "node": "cv",
+      "caption": "The new version of the microservice goes live."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Tagging",
+     "items": [
+      {
+       "title": "Computer-vision models",
+       "text": "Auto-tag fashion product images on upload: category, colour, pattern, sleeve."
+      },
+      {
+       "title": "Amazon DynamoDB",
+       "text": "Tags stored keyed by product ID."
+      }
+     ]
+    },
+    {
+     "label": "Search",
+     "items": [
+      {
+       "title": "Catalogues searchable by attribute"
+      }
+     ]
+    },
+    {
+     "label": "Delivery",
+     "items": [
+      {
+       "title": "CI/CD for ML microservices",
+       "text": "On AWS with Jenkins and Spotinst."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Computer vision",
+    "Amazon DynamoDB",
+    "AWS",
+    "Jenkins",
+    "Spotinst"
+   ]
+  }
+ },
+ "weinvest": {
+  "kicker": "WeInvest / 2019 / Software Development Engineer",
+  "headline": "Daily syncs from mutual fund (NAV) and Singapore stock market feeds",
+  "summary": "Market data comes in every day; personalised portfolio dashboards go out.",
+  "nodes": [
+   {
+    "id": "feeds",
+    "label": "NAV + Singapore stock market feeds",
+    "tag": "External",
+    "glyph": "chart",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "sync",
+    "label": "Daily sync",
+    "tag": "Every day",
+    "glyph": "gear",
+    "lane": "request",
+    "at": 0.15
+   },
+   {
+    "id": "store",
+    "label": "Portfolio data",
+    "tag": "Stored",
+    "glyph": "db",
+    "lane": "request",
+    "at": 0.5
+   },
+   {
+    "id": "api",
+    "label": "GraphQL API",
+    "tag": "API",
+    "glyph": "code",
+    "lane": "request",
+    "at": 0.85
+   },
+   {
+    "id": "dash",
+    "label": "Portfolio dashboard",
+    "tag": "Investor",
+    "glyph": "screen",
+    "lane": "branch",
+    "at": 0.7,
+    "from": "api"
+   },
+   {
+    "id": "trackers",
+    "label": "Retirement + gold trackers",
+    "tag": "Trackers",
+    "glyph": "chart",
+    "lane": "branch",
+    "at": 1.0,
+    "from": "api"
+   }
+  ],
+  "base": "",
+  "flows": [
+   {
+    "name": "Daily sync",
+    "steps": [
+     {
+      "node": "feeds",
+      "caption": "Every day, mutual fund NAVs are pulled from the feed."
+     },
+     {
+      "node": "feeds",
+      "caption": "Singapore stock market prices are synced daily too."
+     },
+     {
+      "node": "sync",
+      "caption": "The daily sync brings both in.",
+      "path": "request"
+     },
+     {
+      "node": "store",
+      "caption": "The day’s data is stored, ready for the API.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "A dashboard loads",
+    "steps": [
+     {
+      "node": "dash",
+      "caption": "A personalised portfolio dashboard sends its query."
+     },
+     {
+      "node": "api",
+      "caption": "The GraphQL API takes the query."
+     },
+     {
+      "node": "store",
+      "caption": "The API reads the portfolio data."
+     },
+     {
+      "node": "dash",
+      "caption": "The investor sees their own portfolio."
+     }
+    ]
+   },
+   {
+    "name": "The trackers",
+    "steps": [
+     {
+      "node": "api",
+      "caption": "The trackers use the same GraphQL API."
+     },
+     {
+      "node": "trackers",
+      "caption": "One is a retirement-planning tracker."
+     },
+     {
+      "node": "trackers",
+      "caption": "The other is a gold-investment tracker."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Data in",
+     "items": [
+      {
+       "title": "Daily syncs",
+       "text": "From mutual fund (NAV) and Singapore stock market feeds."
+      }
+     ]
+    },
+    {
+     "label": "Views out",
+     "items": [
+      {
+       "title": "Personalised portfolio dashboards",
+       "text": "On a GraphQL API."
+      },
+      {
+       "title": "Trackers",
+       "text": "Retirement-planning and gold-investment trackers."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "GraphQL",
+    "NAV + stock feeds"
+   ]
+  }
+ },
+ "freshworks": {
+  "kicker": "Freshworks / 2017 / Software Engineer",
+  "headline": "Every call becomes a ticket",
+  "summary": "Core engineer on Freshcaller, the cloud contact centre, from beta to GA.",
+  "nodes": [
+   {
+    "id": "phone",
+    "label": "Browser softphone",
+    "tag": "Agent",
+    "glyph": "phone",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "twilio",
+    "label": "Twilio Voice APIs",
+    "tag": "Voice",
+    "glyph": "cloud",
+    "lane": "request",
+    "at": 0.15
+   },
+   {
+    "id": "fc",
+    "label": "Freshcaller",
+    "tag": "Contact centre",
+    "glyph": "server",
+    "lane": "request",
+    "at": 0.55
+   },
+   {
+    "id": "ticket",
+    "label": "Ticket",
+    "tag": "Record",
+    "glyph": "doc",
+    "lane": "request",
+    "at": 0.95
+   },
+   {
+    "id": "sso",
+    "label": "Company-wide SSO",
+    "tag": "Sign-in",
+    "glyph": "lock",
+    "lane": "branch",
+    "at": 0.3,
+    "from": "fc"
+   },
+   {
+    "id": "data",
+    "label": "Shared + dedicated databases",
+    "tag": "Tenant data",
+    "glyph": "db",
+    "lane": "branch",
+    "at": 0.55,
+    "from": "fc"
+   },
+   {
+    "id": "sister",
+    "label": "Freshdesk + Freshsales",
+    "tag": "Integrations",
+    "glyph": "grid",
+    "lane": "branch",
+    "at": 0.8,
+    "from": "fc"
+   }
+  ],
+  "base": "Multi-tenant Ruby on Rails · data centres in the US, EU, India and Australia",
+  "flows": [
+   {
+    "name": "A call arrives",
+    "steps": [
+     {
+      "node": "phone",
+      "caption": "An agent takes the call in the browser."
+     },
+     {
+      "node": "twilio",
+      "caption": "The calling runs on Twilio Voice APIs.",
+      "path": "request"
+     },
+     {
+      "node": "fc",
+      "caption": "Freshcaller, the cloud contact centre, handles the call.",
+      "path": "request"
+     },
+     {
+      "node": "ticket",
+      "caption": "Every call becomes a ticket.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "Where tenant data lives",
+    "steps": [
+     {
+      "node": "fc",
+      "caption": "Freshcaller runs on a multi-tenant platform."
+     },
+     {
+      "node": "data",
+      "caption": "Most tenants share a database, isolated from each other at query level."
+     },
+     {
+      "node": "data",
+      "caption": "The largest customers, such as Ola, get a dedicated database."
+     }
+    ]
+   },
+   {
+    "name": "Sign-in and integrations",
+    "steps": [
+     {
+      "node": "sso",
+      "caption": "Company-wide SSO signs the user in."
+     },
+     {
+      "node": "sister",
+      "caption": "Freshcaller integrates with Freshdesk."
+     },
+     {
+      "node": "sister",
+      "caption": "It integrates with Freshsales too."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Product",
+     "items": [
+      {
+       "title": "Freshcaller",
+       "text": "Core engineer on the cloud contact centre, from beta to GA."
+      },
+      {
+       "title": "Browser-based calling",
+       "text": "On Twilio Voice APIs; every call becomes a ticket."
+      }
+     ]
+    },
+    {
+     "label": "Platform",
+     "items": [
+      {
+       "title": "Multi-tenant Ruby on Rails",
+       "text": "Hosted in regional data centres in the US, EU, India and Australia."
+      },
+      {
+       "title": "Tenant isolation",
+       "text": "At query level, with dedicated databases for the largest customers such as Ola."
+      }
+     ]
+    },
+    {
+     "label": "Integrations",
+     "items": [
+      {
+       "title": "Freshdesk and Freshsales"
+      },
+      {
+       "title": "Company-wide SSO"
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Ruby on Rails",
+    "Twilio Voice",
+    "Multi-tenant",
+    "SSO"
+   ]
+  }
+ },
+ "cognizant": {
+  "kicker": "Cognizant / 2015 / Programmer Analyst",
+  "headline": "Mainframe → Java web app",
+  "summary": "Chubb Insurance’s claims and billing applications moved off the mainframe and onto the web.",
+  "nodes": [
+   {
+    "id": "form",
+    "label": "AJAX dynamic form",
+    "tag": "Browser",
+    "glyph": "screen",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "java",
+    "label": "Java web application",
+    "tag": "New",
+    "glyph": "code",
+    "lane": "request",
+    "at": 0.45
+   },
+   {
+    "id": "lookup",
+    "label": "Back-end lookup",
+    "tag": "Data",
+    "glyph": "db",
+    "lane": "request",
+    "at": 0.9
+   },
+   {
+    "id": "mainframe",
+    "label": "Mainframe claims + billing",
+    "tag": "Replaced",
+    "glyph": "server",
+    "lane": "branch",
+    "at": 0.45,
+    "from": "java"
+   }
+  ],
+  "base": "CMMI Level 5 process",
+  "flows": [
+   {
+    "name": "Mainframe to web",
+    "steps": [
+     {
+      "node": "mainframe",
+      "caption": "Chubb Insurance’s claims application runs on the mainframe."
+     },
+     {
+      "node": "mainframe",
+      "caption": "So does its billing application."
+     },
+     {
+      "node": "java",
+      "caption": "Both are moved to a Java web application."
+     }
+    ]
+   },
+   {
+    "name": "A form fills itself in",
+    "steps": [
+     {
+      "node": "form",
+      "caption": "An AJAX dynamic form asks the back end for data, without reloading the page."
+     },
+     {
+      "node": "java",
+      "caption": "The Java application runs a back-end lookup.",
+      "path": "request"
+     },
+     {
+      "node": "lookup",
+      "caption": "The lookup finds the data.",
+      "path": "request"
+     },
+     {
+      "node": "form",
+      "caption": "The form fields are auto-filled from the lookup.",
+      "path": "return"
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Migration",
+     "items": [
+      {
+       "title": "Mainframe to Java",
+       "text": "Moved Chubb Insurance’s mainframe claims and billing applications to a Java web application."
+      }
+     ]
+    },
+    {
+     "label": "Forms",
+     "items": [
+      {
+       "title": "AJAX dynamic forms",
+       "text": "Auto-filled from back-end lookups."
+      }
+     ]
+    },
+    {
+     "label": "Process",
+     "items": [
+      {
+       "title": "CMMI Level 5"
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Java",
+    "AJAX",
+    "Mainframe migration"
+   ]
+  }
+ },
+ "site": {
+  "kicker": "This site / How it works",
+  "headline": "How nareshnavinash.github.io is built",
+  "summary": "One file, resume.json, feeds both the site’s content pipeline and its “Ask about Naresh” chat.",
+  "nodes": [
+   {
+    "id": "resume",
+    "label": "resume.json",
+    "tag": "Source of truth",
+    "glyph": "doc",
+    "lane": "outside",
+    "at": 0.0
+   },
+   {
+    "id": "scripts",
+    "label": "Build scripts",
+    "tag": "Prepare",
+    "glyph": "code",
+    "lane": "request",
+    "at": 0.15
+   },
+   {
+    "id": "vite",
+    "label": "Vite build",
+    "tag": "Bundle",
+    "glyph": "gear",
+    "lane": "request",
+    "at": 0.55
+   },
+   {
+    "id": "pages",
+    "label": "GitHub Pages",
+    "tag": "Live site",
+    "glyph": "cloud",
+    "lane": "request",
+    "at": 0.95
+   },
+   {
+    "id": "search",
+    "label": "Fuse.js search + guards",
+    "tag": "Chat",
+    "glyph": "rank",
+    "lane": "return",
+    "at": 0.8
+   },
+   {
+    "id": "cache",
+    "label": "Answer cache",
+    "tag": "Chat",
+    "glyph": "db",
+    "lane": "return",
+    "at": 0.5
+   },
+   {
+    "id": "proxy",
+    "label": "Cloudflare Worker proxy",
+    "tag": "Chat",
+    "glyph": "lock",
+    "lane": "return",
+    "at": 0.2
+   }
+  ],
+  "base": "",
+  "flows": [
+   {
+    "name": "The site builds",
+    "steps": [
+     {
+      "node": "resume",
+      "caption": "resume.json is the single source of truth."
+     },
+     {
+      "node": "scripts",
+      "caption": "A monthly GitHub Action starts a content refresh.",
+      "path": "request"
+     },
+     {
+      "node": "scripts",
+      "caption": "Build scripts fetch GitHub repos and Medium articles, and capture repo screenshots with Playwright."
+     },
+     {
+      "node": "scripts",
+      "caption": "They prerender the profile page and update the sitemap."
+     },
+     {
+      "node": "vite",
+      "caption": "Vite builds the site.",
+      "path": "request"
+     },
+     {
+      "node": "pages",
+      "caption": "It is served from GitHub Pages.",
+      "path": "request"
+     }
+    ]
+   },
+   {
+    "name": "A visitor asks a question",
+    "steps": [
+     {
+      "node": "pages",
+      "caption": "A visitor asks the “Ask about Naresh” chat a question."
+     },
+     {
+      "node": "search",
+      "caption": "Fuse.js searches chunks of the resume for the parts that match.",
+      "path": "return"
+     },
+     {
+      "node": "search",
+      "caption": "Intent and off-topic guards check the question."
+     },
+     {
+      "node": "cache",
+      "caption": "A cache holds 30 pre-generated answers. A match is answered from here.",
+      "path": "return"
+     },
+     {
+      "node": "proxy",
+      "caption": "Otherwise it goes to a Cloudflare Worker proxy, which hides the keys and rate-limits per IP.",
+      "path": "return"
+     },
+     {
+      "node": "proxy",
+      "caption": "Groq writes the answer, with Gemini Flash as fallback, and the answer cites its sources."
+     }
+    ]
+   }
+  ],
+  "panel": {
+   "groups": [
+    {
+     "label": "Content",
+     "items": [
+      {
+       "title": "resume.json",
+       "text": "The single source of truth."
+      },
+      {
+       "title": "Build scripts",
+       "text": "Fetch GitHub repos and Medium articles, capture repo screenshots with Playwright, prerender the profile page and update the sitemap."
+      },
+      {
+       "title": "Vite + GitHub Pages",
+       "text": "Vite build, served from GitHub Pages; a monthly GitHub Action refreshes content."
+      }
+     ]
+    },
+    {
+     "label": "“Ask about Naresh” chat",
+     "items": [
+      {
+       "title": "Search and guards",
+       "text": "Resume chunker, Fuse.js search, intent and off-topic guards."
+      },
+      {
+       "title": "Answers",
+       "text": "A cache of 30 pre-generated answers, then Groq with Gemini Flash as fallback; answers cite their sources."
+      },
+      {
+       "title": "Cloudflare Worker proxy",
+       "text": "Hides keys and rate-limits per IP."
+      }
+     ]
+    }
+   ],
+   "chips": [
+    "Vite",
+    "GitHub Pages",
+    "GitHub Actions",
+    "Playwright",
+    "Fuse.js",
+    "Groq",
+    "Gemini Flash",
+    "Cloudflare Workers"
+   ]
+  }
+ }
+}

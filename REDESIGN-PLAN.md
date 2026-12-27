@@ -4,20 +4,18 @@ Working notes for replacing the homepage with the 3D "career flight". Written De
 
 ## Decision
 
-- **Direction chosen:** the scroll-driven *Career flight*, with a per-role 3D *system view* opened from each company stop ("See the system I built").
-- **Not chosen:** the "Built city" diorama and the standalone "Living system map" (its system views were folded into the flight).
+- **Direction chosen (Dec 2026): "Aurora".** Editorial typography over one continuous stream of fine-line ribbons. Each role re-braids the stream into a structure that means something for that role; the home screen fans out all eight career strands from a 2015 origin. No 3D props, no particles, no bloom.
+- **"What I built" per role:** a full-screen view where the strands straighten into a request/return loop with glyph nodes, a travelling pulse, step captions, named flows and a case-study panel. Data-driven from `details.json`.
+- **Rejected along the way:** 3D set pieces on a road ("old blurry video game"), then a hairline/glass restyle of the same objects ("objects still look odd"), dust and particle fields, a long raw-text landing. Other directions explored and not chosen: Spatial interface (DOM panels in depth), Liquid glass, Soft isometric, Data sculpture (point clouds), and Signal field variants Ribbons in depth and Contour terrain. Saved in `prototypes/explorations/`.
 - **Why a rebuild at all:** the profile page has no WebGL (the deployed `js/three-scene.js` is never loaded; the "depth" is CSS card tilt), and the drivable world is mostly Bruno Simon's folio-2025 art, so neither shows original front-end or back-end ability.
 
 ## Prototype
 
-- Source is saved in `prototypes/career-flight/`:
-  - `index.html` — merged page (what the artifact shows).
-  - `flight.src.html` — the flight alone, with `<!-- SYSMAP-STYLE -->`, `<!-- SYSMAP-ROOT -->`, `<!-- SYSMAP-SCRIPT -->` markers.
-  - `system-map.src.html` — the system views, as three `EMBED BLOCK n of 3` blocks plus a test harness.
-  - `merge.py` — pastes the three blocks into the markers.
-- Single file, plain modules, three.js 0.183.1 from jsDelivr via import map, `WebGLRenderer`, everything procedural (no models, textures or fetches).
-- Overlay contract: `window.SystemMap.open(roleId, { accent })`, `close()`, `isOpen()`; events `sysmap:close` and `sysmap:role` (`detail.roleId`). Role ids: `picari`, `tg-em`, `tg-lead`, `hopin`, `vueai`, `weinvest`, `freshworks`, `cognizant`, `site`.
-- Test hook: `window.__flight` (`renderAt`, `probe`) for deterministic frames and the overlap check.
+- `prototypes/aurora/index.html` is the current prototype (what the artifact shows): single file, raw WebGL2 fragment shader, no libraries.
+- It is generated: `build.py` fills `page.tpl.html` (content came from the earlier flight prototype), then `/*DETAILS-DATA*/ null` is replaced with `details.json`. Edit the template and the JSON, not `index.html`. `SPEC.md` has the details schema; `validate.js` checks it.
+- Test hook: `window.__aurora` (`jumpTo(n)`, `openDetail(id)`, `closeDetail()`, `state()`).
+- `prototypes/career-flight/` is the superseded three.js version, kept for its vetted content.
+- Role ids: `picari`, `tg-em`, `tg-lead`, `hopin`, `vueai`, `weinvest`, `freshworks`, `cognizant`, `site`.
 
 ## Content rules
 
@@ -41,7 +39,7 @@ Working notes for replacing the homepage with the 3D "career flight". Written De
 
 1. **Homepage entry.** Put the page in `sources/index.html` (Vite root), never directly in `docs/` (`vite.config.js:22` empties `docs/` each build). Split the single file into modules; add any new page to Vite `input`.
 2. **Generate content from `resume.json` at build** (stops, "Career in detail", skills, certs, repos, articles, counts 850 / 42) so the monthly refresh keeps working. Keep the text as static HTML in the built page.
-3. **Self-host three.js and fonts**; lazy-load the 3D after the text paints.
+3. **Self-host fonts**; start the shader after the text paints (the Aurora page needs no three.js).
 4. **Timers.** Count from `2015-06-30T00:00:00Z` and `2023-08-01T00:00:00Z` ("leading human + AI teams"), format `Ny Nm Nd` + `HH:MM:SS` (as `js/app.js:695-778`).
 5. **AI chat.** Build with `VITE_PROXY_URL` set (committed bundle has empty proxy URLs at `js/naresh-ai.mjs:1929,1940`, so only the 30 cached answers work). Deploy `proxy/worker.js` (Groq, then Gemini); move the 10/day limit server-side (worker limit is in-memory, client limit is localStorage). Regenerate `ai-cache.json`; remap source chips to new section ids. Until then, label it honestly; remove "naresh.ai · live".
 6. **Parity items to carry over** (from the gap analysis): contact block, EM people-management evidence, six leadership principles, three About cards, 12 repos with source/demo links and screenshots, 12 articles, book with Amazon link, 11 certifications, education, company links, X / npm / PyPI / RubyGems links, link to the 3D world, day/night theme (prototype is dark only), ⌘K palette, sound (optional), skip link.
