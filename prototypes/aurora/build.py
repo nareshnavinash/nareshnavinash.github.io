@@ -48,8 +48,24 @@ for n, b in enumerate(blocks):
     rail.append(f'<a href="#stop-{y}" aria-label="{y}"><span class="c">{y[:2]}</span>{y[2:]}</a>')
 sheets = re.search(r'(<section class="sheet" id="sheet-lead".*?)\s*<section class="sheet" id="sheet-role"', src, re.S).group(1)
 sheets = re.sub(r'\n    ', '\n', sheets)
-jsonld = re.search(r'<script type="application/ld\+json">.*?</script>', src, re.S).group(0)
+import json
+sheets = re.sub(r'\s*<div class="card chat" role="note">.*?</div>', '', sheets, flags=re.S)
+sheets = sheets.replace('<a href="https://nareshnavinash.github.io/world.html" target="_blank" rel="noopener">Drive the 3D world ↗</a>', '<a href="/world.html">Drive the 3D world ↗</a>')
+assert 'card chat' not in sheets and '/world.html">Drive' in sheets
+U = 'https://nareshnavinash.github.io/'
+jsonld = '<script type="application/ld+json">\n' + json.dumps({'@context': 'https://schema.org', '@graph': [
+    {'@type': 'Person', '@id': U + '#naresh-sekar', 'name': 'Naresh Sekar', 'url': U, 'image': U + 'social/share-image.jpg',
+     'jobTitle': 'Founding Engineer / Engineering Manager',
+     'description': 'Founding Engineer / Engineering Manager at Picari. 11+ years in software, previously Engineering Manager at TestGorilla.',
+     'worksFor': {'@type': 'Organization', 'name': 'Picari', 'url': 'https://picari.ai'},
+     'alumniOf': {'@type': 'CollegeOrUniversity', 'name': 'Anna University'},
+     'sameAs': ['https://github.com/nareshnavinash', 'https://www.linkedin.com/in/nareshnavinash/', 'https://medium.com/@nareshnavinash',
+                'https://x.com/navinashnaresh', 'https://www.npmjs.com/~nareshnavinash', 'https://pypi.org/user/nareshnavinash/', 'https://rubygems.org/profiles/nareshnavinash']},
+    {'@type': 'WebSite', '@id': U + '#website', 'url': U, 'name': 'Naresh Sekar', 'inLanguage': 'en',
+     'about': {'@id': U + '#naresh-sekar'}, 'author': {'@id': U + '#naresh-sekar'}}]}, indent=1, ensure_ascii=False) + '\n</script>'
 page = tpl.replace('@@JSONLD@@', jsonld).replace('@@RAIL@@', ''.join(rail)).replace('@@STOPS@@', '\n'.join(out)).replace('@@SHEETS@@', sheets)
+low = page.lower()
+assert 'prototype' not in low and 'artifact' not in low and 'claude:search' not in low and 'mailto:' not in low and 'tel:' not in low
 assert '@@' not in page and page.count('/*DETAILS-DATA*/') == 1 and page.count('<h1') == 1
 open('page.html', 'w', encoding='utf-8').write(page)
 print(len(page), 'bytes')

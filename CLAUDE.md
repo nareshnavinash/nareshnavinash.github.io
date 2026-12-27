@@ -6,6 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Interactive 3D portfolio for Naresh Sekar, built on Bruno Simon's folio-2025. Features a driveable 3D world (Three.js WebGPU + Rapier physics) where visitors explore career sections. Also includes a separate static profile page (`profile.html`) for SEO/social sharing.
 
+## Current layout (Dec 2026, overrides stale notes below)
+
+- `/` homepage: `sources/index.html`, a single self-contained "Aurora" page (inline CSS + one inline script, raw WebGL2, no imports). Edit it directly.
+- `/world.html`: optional 3D world, code in `sources/Game/` (`src/` is dead code).
+- `/profile.html`: résumé page (`profile.html`, `js/`, `css/`), prerendered from `resume.json`.
+- See `REDESIGN-PLAN.md` for decisions and open items.
+
 ## Commands
 
 | Task                   | Command                                                         |

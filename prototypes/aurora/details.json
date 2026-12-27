@@ -1349,128 +1349,107 @@
  "site": {
   "kicker": "This site / How it works",
   "headline": "How nareshnavinash.github.io is built",
-  "summary": "One file, resume.json, feeds both the site’s content pipeline and its “Ask about Naresh” chat.",
+  "summary": "A static page on GitHub Pages. Every word is in the HTML, and one WebGL2 shader draws the light. No framework.",
   "nodes": [
    {
-    "id": "resume",
-    "label": "resume.json",
-    "tag": "Source of truth",
+    "id": "html",
+    "label": "One HTML page",
+    "tag": "Content",
     "glyph": "doc",
     "lane": "outside",
     "at": 0.0
    },
    {
-    "id": "scripts",
-    "label": "Build scripts",
-    "tag": "Prepare",
-    "glyph": "code",
+    "id": "pages",
+    "label": "GitHub Pages",
+    "tag": "Static hosting",
+    "glyph": "cloud",
     "lane": "request",
     "at": 0.15
    },
    {
-    "id": "vite",
-    "label": "Vite build",
-    "tag": "Bundle",
-    "glyph": "gear",
+    "id": "text",
+    "label": "Text first",
+    "tag": "HTML + CSS",
+    "glyph": "screen",
     "lane": "request",
     "at": 0.55
    },
    {
-    "id": "pages",
-    "label": "GitHub Pages",
-    "tag": "Live site",
-    "glyph": "cloud",
+    "id": "shader",
+    "label": "WebGL2 shader",
+    "tag": "Strands of light",
+    "glyph": "spark",
     "lane": "request",
     "at": 0.95
    },
    {
-    "id": "search",
-    "label": "Fuse.js search + guards",
-    "tag": "Chat",
-    "glyph": "rank",
+    "id": "scroll",
+    "label": "Your scroll",
+    "tag": "Input",
+    "glyph": "user",
     "lane": "return",
-    "at": 0.8
+    "at": 0.75
    },
    {
-    "id": "cache",
-    "label": "Answer cache",
-    "tag": "Chat",
-    "glyph": "db",
+    "id": "labels",
+    "label": "HTML labels",
+    "tag": "Over the canvas",
+    "glyph": "code",
     "lane": "return",
-    "at": 0.5
-   },
-   {
-    "id": "proxy",
-    "label": "Cloudflare Worker proxy",
-    "tag": "Chat",
-    "glyph": "lock",
-    "lane": "return",
-    "at": 0.2
+    "at": 0.3
    }
   ],
   "base": "",
   "flows": [
    {
-    "name": "The site builds",
+    "name": "The page loads",
     "steps": [
      {
-      "node": "resume",
-      "caption": "resume.json is the single source of truth."
-     },
-     {
-      "node": "scripts",
-      "caption": "A monthly GitHub Action starts a content refresh.",
-      "path": "request"
-     },
-     {
-      "node": "scripts",
-      "caption": "Build scripts fetch GitHub repos and Medium articles, and capture repo screenshots with Playwright."
-     },
-     {
-      "node": "scripts",
-      "caption": "They prerender the profile page and update the sitemap."
-     },
-     {
-      "node": "vite",
-      "caption": "Vite builds the site.",
-      "path": "request"
+      "node": "html",
+      "caption": "Every word of this page is written into one HTML file, so search engines and browsers without JavaScript get all of it."
      },
      {
       "node": "pages",
-      "caption": "It is served from GitHub Pages.",
+      "caption": "GitHub Pages serves it as a static file. There is no server code behind it.",
       "path": "request"
+     },
+     {
+      "node": "text",
+      "caption": "The text paints first, with plain HTML and CSS.",
+      "path": "request"
+     },
+     {
+      "node": "shader",
+      "caption": "Then one WebGL2 fragment shader draws the strands of light. No framework and no 3D library.",
+      "path": "request"
+     },
+     {
+      "node": "shader",
+      "caption": "Without WebGL the page falls back to a still background and stays fully readable."
      }
     ]
    },
    {
-    "name": "A visitor asks a question",
+    "name": "You scroll",
     "steps": [
      {
-      "node": "pages",
-      "caption": "A visitor asks the “Ask about Naresh” chat a question."
+      "node": "shader",
+      "caption": "Each role is a set of strands: what came in, what I built, and the outcome."
      },
      {
-      "node": "search",
-      "caption": "Fuse.js searches chunks of the resume for the parts that match.",
+      "node": "scroll",
+      "caption": "Scrolling blends one role’s strands into the next. The scroll itself stays the browser’s own.",
       "path": "return"
      },
      {
-      "node": "search",
-      "caption": "Intent and off-topic guards check the question."
-     },
-     {
-      "node": "cache",
-      "caption": "A cache holds 30 pre-generated answers. A match is answered from here.",
+      "node": "labels",
+      "caption": "The labels are HTML placed over the canvas, so they stay sharp at any size.",
       "path": "return"
      },
      {
-      "node": "proxy",
-      "caption": "Otherwise it goes to a Cloudflare Worker proxy, which hides the keys and rate-limits per IP.",
-      "path": "return"
-     },
-     {
-      "node": "proxy",
-      "caption": "Groq writes the answer, with Gemini Flash as fallback, and the answer cites its sources."
+      "node": "labels",
+      "caption": "If frames run slow the canvas resolution steps down. The text is not affected."
      }
     ]
    }
@@ -1478,49 +1457,47 @@
   "panel": {
    "groups": [
     {
-     "label": "Content",
+     "label": "This page",
      "items": [
       {
-       "title": "resume.json",
-       "text": "The single source of truth."
+       "title": "Static HTML",
+       "text": "All content is in the page itself, readable without JavaScript and by search engines."
       },
       {
-       "title": "Build scripts",
-       "text": "Fetch GitHub repos and Medium articles, capture repo screenshots with Playwright, prerender the profile page and update the sitemap."
+       "title": "One WebGL2 shader",
+       "text": "Hand-written GLSL for the strands of light. No framework, no 3D library."
       },
       {
-       "title": "Vite + GitHub Pages",
-       "text": "Vite build, served from GitHub Pages; a monthly GitHub Action refreshes content."
+       "title": "Calm by default",
+       "text": "Honours reduced motion, pauses in a hidden tab and falls back to a still background without WebGL."
       }
      ]
     },
     {
-     "label": "“Ask about Naresh” chat",
+     "label": "Rest of the site",
      "items": [
       {
-       "title": "Search and guards",
-       "text": "Resume chunker, Fuse.js search, intent and off-topic guards."
+       "title": "Résumé page",
+       "text": "A separate page with its content loaded from resume.json and prerendered at build time."
       },
       {
-       "title": "Answers",
-       "text": "A cache of 30 pre-generated answers, then Groq with Gemini Flash as fallback; answers cite their sources."
+       "title": "3D world",
+       "text": "A drivable version of this portfolio, built on Bruno Simon’s folio-2025."
       },
       {
-       "title": "Cloudflare Worker proxy",
-       "text": "Hides keys and rate-limits per IP."
+       "title": "Build and hosting",
+       "text": "Vite build, served from GitHub Pages."
       }
      ]
     }
    ],
    "chips": [
+    "HTML",
+    "CSS",
+    "WebGL2",
+    "GLSL",
     "Vite",
-    "GitHub Pages",
-    "GitHub Actions",
-    "Playwright",
-    "Fuse.js",
-    "Groq",
-    "Gemini Flash",
-    "Cloudflare Workers"
+    "GitHub Pages"
    ]
   }
  }

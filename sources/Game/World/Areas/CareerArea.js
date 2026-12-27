@@ -4,6 +4,7 @@ import { color, float, Fn, luminance, max, mix, positionGeometry, step, texture,
 import gsap from 'gsap'
 import { clamp } from 'three/src/math/MathUtils.js'
 import { Area } from './Area.js'
+import { displayRole } from '../../../data/currentTitle.js'
 
 // Career entries derived from centralized resume.json
 const resumeRes = await fetch('/data/resume.json')
@@ -20,7 +21,7 @@ const careerEntries = resumeData.career.positions
             const bEnd = b.endYear ? b.endYear + (b.endMonth - 1) / 12 : Infinity
             return aEnd > bEnd ? a : b
         })
-        const role = roles[0].shortRole
+        const role = displayRole(company.company, roles[0], true)
         return {
             company: company.company,
             role,
@@ -167,9 +168,10 @@ export class CareerArea extends Area {
                 line.hasEnd = entry.end !== null
                 line.texture = this.generateCareerTexture(entry.company, entry.role)
             } else {
+                // More slabs than career entries: keep the slab but leave it blank
                 line.size = parseFloat(line.group.userData.size)
                 line.hasEnd = line.group.userData.hasEnd
-                line.texture = this.game.resources[`${line.group.userData.texture}Texture`]
+                line.texture = this.generateCareerTexture('', '')
             }
 
             line.stone = line.group.children.find((child) => child.name.startsWith('stone'))
@@ -247,7 +249,12 @@ export class CareerArea extends Area {
         ctx.fillText(company, width / 2, height * 0.38)
 
         // Role in G channel → dark subdued text
-        ctx.font = "400 22px 'Nunito', Arial, sans-serif"
+        let roleSize = 22
+        ctx.font = `400 ${roleSize}px 'Nunito', Arial, sans-serif`
+        while (roleSize > 12 && ctx.measureText(role).width > width - 24) {
+            roleSize--
+            ctx.font = `400 ${roleSize}px 'Nunito', Arial, sans-serif`
+        }
         ctx.fillStyle = 'rgb(0, 255, 0)'
         ctx.fillText(role, width / 2, height * 0.72)
 

@@ -1,9 +1,29 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Game-DAJLgbQY.js","./preload-helper-PPVm8Dsz.js","./MiniMap-3cS_gu4K.js","./three.core-RE2ucuTm.js","./threejs-override-CR_l8rl2.js"])))=>i.map(i=>d[i]);
-import "./modulepreload-polyfill-B5Qt9EMX.js";
-import { _ as t } from "./preload-helper-PPVm8Dsz.js";
-import { b as n } from "./three.core-RE2ucuTm.js";
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Game-CFLb8hIL.js","./preload-helper-PPVm8Dsz.js","./MiniMap-DR73A9XF.js","./three.core-RE2ucuTm.js","./threejs-override-CR_l8rl2.js"])))=>i.map(i=>d[i]);
+import { _ as a } from "./preload-helper-PPVm8Dsz.js";
+import { b as u } from "./three.core-RE2ucuTm.js";
 (async () => {
-  const r = await fetch("/data/resume.json"), e = await r.json(), a = `
+  (function() {
+    const i = document.createElement("link").relList;
+    if (i && i.supports && i.supports("modulepreload")) return;
+    for (const e of document.querySelectorAll('link[rel="modulepreload"]')) s(e);
+    new MutationObserver((e) => {
+      for (const o of e) if (o.type === "childList") for (const n of o.addedNodes) n.tagName === "LINK" && n.rel === "modulepreload" && s(n);
+    }).observe(document, {
+      childList: true,
+      subtree: true
+    });
+    function c(e) {
+      const o = {};
+      return e.integrity && (o.integrity = e.integrity), e.referrerPolicy && (o.referrerPolicy = e.referrerPolicy), e.crossOrigin === "use-credentials" ? o.credentials = "include" : e.crossOrigin === "anonymous" ? o.credentials = "omit" : o.credentials = "same-origin", o;
+    }
+    function s(e) {
+      if (e.ep) return;
+      e.ep = true;
+      const o = c(e);
+      fetch(e.href, o);
+    }
+  })();
+  const d = await fetch("/data/resume.json"), r = await d.json(), l = `
 \u2588\u2588\u2588\u2557   \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2557  \u2588\u2588\u2557\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557
 \u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2551\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255D\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255D\u2588\u2588\u2551  \u2588\u2588\u2551\u255A\u2550\u255D\u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255D
 \u2588\u2588\u2554\u2588\u2588\u2557 \u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551\u2588\u2588\u2588\u2588\u2588\u2588\u2554\u255D\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551   \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557
@@ -20,16 +40,16 @@ import { b as n } from "./three.core-RE2ucuTm.js";
 
 \u2554\u2550 Intro \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
 \u2551 Thank you for visiting my portfolio, you sneaky developer!
-\u2551 I'm ${e.personal.name}, ${e.personal.bio}.
+\u2551 I'm ${r.personal.name}, ${r.personal.bio}.
 \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255D
 
 \u2554\u2550 Connect \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
-\u2551 Mail     \u21D2 ${e.personal.email}
-\u2551 LinkedIn \u21D2 ${e.social.linkedin.url}
-\u2551 GitHub   \u21D2 ${e.social.github.url}
-\u2551 Medium   \u21D2 ${e.social.medium.url}
-\u2551 npm      \u21D2 ${e.social.npm.url}
-\u2551 PyPI     \u21D2 ${e.social.pypi.url}
+\u2551 Mail     \u21D2 ${r.personal.email}
+\u2551 LinkedIn \u21D2 ${r.social.linkedin.url}
+\u2551 GitHub   \u21D2 ${r.social.github.url}
+\u2551 Medium   \u21D2 ${r.social.medium.url}
+\u2551 npm      \u21D2 ${r.social.npm.url}
+\u2551 PyPI     \u21D2 ${r.social.pypi.url}
 \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255D
 
 \u2554\u2550 Debug \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
@@ -40,15 +60,15 @@ import { b as n } from "./three.core-RE2ucuTm.js";
 \u2554\u2550 Credits \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557
 \u2551 This 3D world is based on folio-2025 by Bruno Simon (MIT license).
 \u2551 https://github.com/brunosimon/folio-2025
-\u2551 Built with Three.js (release: ${n}), Rapier physics, and Howler.js audio.
+\u2551 Built with Three.js (release: ${u}), Rapier physics, and Howler.js audio.
 \u2551 Music by Kounine (CC0 license) \u21D2 https://linktr.ee/Kounine
 \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255D
 `;
-  for (let o = 0; o < a.length; o++) a[o].match(/[╔║═╗╚╝╔╝]/);
+  for (let t = 0; t < l.length; t++) l[t].match(/[╔║═╗╚╝╔╝]/);
   if (window.__embed) document.documentElement.classList.add("is-embedded");
-  else {
-    const { Game: o } = await t(async () => {
-      const { Game: i } = await import("./Game-DAJLgbQY.js").then(async (m) => {
+  else try {
+    const { Game: t } = await a(async () => {
+      const { Game: i } = await import("./Game-CFLb8hIL.js").then(async (m) => {
         await m.__tla;
         return m;
       });
@@ -56,6 +76,8 @@ import { b as n } from "./three.core-RE2ucuTm.js";
         Game: i
       };
     }, __vite__mapDeps([0,1,2,3]), import.meta.url);
-    await t(() => import("./threejs-override-CR_l8rl2.js"), __vite__mapDeps([4,3]), import.meta.url), new o();
+    await a(() => import("./threejs-override-CR_l8rl2.js"), __vite__mapDeps([4,3]), import.meta.url), new t();
+  } catch (t) {
+    console.error(t), typeof window.__worldFail == "function" && window.__worldFail();
   }
 })();

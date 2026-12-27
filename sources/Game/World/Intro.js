@@ -361,30 +361,39 @@ export class Intro {
             if (percentEl) percentEl.textContent = `${Math.round(v * 100)}%`
         }
 
-        this.loadingComplete = new Promise((resolve) => {
-            if (skipLoading) {
-                this.visualProgress.value = 1
-                applyProgress(1)
-                resolve()
-                return
-            }
+        this.applyProgress = applyProgress
 
-            gsap.to(this.visualProgress, {
-                value: 1,
-                duration: 5,
-                ease: 'none',
-                onUpdate: () => applyProgress(this.visualProgress.value),
-                onComplete: resolve
-            })
+        // Resolves once the real loading progress has been shown (no fixed minimum duration)
+        this.loadingComplete = new Promise((resolve) => {
+            this.resolveLoading = resolve
         })
+
+        if (skipLoading) {
+            this.visualProgress.value = 1
+            applyProgress(1)
+            this.resolveLoading()
+        }
     }
 
     updateProgress(progress) {
         this.circle.progress = progress
+
+        if (this.visualProgress.value >= 1) return
+
+        gsap.to(this.visualProgress, {
+            value: progress,
+            duration: 0.4,
+            ease: 'power1.out',
+            overwrite: true,
+            onUpdate: () => this.applyProgress(this.visualProgress.value),
+            onComplete: () => {
+                if (progress >= 1) this.resolveLoading()
+            }
+        })
     }
 
     update() {
-        // Visual progress handled by startLoadingAnimation()
+        // Visual progress handled by updateProgress()
     }
 
     destroy() {

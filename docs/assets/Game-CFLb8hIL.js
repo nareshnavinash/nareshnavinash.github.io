@@ -1,9 +1,9 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./rapier-Cj97P_sr.js","./MiniMap-3cS_gu4K.js","./three.core-RE2ucuTm.js","./preload-helper-PPVm8Dsz.js"])))=>i.map(i=>d[i]);
-import { _ as c } from "./preload-helper-PPVm8Dsz.js";
-import { D as m, R as w, Q as f, S as x, T, a as b, b as M, Y as y, I as F, A as v, N as u, c as k, V as S, M as P, d as R, e as K, O as C, f as I, g as L, h as E, i as V, W as G, j as W, k as A, L as U, F as Y, l as j, m as N, n as O, E as q, o as D, p as z, P as B, q as _, r as H, Z as Q, s as Z, C as J, t as X, K as $, u as ee, v as te, w as se, x as ae, y as ie, z as re, B as ne, __tla as __tla_0 } from "./MiniMap-3cS_gu4K.js";
-import { S as le, a as n, N as s, R as i, L as t, C as a } from "./three.core-RE2ucuTm.js";
-import { __tla as __tla_1 } from "./Game-DAJLgbQY.js";
-let r;
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./rapier-Blv6c03C.js","./MiniMap-DR73A9XF.js","./three.core-RE2ucuTm.js","./preload-helper-PPVm8Dsz.js"])))=>i.map(i=>d[i]);
+import { _ as g } from "./preload-helper-PPVm8Dsz.js";
+import { D as w, R as m, Q as f, S as x, T as u, a as b, b as y, Y as M, I as T, A as v, N as k, c as F, V as P, M as R, d as S, e as C, O as K, f as E, g as I, h as V, i as L, W, j as A, k as j, L as _, F as N, l as U, m as G, n as q, E as D, o as O, p as B, P as Y, q as z, r as Q, Z, s as H, C as J, t as X, K as $, u as ee, v as se, w as te, x as ie, y as ae, z as re, B as ne, __tla as __tla_0 } from "./MiniMap-DR73A9XF.js";
+import { S as le, a as n, N as s, R as i, L as t, C as l } from "./three.core-RE2ucuTm.js";
+import { __tla as __tla_1 } from "./Game-CFLb8hIL.js";
+let a;
 let __tla = Promise.all([
   (() => {
     try {
@@ -18,18 +18,20 @@ let __tla = Promise.all([
     }
   })()
 ]).then(async () => {
-  r = class {
+  a = class {
     static getInstance() {
-      return r.instance;
+      return a.instance;
     }
     constructor() {
-      if (r.instance) return r.instance;
-      r.instance = this, this.init();
+      if (a.instance) return a.instance;
+      a.instance = this, this.init().catch((r) => {
+        console.error(r), typeof window.__worldFail == "function" && window.__worldFail();
+      });
     }
     async init() {
-      this.domElement = document.querySelector(".game"), this.canvasElement = this.domElement.querySelector(".js-canvas"), document.documentElement.classList.add("is-started"), this.scene = new le(), this.debug = new m(), this.resourcesLoader = new w(), this.quality = new f(), this.server = new x(), this.ticker = new T(), this.time = new b(), this.dayCycles = new M(), this.yearCycles = new y(), this.inputs = new F([], [
+      this.domElement = document.querySelector(".game"), this.canvasElement = this.domElement.querySelector(".js-canvas"), document.documentElement.classList.add("is-started"), this.scene = new le(), this.debug = new w(), this.resourcesLoader = new m(), this.quality = new f(), this.server = new x(), this.ticker = new u(), this.time = new b(), this.dayCycles = new y(), this.yearCycles = new M(), this.inputs = new T([], [
         "intro"
-      ]), this.audio = new v(), this.notifications = new u(), this.rayCursor = new k(), this.viewport = new S(this.domElement), this.modals = new P(), this.menu = new R(), this.rendering = new K(), await this.rendering.setRenderer(), this.resources = await this.resourcesLoader.load([
+      ]), this.audio = new v(), this.notifications = new k(), this.rayCursor = new F(), this.viewport = new P(this.domElement), this.modals = new R(), this.menu = new S(), this.rendering = new C(), await this.rendering.setRenderer(), this.resources = await this.resourcesLoader.load([
         [
           "respawnsReferencesModel",
           "respawns/respawnsReferences-compressed.glb",
@@ -59,8 +61,8 @@ let __tla = Promise.all([
             e.minFilter = s, e.magFilter = s, e.generateMipmaps = false, e.colorSpace = n;
           }
         ]
-      ]), this.options = new C(), this.respawns = new I("landing"), this.view = new L(), this.rendering.setPostprocessing(), this.rendering.start(), this.reveal = new E(), this.noises = new V(), this.weather = new G(), this.wind = new W(), this.tracks = new A(), this.lighting = new U(), this.fog = new Y(), this.water = new j(), this.materials = new N(), this.objects = new O(), this.explosions = new q(), this.world = new D();
-      const l = c(() => import("./rapier-Cj97P_sr.js").then(async (m2) => {
+      ]), this.options = new K(), this.respawns = new E("landing"), this.view = new I(), this.rendering.setPostprocessing(), this.rendering.start(), this.reveal = new V(), this.noises = new L(), this.weather = new W(), this.wind = new A(), this.tracks = new j(), this.lighting = new _(), this.fog = new N(), this.water = new U(), this.materials = new G(), this.objects = new q(), this.explosions = new D(), this.world = new O();
+      const r = g(() => import("./rapier-Blv6c03C.js").then(async (m2) => {
         await m2.__tla;
         return m2;
       }), __vite__mapDeps([0,1,2,3]), import.meta.url), o = this.resourcesLoader.load([
@@ -258,80 +260,24 @@ let __tla = Promise.all([
           }
         ],
         [
-          "careerFreelancerTexture",
-          "career/careerFreelancer.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "careerHeticTexture",
-          "career/careerHetic.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "careerImmersiveGardenTexture",
-          "career/careerImmersiveGarden.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "careerIRLTeacherTexture",
-          "career/careerIRLTeacher.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "careerOnlineTeacherTexture",
-          "career/careerOnlineTeacher.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "careerUzikTexture",
-          "career/careerUzik.png",
-          "texture",
-          (e) => {
-            e.flipY = false, e.minFilter = t, e.magFilter = t, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a;
-          }
-        ],
-        [
-          "timeMachineScreenMGSTexture",
-          "timeMachine/timeMachineScreenMGS.ktx",
-          "textureKtx",
-          (e) => {
-            e.minFilter = s, e.magFilter = s, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a, e.colorSpace = n;
-          }
-        ],
-        [
           "timeMachineScreenFolioTexture",
           "timeMachine/timeMachineScreenFolio.ktx",
           "textureKtx",
           (e) => {
-            e.minFilter = s, e.magFilter = s, e.generateMipmaps = false, e.wrapS = a, e.wrapT = a, e.colorSpace = n;
+            e.minFilter = s, e.magFilter = s, e.generateMipmaps = false, e.wrapS = l, e.wrapT = l, e.colorSpace = n;
           }
         ]
-      ], (e, d) => {
-        const g = 1 - e / d;
-        this.world.intro.updateProgress(g);
-      }), [p, h] = await Promise.all([
+      ], (e, c) => {
+        const p = 1 - e / c;
+        this.world.intro.updateProgress(p);
+      }), [h, d] = await Promise.all([
         o,
-        l
+        r
       ]);
-      this.RAPIER = h, this.resources = {
-        ...p,
+      this.RAPIER = d, this.resources = {
+        ...h,
         ...this.resources
-      }, this.terrain = new z(), this.physics = new B(), this.wireframe = new _(), this.physicalVehicle = new H(), this.zones = new Q(), this.player = new Z(), this.closingManager = new J(), this.interactivePoints = new X(), this.konamiCode = new $(), this.achievements = new ee(), this.tornado = new te(), this.map = new se(), this.miniMap = new ae(), this.world.step(1), this.overlay = new ie(), this.quality.level === 0 && this.rendering.renderer.backend.isWebGPUBackend && re.render(), await this.world.intro.loadingComplete, this.reveal.updateStep(0), this.debug.active && this.achievements.setProgress("debug", 1);
+      }, this.terrain = new B(), this.physics = new Y(), this.wireframe = new z(), this.physicalVehicle = new Q(), this.zones = new Z(), this.player = new H(), this.closingManager = new J(), this.interactivePoints = new X(), this.konamiCode = new $(), this.achievements = new ee(), this.tornado = new se(), this.map = new te(), this.miniMap = new ie(), this.world.step(1), this.overlay = new ae(), this.quality.level === 0 && this.rendering.renderer.backend.isWebGPUBackend && re.render(), await this.world.intro.loadingComplete, this.reveal.updateStep(0), this.debug.active && this.achievements.setProgress("debug", 1);
     }
     reset() {
       this.inputs.interactiveButtons.clearItems(), this.player.respawn(null, () => {
@@ -343,6 +289,6 @@ let __tla = Promise.all([
   };
 });
 export {
-  r as Game,
+  a as Game,
   __tla
 };

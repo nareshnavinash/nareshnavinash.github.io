@@ -17,6 +17,15 @@ Working notes for replacing the homepage with the 3D "career flight". Written De
 - `prototypes/career-flight/` is the superseded three.js version, kept for its vetted content.
 - Role ids: `picari`, `tg-em`, `tg-lead`, `hopin`, `vueai`, `weinvest`, `freshworks`, `cognizant`, `site`.
 
+## Released (27 Dec 2026)
+
+- `/` is the Aurora page: `sources/index.html`, a single self-contained file (inline CSS, one classic inline script, raw WebGL2). **Edit that file directly from now on**; the generator in `prototypes/aurora/` is kept only as history. `?go=world` and `?go=profile` still redirect.
+- `/world.html` is the optional 3D "play" mode, linked from the top bar, the home links and the final screen. Stale and non-Naresh content removed (OnlyFans point, Metal Gear screen, joke achievements, wrong certifications in noscript); own title, canonical and JSON-LD; "Back to main site" link; folio-2025 credit; failed-load overlay; boards derive pages from `resume.json`; loader follows real progress.
+- `/profile.html` is the résumé page, with a Home link. Picari role in `resume.json` is now "Founding Engineer / Engineering Manager".
+- Fixed: pre-commit hook no longer overwrites the prerendered profile; sitemap puts `/` first; robots no longer blocks favicons; lint ignores `prototypes/`.
+- Release build was made by hand (`sync-profile`, `prerender-profile`, `vite build`) because the full `prebuild` needs API keys and `ai/` dependencies not available in the build session.
+- Still open: content of the homepage is not generated from `resume.json` (monthly refresh does not touch it; counts 850+/42 are static); AI chat is not on the homepage; fonts come from Google Fonts; real-GPU, real-phone and touch checks; world WebGPU path and phone start untested in automation; asset pruning (~184 MB) not done; `scripts/generateCareerTextures.js` and `sources/LoadingScreen.js` are dead code; profile page overflows 27 px on a 390 px phone (AI section, pre-existing).
+
 ## Content rules
 
 - Only facts from `resume.json` (or confirmed by Naresh). No invented numbers, users, latencies, star counts or team sizes. Simulations are labelled as simulations.

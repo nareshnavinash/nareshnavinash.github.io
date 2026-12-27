@@ -25,7 +25,7 @@ export class SocialArea extends Area {
         this.setLinks()
         this.replaceStatues()
         this.setFans()
-        this.setOnlyFans()
+        this.removeFanSpawner()
         this.setStatue()
         this.setAchievement()
     }
@@ -305,39 +305,27 @@ export class SocialArea extends Area {
 
             // Sound
             this.game.audio.groups.get('click').play(true)
-
-            // Notification (achievement-styled, shows every time)
-            this.game.notifications.show(
-                `<div class="top"><div class="title">You're my only fan</div><div class="progress"><div class="check-icon"></div><span class="check"></span></div></div><div class="bottom"><div class="description">Thanks for being the only fan</div></div>`,
-                'achievement',
-                4
-            )
-            this.game.achievements.sounds.achieve.play()
-
-            // Achievement
-            this.game.achievements.setProgress('fan', 1)
         }
     }
 
-    setOnlyFans() {
-        const interactiveArea = this.game.interactivePoints.create(
-            this.references.items.get('onlyFans')[0].position,
-            'OnlyFans',
-            InteractivePoints.ALIGN_RIGHT,
-            InteractivePoints.STATE_CONCEALED,
-            () => {
-                this.fans.pop()
-            },
-            () => {
-                this.game.inputs.interactiveButtons.addItems(['interact'])
-            },
-            () => {
-                this.game.inputs.interactiveButtons.removeItems(['interact'])
-            },
-            () => {
-                this.game.inputs.interactiveButtons.removeItems(['interact'])
-            }
-        )
+    removeFanSpawner() {
+        // Upstream folio-2025 had an "OnlyFans" logo here that spawned fans: not part of this portfolio.
+        // The geometry stays in the model, so hide it and disable its body rather than touch the GLB
+        for (const item of this.objects.items) {
+            const object3D = item.visual?.object3D
+            if (!object3D) continue
+
+            let found = false
+            object3D.traverse((child) => {
+                if (child.name.toLowerCase().includes('onlyfans')) found = true
+            })
+            if (!found) continue
+
+            object3D.visible = false
+            if (item.physical?.body) item.physical.body.setEnabled(false)
+            const hideIndex = this.objects.hideable.indexOf(object3D)
+            if (hideIndex !== -1) this.objects.hideable.splice(hideIndex, 1)
+        }
     }
 
     setStatue() {

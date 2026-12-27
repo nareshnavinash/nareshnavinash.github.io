@@ -4,7 +4,7 @@
         "firstName": "Naresh",
         "email": "nareshnavinash@gmail.com",
         "photo": "/profile.jpg",
-        "title": "Founding Engineer",
+        "title": "Founding Engineer / Engineering Manager",
         "tagline": "I build products end to end, with AI agents as my team.",
         "roleTags": [
             "Founding Engineer",
@@ -192,8 +192,8 @@
                 "url": "https://picari.ai",
                 "roles": [
                     {
-                        "role": "Founding Engineer",
-                        "shortRole": "Founding Engineer",
+                        "role": "Founding Engineer / Engineering Manager",
+                        "shortRole": "Founding Engineer / Engineering Manager",
                         "date": "August 2026 - Present",
                         "startYear": 2026,
                         "startMonth": 8,
@@ -1107,7 +1107,7 @@
                 "Picari"
             ],
             "url": "https://picari.ai",
-            "shortRole": "Founding Engineer",
+            "shortRole": "Founding Engineer / Engineering Manager",
             "images": [
                 "picari-platform",
                 "picari-ai",

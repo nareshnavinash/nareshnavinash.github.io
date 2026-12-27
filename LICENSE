@@ -2,6 +2,12 @@ MIT License
 
 Copyright (c) 2025 Naresh Sekar
 
+The 3D world (sources/Game, sources/style, static/ world assets) is built on
+folio-2025 by Bruno Simon (https://github.com/brunosimon/folio-2025), which is
+released under the MIT License:
+
+Copyright (c) Bruno Simon
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

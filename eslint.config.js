@@ -12,6 +12,7 @@ export default [
             '**/docs/**',
             '**/static/**',
             '**/coverage/**',
+            '**/prototypes/**',
             '**/.claude/**',
             '**/.playwright/**',
             '**/.playwright-mcp/**',

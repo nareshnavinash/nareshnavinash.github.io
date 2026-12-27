@@ -1,27 +1,25 @@
+import { displayRole } from './currentTitle.js'
+
 const res = await fetch('/data/resume.json')
 const resume = await res.json()
 
 // Display-only metadata per company (3D world visual config)
 const companyDisplay = {
-    Picari: { titleSmall: ['Picari'], images: ['picari-platform', 'picari-ai', 'picari-product'] },
-    TestGorilla: { titleSmall: ['Test', 'Gorilla'], images: ['tg-em-ai', 'tg-em-devex', 'tg-em-lead', 'tg-lead-sdet'] },
-    Hopin: { titleSmall: ['Hopin'], images: ['hopin-1'] },
-    'Vue.ai': { titleSmall: ['Vue.ai'], images: ['vueai-1'] },
-    WeInvest: { titleSmall: ['WeInvest'], images: ['weinvest-1'] },
-    Freshworks: { titleSmall: ['Fresh', 'works'], images: ['freshworks-1'] },
-    Cognizant: { titleSmall: ['Cogni', 'zant'], images: ['cognizant-1'] }
+    TestGorilla: { titleSmall: ['Test', 'Gorilla'] },
+    Freshworks: { titleSmall: ['Fresh', 'works'] },
+    Cognizant: { titleSmall: ['Cogni', 'zant'] }
 }
 
 // Build company entries from career positions
 const companyEntries = resume.career.positions.map((company) => {
-    const display = companyDisplay[company.company] || { titleSmall: [company.company], images: [] }
+    const display = companyDisplay[company.company] || { titleSmall: [company.company] }
     const roles = company.roles
 
     // Build pages from all roles and their sections
     const pages = roles.flatMap((role) =>
         role.sections.map((section) => ({
-            header: role.role,
-            role: role.shortRole || role.role,
+            header: displayRole(company.company, role),
+            role: displayRole(company.company, role, true),
             subheader: `${company.company}  |  ${role.date}  |  ${role.location}`,
             section: section.title,
             points: section.points
@@ -29,7 +27,7 @@ const companyEntries = resume.career.positions.map((company) => {
     )
 
     // Default role shown before page-level role swapping (latest role first)
-    const roleAttrs = roles[0]?.shortRole || roles[0]?.role || ''
+    const roleAttrs = roles[0] ? displayRole(company.company, roles[0], true) : ''
 
     return {
         title: company.company,
@@ -37,7 +35,8 @@ const companyEntries = resume.career.positions.map((company) => {
         url: company.url,
         attributes: { role: roleAttrs },
         distinctions: [],
-        images: display.images,
+        // One board page per resume section (keys are only used to index pages)
+        images: pages.map((_, index) => `${company.company}-${index}`),
         pages
     }
 })

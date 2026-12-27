@@ -61,7 +61,10 @@ export class Game {
 
         Game.instance = this
 
-        this.init()
+        this.init().catch((error) => {
+            console.error(error)
+            if (typeof window.__worldFail === 'function') window.__worldFail()
+        })
     }
 
     async init() {
@@ -283,97 +286,6 @@ export class Game {
                         resource.magFilter = THREE.LinearFilter
                         resource.generateMipmaps = false
                         resource.wrapS = THREE.RepeatWrapping
-                    }
-                ],
-                [
-                    'careerFreelancerTexture',
-                    'career/careerFreelancer.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'careerHeticTexture',
-                    'career/careerHetic.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'careerImmersiveGardenTexture',
-                    'career/careerImmersiveGarden.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'careerIRLTeacherTexture',
-                    'career/careerIRLTeacher.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'careerOnlineTeacherTexture',
-                    'career/careerOnlineTeacher.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'careerUzikTexture',
-                    'career/careerUzik.png',
-                    'texture',
-                    (resource) => {
-                        resource.flipY = false
-                        resource.minFilter = THREE.LinearFilter
-                        resource.magFilter = THREE.LinearFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                    }
-                ],
-                [
-                    'timeMachineScreenMGSTexture',
-                    'timeMachine/timeMachineScreenMGS.ktx',
-                    'textureKtx',
-                    (resource) => {
-                        resource.minFilter = THREE.NearestFilter
-                        resource.magFilter = THREE.NearestFilter
-                        resource.generateMipmaps = false
-                        resource.wrapS = THREE.ClampToEdgeWrapping
-                        resource.wrapT = THREE.ClampToEdgeWrapping
-                        resource.colorSpace = THREE.SRGBColorSpace
                     }
                 ],
                 [

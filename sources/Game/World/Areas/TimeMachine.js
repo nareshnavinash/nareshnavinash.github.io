@@ -38,10 +38,7 @@ export class TimeMachine extends Area {
         let canCollide = true
         let collideIndex = 0
 
-        const screenTextures = [
-            this.game.resources.timeMachineScreenFolioTexture,
-            this.game.resources.timeMachineScreenMGSTexture
-        ]
+        const screenTextures = [this.game.resources.timeMachineScreenFolioTexture]
 
         const alertSound = this.game.audio.register({
             path: 'sounds/tv/alert.mp3',

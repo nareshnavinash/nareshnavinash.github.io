@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var g=new URLSearchParams(location.search).get('go');if(g==='world')location.replace('/world.html');else if(g==='profile')location.replace('/profile.html');})();</script>
 <title>Naresh Sekar — Founding Engineer / Engineering Manager</title>
-<meta name="claude:search" content="Homepage of Naresh Sekar, Founding Engineer / Engineering Manager at Picari. A home screen with live experience timers and a career timeline, then one continuous stream of light followed back through eleven years of work, from Picari in 2026 to Cognizant in 2015. Each stop lists the role, dates, stack and what he built, with a stepped system diagram per role. The last screen opens writing, open source, certifications and contact links.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Naresh Sekar, Founding Engineer / Engineering Manager at Picari. 11+ years in software, previously Engineering Manager at TestGorilla. Career, leadership, open source and writing.">
 <meta name="author" content="Naresh Sekar">
@@ -24,44 +24,57 @@
 <meta name="twitter:description" content="I build products end to end, with AI agents as my team. Eleven years of work, from Picari in 2026 back to Cognizant in 2015.">
 <meta name="twitter:image" content="https://nareshnavinash.github.io/social/share-image.jpg">
 <meta name="twitter:image:alt" content="Naresh Sekar, Founding Engineer / Engineering Manager">
+<link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
+<link rel="shortcut icon" href="/favicons/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Naresh Sekar">
+<link rel="manifest" href="/favicons/site.webmanifest">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://nareshnavinash.github.io/#person",
-      "name": "Naresh Sekar",
-      "url": "https://nareshnavinash.github.io/",
-      "jobTitle": "Founding Engineer / Engineering Manager",
-      "description": "Founding Engineer / Engineering Manager at Picari. 11+ years in software, previously Engineering Manager at TestGorilla.",
-      "worksFor": { "@type": "Organization", "name": "Picari", "url": "https://picari.ai" },
-      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Anna University" },
-      "sameAs": [
-        "https://github.com/nareshnavinash",
-        "https://www.linkedin.com/in/nareshnavinash/",
-        "https://medium.com/@nareshnavinash",
-        "https://x.com/navinashnaresh",
-        "https://www.npmjs.com/~nareshnavinash",
-        "https://pypi.org/user/nareshnavinash/",
-        "https://rubygems.org/profiles/nareshnavinash"
-      ],
-      "knowsAbout": [
-        "TypeScript", "Node.js", "Python", "Ruby",
-        "AI coding agents", "Agent pipelines", "Model Context Protocol", "OAuth 2.1", "LLM evals", "RAG", "Recommendation engines",
-        "AWS", "Terraform", "Docker", "Kubernetes", "CI/CD", "Amazon SQS", "Amazon DynamoDB", "Datadog", "Sentry",
-        "Design systems", "Storybook", "ClickHouse", "Mixpanel", "Snowflake", "k6", "Lighthouse", "Playwright", "Cypress"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://nareshnavinash.github.io/#website",
-      "url": "https://nareshnavinash.github.io/",
-      "name": "Naresh Sekar",
-      "inLanguage": "en",
-      "about": { "@id": "https://nareshnavinash.github.io/#person" }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://nareshnavinash.github.io/#naresh-sekar",
+   "name": "Naresh Sekar",
+   "url": "https://nareshnavinash.github.io/",
+   "image": "https://nareshnavinash.github.io/social/share-image.jpg",
+   "jobTitle": "Founding Engineer / Engineering Manager",
+   "description": "Founding Engineer / Engineering Manager at Picari. 11+ years in software, previously Engineering Manager at TestGorilla.",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Picari",
+    "url": "https://picari.ai"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Anna University"
+   },
+   "sameAs": [
+    "https://github.com/nareshnavinash",
+    "https://www.linkedin.com/in/nareshnavinash/",
+    "https://medium.com/@nareshnavinash",
+    "https://x.com/navinashnaresh",
+    "https://www.npmjs.com/~nareshnavinash",
+    "https://pypi.org/user/nareshnavinash/",
+    "https://rubygems.org/profiles/nareshnavinash"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://nareshnavinash.github.io/#website",
+   "url": "https://nareshnavinash.github.io/",
+   "name": "Naresh Sekar",
+   "inLanguage": "en",
+   "about": {
+    "@id": "https://nareshnavinash.github.io/#naresh-sekar"
+   },
+   "author": {
+    "@id": "https://nareshnavinash.github.io/#naresh-sekar"
+   }
+  }
+ ]
 }
 </script>
 <script>document.documentElement.className = 'js';</script>
@@ -88,6 +101,15 @@ button{font:inherit;color:inherit}
 .brand i{width:6px;height:6px;border-radius:50%;background:#ff7744}
 .rail{display:flex;gap:2px;align-items:center}
 .rail a{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:8px 7px;position:relative;transition:color .25s}
+.world{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-decoration:none;white-space:nowrap;border:1px solid var(--hair);border-radius:999px;padding:6px 11px;transition:color .25s,border-color .25s}
+.world:hover{color:var(--ice);border-color:var(--ice)}
+.bar .rail{margin-left:auto}
+.tiles li.wide{grid-column:1/-1}
+.tile.play b{font-size:16px;letter-spacing:-.01em;color:var(--mut);display:inline}
+.tile.play span{display:inline;margin-left:10px;font-size:12px;color:var(--dim)}
+.tile.play{padding:11px 26px 12px 0}
+.tile.play::after{top:17px}
+.tile.play b::before{background:var(--dim)}
 .rail a:hover{color:var(--ice)}
 .rail a.on{color:var(--ice)}
 .rail a.on::after{content:"";position:absolute;left:7px;right:7px;bottom:2px;height:1px;background:var(--acc)}
@@ -191,7 +213,8 @@ button{font:inherit;color:inherit}
 
 /* ================= enhanced (JS) ================= */
 html.js body{overflow-x:hidden}
-html.js #gl{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0}
+html.js #gl{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:opacity .8s ease}
+html.js.pre #gl,html.js.pre #tags{opacity:0}
 html.js.nogl #gl{display:none}
 html.js.nogl body{background:radial-gradient(120% 80% at 70% 60%,#0b1430 0%,#070b1a 45%,#05070d 100%) fixed}
 html.js #tags{display:block;position:fixed;inset:0;z-index:2;pointer-events:none;transition:opacity .4s}
@@ -217,6 +240,10 @@ html.js .tag.ld-u::after{top:calc(100% + 2px)}
 html.js .tag.ld-d::after{bottom:calc(100% + 2px)}
 html.js .tag.tks i{position:absolute;width:1px;opacity:.75}
 html.js .tag .n{display:none}
+html.js #tags.cmp .tag{font-size:9.5px;letter-spacing:.1em;line-height:1.2}
+html.js #tags.cmp .tag b{margin-left:6px}
+html.js #tags.cmp .tag .w{display:none}
+html.js #tags.cmp .tag .n{display:inline}
 html.js.narrow .tag .w{display:none}
 html.js.narrow .tag .n{display:inline}
 html.js.narrow .tag{font-size:9px;letter-spacing:.08em}
@@ -224,12 +251,15 @@ html.js.narrow .tag b{margin-left:5px}
 html.js.narrow .tag em{margin-right:5px}
 html.js .tag em{font-style:normal;display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:9px;vertical-align:1px}
 html.js .d-only{display:inline-flex}
+.brk{display:none}
+html.js:not(.narrow) #home .acts .brk{display:block;flex-basis:100%;height:0;margin-top:-4px}
 html.js #track{pointer-events:none}
 
 /* sheet drawer */
 html.js .scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(3,5,10,.6);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
 html.js .scrim.open{opacity:1;visibility:visible;transition:opacity .35s}
 html.js .sheet{display:block;position:fixed;top:0;right:0;bottom:0;width:min(600px,100%);max-width:none;z-index:30;background:rgba(6,9,18,.97);border:0;border-left:1px solid var(--hair);padding:26px clamp(20px,3vw,40px) 40px;overflow-y:auto;transform:translateX(102%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s;scrollbar-width:thin;scrollbar-color:rgba(232,241,255,.18) transparent}
+html.js #sheet-role{display:block}
 html.js .sheet.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 html.js .sheet-close{display:inline-block}
 html.js .sheet .rolelist{margin:14px 0 0;padding:0;list-style:none}
@@ -321,10 +351,35 @@ html.js.fit2 .tagline{font-size:15px!important}
 html.js.fit2 .kicker{margin-bottom:2px!important}
 html.js.fit2 .tile{padding:8px 22px 9px 0!important}
 html.js.fit2 .tile b{font-size:18px!important}
+html.js.flat{--bar:44px}
+html.js.flat .stop .facts,html.js.flat .chips,html.js.flat .tl,html.js.flat .stats li:nth-child(n+3),html.js.flat .tile span,html.js.flat .edu{display:none}
+html.js.flat #home .col{bottom:0}
+html.js.flat .col{padding-top:4px;padding-bottom:10px}
+html.js.flat .year{font-size:46px!important;line-height:1!important}
+html.js.flat .name{font-size:34px!important;margin:2px 0 4px!important}
+html.js.flat .rule{margin:6px 0!important}
+html.js.flat .head{font-size:20px!important;margin:4px 0 2px!important}
+html.js.flat .capt{font-size:13px!important}
+html.js.flat .tagline{font-size:14px!important;margin:4px 0 0!important}
+html.js.flat .stats{margin-top:8px!important}
+html.js.flat .stats li{padding:5px 0 6px!important}
+html.js.flat .val{font-size:18px!important}
+html.js.flat .acts{margin-top:10px!important;gap:6px 16px}
+html.js.flat .btn{padding-top:8px;padding-bottom:8px}
+html.js.flat .tiles{margin-top:8px!important}
+html.js.flat .tile{padding:7px 22px 8px 0!important}
+html.js.flat .tile b{font-size:16px!important}
+html.js.flat .tile.play b{font-size:13px!important}
+html.js.flat .tile::after{top:13px}
+html:not(.js) .bar{flex-wrap:wrap;height:auto;min-height:var(--bar);padding-top:8px;padding-bottom:8px;gap:6px 20px}
+html:not(.js) .rail{flex-wrap:wrap;margin-left:0}
 html.js.mid .col{width:50%}
 html.js.mid .chips li{font-size:9.5px;padding:4px 9px}
 html.js.narrow{--bar:44px;--pad:20px}
 html.js.narrow .brand span{display:none}
+html.js.narrow .bar .world{display:none}
+html.js.narrow .tile.play span{display:block;margin:3px 0 0}
+html.js.fit2 .tile.play b{font-size:14px!important}
 html.js.narrow .rail a{padding:8px 5px;font-size:9.5px;letter-spacing:.04em}
 html.js.narrow .rail a .c{display:none}
 html.js.narrow .rail a.on::after{left:5px;right:5px}
@@ -381,9 +436,10 @@ html.js.narrow .d-ic{width:30px;height:30px}
 html.js.narrow .d-panel{overflow:visible;border-left:0;border-top:1px solid var(--hair);padding:16px 20px 30px;background:rgba(5,7,13,.88)}
 html.js.narrow .d-h{font-size:27px}
 @media (prefers-reduced-motion:reduce){
-  html.js #layers,html.js .detail,html.js .detail.open,html.js .sheet,html.js .sheet.open,html.js .scrim,.btn,.btn svg,.d-node,.d-lab *,.d-slot,html.js #tags,html.js .bar{transition:none!important}
+  html.js #layers,html.js .detail,html.js .detail.open,html.js .sheet,html.js .sheet.open,html.js .scrim,.btn,.btn svg,.d-node,.d-lab *,.d-slot,html.js #tags,html.js .bar,html.js #gl{transition:none!important}
 }
-@media (max-width:700px){ html:not(.js) .grid.g2{grid-template-columns:1fr} }
+@media (min-width:700px) and (max-width:900px){ html.js .val small{display:block;margin:2px 0 0;font-size:10px} html.js .stats{gap:0 16px} html.js .val{font-size:20px} }
+@media (max-width:700px){ html:not(.js) .grid.g2{grid-template-columns:1fr} html:not(.js) .tl ol{flex-direction:column;gap:0} html:not(.js) .tl li{flex:none!important;width:auto!important;padding:0 0 6px} html:not(.js) .tl li a{display:flex;justify-content:space-between;gap:12px} }
 </style>
 </head>
 <body>
@@ -395,6 +451,7 @@ html.js.narrow .d-h{font-size:27px}
   <nav class="rail" aria-label="Jump to">
     <a href="#home">Home</a><a href="#stop-2026" aria-label="2026"><span class="c">20</span>26</a><a href="#stop-2023" aria-label="2023"><span class="c">20</span>23</a><a href="#stop-2022" aria-label="2022"><span class="c">20</span>22</a><a href="#stop-2021" aria-label="2021"><span class="c">20</span>21</a><a href="#stop-2020" aria-label="2020"><span class="c">20</span>20</a><a href="#stop-2019" aria-label="2019"><span class="c">20</span>19</a><a href="#stop-2017" aria-label="2017"><span class="c">20</span>17</a><a href="#stop-2015" aria-label="2015"><span class="c">20</span>15</a><a href="#more">More</a>
   </nav>
+  <a class="world" href="/world.html" aria-label="Open the 3D world version of this portfolio">3D world ↗</a>
 </header>
 
 <main id="layers">
@@ -420,6 +477,9 @@ html.js.narrow .d-h{font-size:27px}
         <a class="lnk" href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="lnk" href="https://www.linkedin.com/in/nareshnavinash/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="lnk" href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">Medium ↗</a>
+        <i class="brk"></i>
+        <a class="lnk" href="/profile.html">Résumé page</a>
+        <a class="lnk" href="/world.html">3D world ↗</a>
       </div>
     </div>
     <nav class="tl" aria-label="Career timeline, 2015 to today">
@@ -700,10 +760,12 @@ html.js.narrow .d-h{font-size:27px}
         <li><a class="tile" href="#sheet-open-source"><b>Open source</b><span>12 repos · 3 registries</span></a></li>
         <li><a class="tile" href="#sheet-certifications"><b>Certifications</b><span>11 certifications</span></a></li>
         <li><a class="tile" href="#sheet-hello"><b>Say hello</b><span>LinkedIn + 7 more links</span></a></li>
+        <li class="wide"><a class="tile play" href="/world.html"><b>Play the 3D world</b><span>A drivable version of this portfolio. Built on Bruno Simon’s folio-2025.</span></a></li>
       </ul>
       <div class="acts">
         <a class="btn" href="#home">Back to top <svg viewBox="0 0 18 10" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M0 5h17M12.5 .8 17 5l-4.5 4.2"/></svg></a>
         <button type="button" class="lnk d-only" data-detail="site" style="appearance:none;background:none;border:0;border-bottom:1px solid var(--hair);cursor:pointer">See how this site works →</button>
+        <a class="lnk" href="/profile.html">Résumé page</a>
       </div>
     </div>
   </section>
@@ -843,12 +905,8 @@ html.js.narrow .d-h{font-size:27px}
       <li><a href="https://www.npmjs.com/~nareshnavinash" target="_blank" rel="noopener">npm ↗</a></li>
       <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI ↗</a></li>
       <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
-      <li><a href="https://nareshnavinash.github.io/world.html" target="_blank" rel="noopener">Drive the 3D world ↗</a></li>
+      <li><a href="/world.html">Drive the 3D world ↗</a></li>
     </ul>
-    <div class="card chat" role="note">
-      <h3>Ask about Naresh</h3>
-      <p>AI chat connects here on the live site. It is not running in this prototype.</p>
-    </div>
   </div>
 </section>
 <section class="sheet" id="sheet-role" aria-labelledby="sheet-role-h">
@@ -888,7 +946,9 @@ html.js.narrow .d-h{font-size:27px}
   </div>
 </div>
 
-<script type="module">
+<script>
+(function () {
+'use strict';
 const DETAILS = {
  "picari": {
   "kicker": "Picari / 2026 / Founding Engineer · Engineering Manager",
@@ -2240,128 +2300,107 @@ const DETAILS = {
  "site": {
   "kicker": "This site / How it works",
   "headline": "How nareshnavinash.github.io is built",
-  "summary": "One file, resume.json, feeds both the site’s content pipeline and its “Ask about Naresh” chat.",
+  "summary": "A static page on GitHub Pages. Every word is in the HTML, and one WebGL2 shader draws the light. No framework.",
   "nodes": [
    {
-    "id": "resume",
-    "label": "resume.json",
-    "tag": "Source of truth",
+    "id": "html",
+    "label": "One HTML page",
+    "tag": "Content",
     "glyph": "doc",
     "lane": "outside",
     "at": 0.0
    },
    {
-    "id": "scripts",
-    "label": "Build scripts",
-    "tag": "Prepare",
-    "glyph": "code",
+    "id": "pages",
+    "label": "GitHub Pages",
+    "tag": "Static hosting",
+    "glyph": "cloud",
     "lane": "request",
     "at": 0.15
    },
    {
-    "id": "vite",
-    "label": "Vite build",
-    "tag": "Bundle",
-    "glyph": "gear",
+    "id": "text",
+    "label": "Text first",
+    "tag": "HTML + CSS",
+    "glyph": "screen",
     "lane": "request",
     "at": 0.55
    },
    {
-    "id": "pages",
-    "label": "GitHub Pages",
-    "tag": "Live site",
-    "glyph": "cloud",
+    "id": "shader",
+    "label": "WebGL2 shader",
+    "tag": "Strands of light",
+    "glyph": "spark",
     "lane": "request",
     "at": 0.95
    },
    {
-    "id": "search",
-    "label": "Fuse.js search + guards",
-    "tag": "Chat",
-    "glyph": "rank",
+    "id": "scroll",
+    "label": "Your scroll",
+    "tag": "Input",
+    "glyph": "user",
     "lane": "return",
-    "at": 0.8
+    "at": 0.75
    },
    {
-    "id": "cache",
-    "label": "Answer cache",
-    "tag": "Chat",
-    "glyph": "db",
+    "id": "labels",
+    "label": "HTML labels",
+    "tag": "Over the canvas",
+    "glyph": "code",
     "lane": "return",
-    "at": 0.5
-   },
-   {
-    "id": "proxy",
-    "label": "Cloudflare Worker proxy",
-    "tag": "Chat",
-    "glyph": "lock",
-    "lane": "return",
-    "at": 0.2
+    "at": 0.3
    }
   ],
   "base": "",
   "flows": [
    {
-    "name": "The site builds",
+    "name": "The page loads",
     "steps": [
      {
-      "node": "resume",
-      "caption": "resume.json is the single source of truth."
-     },
-     {
-      "node": "scripts",
-      "caption": "A monthly GitHub Action starts a content refresh.",
-      "path": "request"
-     },
-     {
-      "node": "scripts",
-      "caption": "Build scripts fetch GitHub repos and Medium articles, and capture repo screenshots with Playwright."
-     },
-     {
-      "node": "scripts",
-      "caption": "They prerender the profile page and update the sitemap."
-     },
-     {
-      "node": "vite",
-      "caption": "Vite builds the site.",
-      "path": "request"
+      "node": "html",
+      "caption": "Every word of this page is written into one HTML file, so search engines and browsers without JavaScript get all of it."
      },
      {
       "node": "pages",
-      "caption": "It is served from GitHub Pages.",
+      "caption": "GitHub Pages serves it as a static file. There is no server code behind it.",
       "path": "request"
+     },
+     {
+      "node": "text",
+      "caption": "The text paints first, with plain HTML and CSS.",
+      "path": "request"
+     },
+     {
+      "node": "shader",
+      "caption": "Then one WebGL2 fragment shader draws the strands of light. No framework and no 3D library.",
+      "path": "request"
+     },
+     {
+      "node": "shader",
+      "caption": "Without WebGL the page falls back to a still background and stays fully readable."
      }
     ]
    },
    {
-    "name": "A visitor asks a question",
+    "name": "You scroll",
     "steps": [
      {
-      "node": "pages",
-      "caption": "A visitor asks the “Ask about Naresh” chat a question."
+      "node": "shader",
+      "caption": "Each role is a set of strands: what came in, what I built, and the outcome."
      },
      {
-      "node": "search",
-      "caption": "Fuse.js searches chunks of the resume for the parts that match.",
+      "node": "scroll",
+      "caption": "Scrolling blends one role’s strands into the next. The scroll itself stays the browser’s own.",
       "path": "return"
      },
      {
-      "node": "search",
-      "caption": "Intent and off-topic guards check the question."
-     },
-     {
-      "node": "cache",
-      "caption": "A cache holds 30 pre-generated answers. A match is answered from here.",
+      "node": "labels",
+      "caption": "The labels are HTML placed over the canvas, so they stay sharp at any size.",
       "path": "return"
      },
      {
-      "node": "proxy",
-      "caption": "Otherwise it goes to a Cloudflare Worker proxy, which hides the keys and rate-limits per IP.",
-      "path": "return"
-     },
-     {
-      "node": "proxy",
-      "caption": "Groq writes the answer, with Gemini Flash as fallback, and the answer cites its sources."
+      "node": "labels",
+      "caption": "If frames run slow the canvas resolution steps down. The text is not affected."
      }
     ]
    }
@@ -2369,49 +2408,47 @@ const DETAILS = {
   "panel": {
    "groups": [
     {
-     "label": "Content",
+     "label": "This page",
      "items": [
       {
-       "title": "resume.json",
-       "text": "The single source of truth."
+       "title": "Static HTML",
+       "text": "All content is in the page itself, readable without JavaScript and by search engines."
       },
       {
-       "title": "Build scripts",
-       "text": "Fetch GitHub repos and Medium articles, capture repo screenshots with Playwright, prerender the profile page and update the sitemap."
+       "title": "One WebGL2 shader",
+       "text": "Hand-written GLSL for the strands of light. No framework, no 3D library."
       },
       {
-       "title": "Vite + GitHub Pages",
-       "text": "Vite build, served from GitHub Pages; a monthly GitHub Action refreshes content."
+       "title": "Calm by default",
+       "text": "Honours reduced motion, pauses in a hidden tab and falls back to a still background without WebGL."
       }
      ]
     },
     {
-     "label": "“Ask about Naresh” chat",
+     "label": "Rest of the site",
      "items": [
       {
-       "title": "Search and guards",
-       "text": "Resume chunker, Fuse.js search, intent and off-topic guards."
+       "title": "Résumé page",
+       "text": "A separate page with its content loaded from resume.json and prerendered at build time."
       },
       {
-       "title": "Answers",
-       "text": "A cache of 30 pre-generated answers, then Groq with Gemini Flash as fallback; answers cite their sources."
+       "title": "3D world",
+       "text": "A drivable version of this portfolio, built on Bruno Simon’s folio-2025."
       },
       {
-       "title": "Cloudflare Worker proxy",
-       "text": "Hides keys and rate-limits per IP."
+       "title": "Build and hosting",
+       "text": "Vite build, served from GitHub Pages."
       }
      ]
     }
    ],
    "chips": [
+    "HTML",
+    "CSS",
+    "WebGL2",
+    "GLSL",
     "Vite",
-    "GitHub Pages",
-    "GitHub Actions",
-    "Playwright",
-    "Fuse.js",
-    "Groq",
-    "Gemini Flash",
-    "Cloudflare Workers"
+    "GitHub Pages"
    ]
   }
  }
@@ -2468,10 +2505,10 @@ const SC = [
     tags: [{ k: 0, x: -.9, s: 'u', h: '2015<b class="w">One origin</b>', p: 1 }, { k: 0, x: .58, s: 'u', h: '<span class="w">2026–now</span><span class="n">Today</span><b>Picari</b>', c: 'a', p: 1 }]
       .concat([['2023–26', 'TestGorilla'], ['2022–23', 'TestGorilla'], ['2021–22', 'Hopin'], ['2020–21', 'Vue.ai'], ['2019–20', 'WeInvest'], ['2017–19', 'Freshworks'], ['2015–17', 'Cognizant']].map((r, i) => ({ k: i + 1, x: .58, s: 'u', h: `${r[0]}<b>${r[1]}</b>`, p: 2 }))) },
   // Picari: three services braid into one product; the customer's assistant joins over MCP
-  { st: [-.9, -.55, 0, .62, 1.1], w: .1, N: 6, braid: .19, bell: [.1, .75], acX: [.15, .75], warm: 1, glint: 1,
+  { st: [-.9, -.55, 0, .62, 1.1], w: .1, N: 6, braid: .19, bell: [.1, .75], bellC: [.15, .7], acX: [.15, .75], warm: 1, glint: 1,
     s: [{ y: [.47, .44, .2, 0, 0], hue: 'v', ac: [0, 1] }, { y: [-.02, -.02, -.01, 0, 0], hue: 'c', ac: [0, 1] }, { y: [-.5, -.47, -.2, 0, 0], hue: 'p', ac: [0, 1] },
       { y: [.9, .9, .9, .52, 0], hue: 't', wk: .28, x0: -.5, ac: [0, 1] }],
-    tags: [{ k: 0, x: -.9, s: 'u', h: '01<b>Recommendation engine</b>', dot: 1, p: 1 }, { k: 1, x: -.9, s: 'u', h: '02<b>Vendor + buyer backend</b>', dot: 1, p: 1, f: 1 }, { k: 2, x: -.9, s: 'd', h: '03<b>Admin platform</b>', dot: 1, p: 1 },
+    tags: [{ k: 0, x: -.9, s: 'u', h: '01<b class="w">Recommendation engine</b><b class="n">Engine</b>', dot: 1, p: 1, f: 1 }, { k: 1, x: -.9, s: 'u', h: '02<b class="w">Vendor + buyer backend</b><b class="n">Backend</b>', dot: 1, p: 1, f: 1 }, { k: 2, x: -.9, s: 'd', h: '03<b class="w">Admin platform</b><b class="n">Admin</b>', dot: 1, p: 1 },
       { k: 1, x: 1.42, al: 'r', s: 'd', lead: 20, h: 'This role<b>Three core services</b>', c: 'a', p: 1 },
       { k: 3, x: -.46, s: 'u', h: 'MCP + OAuth 2.1<b>from the customer’s AI assistant</b>', dot: 1, m: 1, p: 2 },
       { at: 'floor', x: .3, h: 'Lovable → AWS · Terraform · single Node.js backend', p: 2 }] },
@@ -2552,7 +2589,7 @@ SC.forEach((s, i) => {
     AC[j * 2] = ac[0]; AC[j * 2 + 1] = ac[1]; WK[j] = d.wk || 1; A[j] = d.a == null ? 1 : d.a; BR[j] = d.br == null ? (d.wk && d.wk < .6 ? 0 : 1) : d.br;
     TN.set(TINT[d.hue || 'i'], j * 3);
   }
-  Object.assign(s, { Y, X0, X1, AC, WK, TN, A, BR, ST: new Float32Array(s.st), acX: s.acX || [0, 1], bell: s.bell || [0, .5] });
+  Object.assign(s, { Y, X0, X1, AC, WK, TN, A, BR, ST: new Float32Array(s.st), acX: s.acX || [0, 1], bell: s.bell || [0, .5] }); s.bell0 = s.bell;
   s.acc = getComputedStyle(scenes[i]).getPropertyValue('--acc').trim() || '#ff7744'; s.rgb = hex(s.acc);
   s.id = scenes[i].id; s.role = scenes[i].dataset.role || (s.id === 'more' ? 'site' : '');
 });
@@ -2571,7 +2608,7 @@ uniform vec2 uRes; uniform vec2 uC; uniform float uS; uniform float uDpr;
 uniform float uT; uniform float uM; uniform vec3 uPtr; uniform float uCam;
 uniform float uY[50]; uniform float uSt[5]; uniform float uX0[10]; uniform float uX1[10]; uniform float uAc[20]; uniform float uWk[10]; uniform float uA[10]; uniform float uBr[10]; uniform vec3 uTint[10];
 uniform float uOpen; uniform float uW; uniform float uN; uniform float uBraid; uniform float uWave; uniform vec2 uBell; uniform vec2 uAcX;
-uniform float uWarm; uniform float uGl; uniform float uAx; uniform vec3 uAcc; uniform float uFadeL; uniform float uFloor; uniform float uNarrow;
+uniform int uCnt; uniform float uWarm; uniform float uGl; uniform float uAx; uniform vec3 uAcc; uniform float uFadeL; uniform float uFloor; uniform float uNarrow;
 uniform float uH; uniform float uL; uniform float uPitch; uniform vec3 uBase;
 uniform float uPulseS; uniform float uPulseA; uniform float uTail; uniform float uPDir; uniform vec3 uPulseC;
 const float PI = 3.14159265;
@@ -2584,12 +2621,7 @@ const vec3 PER = vec3(0.80, 0.86, 1.0);
 const vec3 TEA = vec3(0.62, 0.95, 0.90);
 const vec3 GOLD = vec3(1.0, 0.80, 0.52);
 
-float pathY(int k, float x){
-  int b = k * 5;
-  float y = uY[b];
-  for (int i = 0; i < 4; i++) y += (uY[b + i + 1] - uY[b + i]) * smoothstep(uSt[i], max(uSt[i + 1], uSt[i] + 0.001), x);
-  return y;
-}
+float gSS[4]; float gBell; float gWave; float gAcT; float gGl; float gFl; float gFd;
 float strokes(float g, float nv){
   float fw = max(fwidth(g), 1e-5);
   float d = abs(fract(g + 0.5) - 0.5) / fw;
@@ -2599,39 +2631,46 @@ float strokes(float g, float nv){
   return l * clamp((nv - abs(g)) / fw, 0.0, 1.0);
 }
 void ribbon(vec2 p, int k, out float line, out float veil, out vec3 tint){
-  float x = p.x, xw = x + uCam, ph = float(k) * 2.2;
-  float bell = smoothstep(uBell.x - uBell.y, uBell.x - 0.3 * uBell.y, x) * (1.0 - smoothstep(uBell.x + 0.3 * uBell.y, uBell.x + uBell.y, x));
-  float cs = pathY(k, x) + uBraid * uBr[k] * sin(xw * 3.3 + ph + uT * 0.11) * bell * (0.25 + 0.75 * uOpen);
-  cs += uWave * sin(xw * 1.5 - uT * 0.14);
+  line = 0.0; veil = 0.0; tint = vec3(0.0);
+  float x = p.x;
+  // cheap rejects first: outside this strand's start/end, or too far above/below its centre line
+  float fS = gFl * smoothstep(uX0[k] - 0.02, uX0[k] + 0.12, x) * (1.0 - smoothstep(uX1[k] - 0.12, uX1[k] + 0.02, x));
+  float al = mix(uA[k], k < 2 ? 1.0 : 0.0, uM);
+  float fa = mix(fS, gFd, uM) * al;
+  if (fa < 0.001) return;
+  int b = k * 5;
+  float cs = uY[b] + (uY[b + 1] - uY[b]) * gSS[0] + (uY[b + 2] - uY[b + 1]) * gSS[1] + (uY[b + 3] - uY[b + 2]) * gSS[2] + (uY[b + 4] - uY[b + 3]) * gSS[3] + gWave;
+  float cd = k == 0 ? uH : -uH;
+  float wk = uWk[k];
+  float wD = 6.0 * uPitch / uS;
+  float brA = gBell * uBr[k];
+  float bound = mix(2.3 * uW * wk * 1.064 + brA + 0.05 * uPtr.z, 3.8 * wD, uM) + 3.0 * uDpr / uS;
+  if (abs(p.y - mix(cs, cd, uM)) > bound) return;
+  float xw = x + uCam, ph = float(k) * 2.2;
+  cs += brA * sin(xw * 3.3 + ph + uT * 0.11);
   float dx = x - uPtr.x; float dy = cs - uPtr.y;
   cs += uPtr.z * 0.05 * exp(-dx * dx * 5.0) * exp(-dy * dy * 6.0) * clamp(dy * 6.0, -1.0, 1.0);
-  float cd = k == 0 ? uH : -uH;
   float c = mix(cs, cd, uM);
   float th = xw * 2.3 + ph * 1.7 + uT * 0.2;
   float ct = mix(cos(th), 1.0, uM);
   float st = sin(th) * (1.0 - uM);
   float wf = sqrt(ct * ct + 0.13);
-  float wk = uWk[k];
   float nk = mix(max(1.0, uN * wk), 6.0, uM);
-  float w = mix(uW * wk * wf, 6.0 * uPitch / uS, uM);
+  float w = mix(uW * wk * wf, wD, uM);
   float s = (p.y - c) / w;
   float g = s * nk;
   float ln = strokes(g, mix(nk + 0.5, 2.5, uM));
   float depth = clamp(s * st * ct / wf, -1.0, 1.0);
   float shS = 0.24 + 0.76 * smoothstep(-1.0, 1.0, depth);
   float shD = mix(1.0, 0.34, smoothstep(0.3, 2.2, abs(g)));
-  float fS = smoothstep(uFadeL - 0.2, uFadeL + 0.1, x) * smoothstep(uX0[k] - 0.02, uX0[k] + 0.12, x) * (1.0 - smoothstep(uX1[k] - 0.12, uX1[k] + 0.02, x));
-  float fD = clamp((x + uL) * uS + 0.5, 0.0, 1.0) * clamp((uL - x) * uS + 0.5, 0.0, 1.0);
-  float al = mix(uA[k], k < 2 ? 1.0 : 0.0, uM);
-  line = ln * mix(shS, shD, uM) * mix(fS, fD, uM) * al;
+  line = ln * mix(shS, shD, uM) * fa;
   float sv = s * mix(1.0, 0.62, uM);
-  veil = exp(-sv * sv * 1.5) * mix((0.35 + 0.65 * shS) * (0.3 + 0.7 * wk), 1.0, uM) * mix(fS, fD, uM) * al;
+  veil = exp(-sv * sv * 1.5) * mix((0.35 + 0.65 * shS) * (0.3 + 0.7 * wk), 1.0, uM) * fa;
   vec3 ts = uTint[k] + 0.045 * cos(6.2832 * (x * 0.38 + s * 0.10 + ph * 0.13) + vec3(0.0, 2.1, 4.2));
-  float acc = clamp(mix(uAc[2 * k], uAc[2 * k + 1], smoothstep(uAcX.x, uAcX.y, x)), 0.0, 1.0);
+  float acc = clamp(mix(uAc[2 * k], uAc[2 * k + 1], gAcT), 0.0, 1.0);
   ts = mix(ts, uAcc, acc);
   ts = mix(ts, mix(uAcc, GOLD, 0.6), 0.6 * smoothstep(0.95, 1.75, x) * acc * uWarm);
-  float gx = mod(uT * 0.17, 4.4) - 1.5;
-  ts += vec3(0.42, 0.40, 0.36) * acc * uGl * exp(-(x - gx) * (x - gx) * 60.0);
+  ts += vec3(0.42, 0.40, 0.36) * acc * gGl;
   vec3 td;
   if (k == 0) td = mix(mix(ICE, CYA, smoothstep(-uL, -0.2 * uL, x)), VIO, smoothstep(0.3 * uL, uL, x));
   else { float t = (uL - x) / (2.0 * uL); td = mix(mix(VIO, uAcc, smoothstep(0.0, 0.3, t)), mix(uAcc, GOLD, 0.7), smoothstep(0.45, 1.0, t)); }
@@ -2683,9 +2722,18 @@ void main(){
   float hair = strokes(gF, mix(0.5, 1.5, uM)) * fx;
   col = mix(col, vec3(0.74, 0.84, 1.0), hair * mix(0.2, 0.46, uM));
 
-  // strands: luminous veil behind, razor lines on top
+  // strands: luminous veil behind, razor lines on top (per-pixel terms shared by all strands first)
+  for (int i = 0; i < 4; i++) gSS[i] = smoothstep(uSt[i], max(uSt[i + 1], uSt[i] + 0.001), p.x);
+  gBell = uBraid * (0.25 + 0.75 * uOpen) * (1.0 - uM) * smoothstep(uBell.x - uBell.y, uBell.x - 0.3 * uBell.y, p.x) * (1.0 - smoothstep(uBell.x + 0.3 * uBell.y, uBell.x + uBell.y, p.x));
+  gWave = uWave * sin((p.x + uCam) * 1.5 - uT * 0.14);
+  gAcT = smoothstep(uAcX.x, uAcX.y, p.x);
+  float gx = mod(uT * 0.17, 4.4) - 1.5;
+  gGl = uGl * exp(-(p.x - gx) * (p.x - gx) * 60.0);
+  gFl = smoothstep(uFadeL - 0.2, uFadeL + 0.1, p.x);
+  gFd = clamp((p.x + uL) * uS + 0.5, 0.0, 1.0) * clamp((uL - p.x) * uS + 0.5, 0.0, 1.0);
   vec3 vs = vec3(0.0); vec3 lc = vec3(0.0); float la = 0.0;
   for (int k = 9; k >= 0; k--) {
+    if (k >= uCnt) continue;
     float l; float v; vec3 t; ribbon(p, k, l, v, t);
     vs += t * v;
     float a = l * 0.86;
@@ -2740,14 +2788,16 @@ function initGL() {
   gl.useProgram(pr);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uRes', 'uC', 'uS', 'uDpr', 'uT', 'uM', 'uPtr', 'uCam', 'uY', 'uSt', 'uX0', 'uX1', 'uAc', 'uWk', 'uA', 'uBr', 'uTint', 'uOpen', 'uW', 'uN', 'uBraid', 'uWave', 'uBell', 'uAcX', 'uWarm', 'uGl', 'uAx', 'uAcc', 'uFadeL', 'uFloor', 'uNarrow', 'uH', 'uL', 'uPitch', 'uBase', 'uPulseS', 'uPulseA', 'uTail', 'uPDir', 'uPulseC'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; doc.classList.add('nogl'); });
+  ['uRes', 'uC', 'uS', 'uDpr', 'uT', 'uM', 'uPtr', 'uCam', 'uCnt', 'uY', 'uSt', 'uX0', 'uX1', 'uAc', 'uWk', 'uA', 'uBr', 'uTint', 'uOpen', 'uW', 'uN', 'uBraid', 'uWave', 'uBell', 'uAcX', 'uWarm', 'uGl', 'uAx', 'uAcc', 'uFadeL', 'uFloor', 'uNarrow', 'uH', 'uL', 'uPitch', 'uBase', 'uPulseS', 'uPulseA', 'uTail', 'uPDir', 'uPulseC'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
   return true;
 }
-if (!initGL()) doc.classList.add('nogl');
+// the shader is compiled after the first paint (see start), so the text is on screen first
+doc.classList.add('pre');
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; doc.classList.add('nogl'); });
+canvas.addEventListener('webglcontextrestored', () => { if (initGL()) { doc.classList.remove('nogl'); layout(); } });
 
 /* ---------- state ---------- */
-let W = 1, H = 1, STEP = 1, dpr = 1, narrow = false;
+let flat = false, W = 0, H = 1, Hs = 0, STEP = 1, dpr = 1, narrow = false;
 const fStop = SC.map(() => ({ cx: 0, cy: 0, S: 100 })), fDet = { cx: 0, cy: 0, S: 100 }, fNow = { cx: 0, cy: 0, S: 100 };
 let P = 0, Pt = 0, m = 0, mFrom = 0, mTo = 0, mStart = 0, jump = null, dirty = true, raf = 0, tPrev = performance.now(), time = 12;
 const M_DUR = 1300;
@@ -2767,7 +2817,7 @@ const bellJ = (sc, x) => sstep(sc.bell[0] - sc.bell[1], sc.bell[0] - .3 * sc.bel
 const DBG = [];
 function buildTags() {
   DBG.length = 0;
-  const barH = narrow ? 44 : 56, slotB = barH + parseFloat(getComputedStyle(doc).getPropertyValue('--slot'));
+  const barH = narrow || flat ? 44 : 56, slotB = barH + parseFloat(getComputedStyle(doc).getPropertyValue('--slot'));
   let html = ''; const all = [];
   SC.forEach((sc, i) => sc.tags.forEach(t => {
     all.push([i, t]);
@@ -2801,8 +2851,9 @@ function buildTags() {
     const why = m2 => { DBG.push(i + ' ' + n.textContent.slice(0, 24) + ': ' + m2); return false; };
     const ok = r => {
       if (r.t < barH + 2 || r.b > (narrow ? slotB - 2 : H - 8) || r.r > W - 4) return why('bounds');
+      if (!narrow && r.l < W * (W < 1100 ? .5 : .46) - 6) return why('column');
       if (taken[i].some(q => r.l < q.r + 6 && r.r > q.l - 6 && r.t < q.b + 3 && r.b > q.t - 3)) return why('label');
-      if (t.at || (t.f && !narrow)) return true;
+      if (t.at || (t.f && f.S >= 230 && !narrow)) return true;
       const yk = yAt(sc, t.k, t.x);
       for (let q = 0; q <= 6; q++) {
         const xn = (lerp(r.l, r.r, q / 6) - f.cx) / (f.S * AX);
@@ -2826,25 +2877,30 @@ function buildTags() {
 }
 
 function layout() {
-  W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+  const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+  // a phone's address bar showing or hiding changes only the height: resize the canvas, keep the layout and the scroll position
+  if (coarse && w === W && Hs && Math.abs(h - Hs) <= 180) { H = h; sizeCanvas(); return; }
+  W = w; H = Hs = h;
   narrow = W < 700;
-  doc.classList.toggle('narrow', narrow); doc.classList.toggle('mid', !narrow && W < 1100); doc.classList.toggle('short', H < 780); doc.classList.toggle('tight', H < 760);
-  const barH = narrow ? 44 : 56;
+  doc.classList.toggle('narrow', narrow); doc.classList.toggle('mid', !narrow && W < 1100); flat = !narrow && H < 500; doc.classList.toggle('flat', flat); doc.classList.toggle('short', H < 780); doc.classList.toggle('tight', H < 760);
+  const barH = narrow || flat ? 44 : 56;
   const slotH = Math.round(narrow ? clamp(H * (H < 700 ? .24 : .3), 118, 270) : clamp(H * (H < 700 ? .22 : .26), 118, 230));
   doc.style.setProperty('--slot', slotH + 'px');
   STEP = Math.round(H * 1.1);
   track.style.height = (STEP * (NS - 1) + H) + 'px';
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  if (gl) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
+  sizeCanvas();
   const colW = W < 1100 ? .5 : .46;
   const axN = (W - 14) / (2.37 * slotH * .62);
-  AX = narrow ? axN : 1; YS = narrow ? .82 : 1; WSC = narrow ? .68 : 1;
+  AX = narrow ? axN : 1; YS = narrow ? .82 : 1;
   for (let i = 0; i < NS; i++) {
     const f = fStop[i];
     if (narrow) { f.S = slotH * .62; f.cx = 16 + .92 * f.S * axN; f.cy = barH + slotH * .5 + 4; }
-    else { const x0 = W * colW, sw = W - 30 - x0, tl = i === 0 ? 100 : 0, hh = H - barH - tl; f.cx = x0 + sw * .46; f.cy = barH + hh * .5; f.S = Math.min(sw * .4, hh * .56); }
+    else { const x0 = W * colW, sw = W - 30 - x0, tl = i === 0 && !flat ? 100 : 0, hh = H - barH - tl; f.cx = x0 + sw * .46; f.cy = barH + hh * .5; f.S = Math.min(sw * .4, hh * .56); }
   }
   const f1 = fStop[1];
+  WSC = narrow ? .68 : f1.S < 230 ? .8 : 1;
+  tagsEl.classList.toggle('cmp', !narrow && f1.S < 230);
+  for (const s of SC) s.bell = !narrow && f1.S < 230 && s.bellC ? s.bellC : s.bell0;
   fadeL = -.92;
   floorY = narrow ? -(slotH * .5 - 8) / f1.S : -.92;
   doc.classList.remove('fit1', 'fit2');
@@ -2872,7 +2928,7 @@ function apply() {
     gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uC, fNow.cx * dpr, (H - fNow.cy) * dpr); gl.uniform1f(U.uS, fNow.S * dpr); gl.uniform1f(U.uDpr, dpr);
     gl.uniform1f(U.uT, time); gl.uniform1f(U.uM, km); gl.uniform3f(U.uPtr, ptr.x, ptr.y, ptr.a * (1 - km)); gl.uniform1f(U.uCam, P * 2.4);
     gl.uniform1fv(U.uY, vY); gl.uniform1fv(U.uSt, vSt); gl.uniform1fv(U.uX0, vX0); gl.uniform1fv(U.uX1, vX1); gl.uniform1fv(U.uAc, vAc); gl.uniform1fv(U.uWk, vWk); gl.uniform1fv(U.uA, vA); gl.uniform1fv(U.uBr, vBr); gl.uniform3fv(U.uTint, vTn);
-    gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uW, lerp(A.w, B.w, e) * lerp(WSC, 1, km)); gl.uniform1f(U.uN, lerp(A.N, B.N, e)); gl.uniform1f(U.uBraid, lerp(A.braid, B.braid, e)); gl.uniform1f(U.uWave, .018);
+    gl.uniform1i(U.uCnt, Math.max(2, A.s.length, B.s.length)); gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uW, lerp(A.w, B.w, e) * lerp(WSC, 1, km)); gl.uniform1f(U.uN, lerp(A.N, B.N, e)); gl.uniform1f(U.uBraid, lerp(A.braid, B.braid, e)); gl.uniform1f(U.uWave, .018);
     gl.uniform2f(U.uBell, lerp(A.bell[0], B.bell[0], e), lerp(A.bell[1], B.bell[1], e)); gl.uniform2f(U.uAcX, lerp(A.acX[0], B.acX[0], e), lerp(A.acX[1], B.acX[1], e));
     gl.uniform1f(U.uWarm, lerp(A.warm || 0, B.warm || 0, e) * open); gl.uniform1f(U.uGl, reduced ? 0 : lerp(A.glint || 0, B.glint || 0, e) * open * (1 - km)); gl.uniform1f(U.uAx, AX);
     gl.uniform3f(U.uAcc, lerp(A.rgb[0], B.rgb[0], e), lerp(A.rgb[1], B.rgb[1], e), lerp(A.rgb[2], B.rgb[2], e));
@@ -2895,16 +2951,34 @@ function apply() {
   if (act !== lastRail) { lastRail = act; railLinks.forEach((b, i) => { b.classList.toggle('on', i === act); if (i === act) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
 }
 
+let lastDraw = 0, drew = false, ftSum = 0, ftN = 0, force = false, dprCap = 2;
+const SCALES = [2, 1.5, 1.25, 1];
 function frame(now) {
   raf = requestAnimationFrame(frame);
-  const dt = Math.min(now - tPrev, 100); tPrev = now;
-  if (!reduced) { time += dt / 1000; dirty = true; }
+  const raw = now - tPrev, dt = Math.min(raw, 100); tPrev = now;
+  // adaptive resolution: the interval after a drawn frame is that frame's cost; step down, never back up
+  if (drew && raw < 1500 && dpr > 1) {
+    ftSum += Math.min(raw, 250); ftN++;
+    if (ftSum >= 1000) { if (ftSum / ftN > 24) { dprCap = SCALES.find(v => v < dpr - .01) || 1; sizeCanvas(); } ftSum = 0; ftN = 0; }
+  }
+  drew = false;
   if (jump) { const k = Math.min(1, (now - jump.t0) / jump.dur); window.scrollTo(0, lerp(jump.from, jump.to, ease(k))); if (k >= 1) jump = null; }
-  if (P !== Pt) { if (reduced) P = Pt; else { P += (Pt - P) * (1 - Math.exp(-dt / 150)); if (Math.abs(Pt - P) < .0004) P = Pt; } dirty = true; }
-  if (m !== mTo) { m = reduced ? mTo : mFrom + (mTo - mFrom) * Math.min(1, (now - mStart) / M_DUR); dirty = true; }
-  if (!reduced) { ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06; ptr.a += (ptr.ta - ptr.a) * .05; }
-  if (overlay === 'detail') tickDetail(now);
-  if (dirty) { apply(); dirty = false; }
+  let busy = force || !!jump;
+  if (P !== Pt) { if (reduced) P = Pt; else { P += (Pt - P) * (1 - Math.exp(-dt / 150)); if (Math.abs(Pt - P) < .0004) P = Pt; } dirty = true; busy = true; }
+  if (m !== mTo) { m = reduced ? mTo : mFrom + (mTo - mFrom) * Math.min(1, (now - mStart) / M_DUR); dirty = true; busy = true; }
+  if (!reduced) {
+    if (Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > .004 || Math.abs(ptr.ta - ptr.a) > .01) { ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06; ptr.a += (ptr.ta - ptr.a) * .05; if (ptr.a > .01 && !overlay) busy = true; }
+    time += dt / 1000;
+  }
+  if (overlay === 'detail') { tickDetail(now); if (!arrived || pulse.tail > 0) busy = true; }
+  // at rest the field only drifts: 30 fps is plenty; behind an open sheet it does not redraw at all
+  if (!reduced && (busy || (overlay !== 'sheet' && now - lastDraw >= 32))) dirty = true;
+  if (dirty) { apply(); dirty = false; lastDraw = now; drew = true; }
+}
+function sizeCanvas() {
+  dpr = Math.min(window.devicePixelRatio || 1, dprCap);
+  if (gl) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
+  dirty = true;
 }
 
 /* ---------- navigation ---------- */
@@ -2925,10 +2999,13 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 window.addEventListener('wheel', () => { jump = null; }, { passive: true });
 window.addEventListener('touchstart', () => { jump = null; }, { passive: true });
-window.addEventListener('resize', layout);
+let rzT = 0;
+window.addEventListener('resize', () => { if (!rzT) rzT = requestAnimationFrame(() => { rzT = 0; layout(); }); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { W = 0; layout(); });
 window.addEventListener('pointermove', ev => { ptr.tx = (ev.clientX - fNow.cx) / (fNow.S * lerp(AX, 1, m)); ptr.ty = -(ev.clientY - fNow.cy) / fNow.S; ptr.ta = 1; }, { passive: true });
 doc.addEventListener('pointerleave', () => { ptr.ta = 0; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { tPrev = performance.now(); raf = requestAnimationFrame(frame); } });
+const coarse = window.matchMedia('(pointer:coarse)').matches;
 mqR.addEventListener('change', () => { reduced = mqR.matches; if (reduced) { time = 12; ptr.a = 0; } dirty = true; });
 
 document.addEventListener('click', ev => {
@@ -2989,7 +3066,8 @@ function openRoleSheet(id, from) {
   const src = document.getElementById(id); if (!src) return;
   const art = src.closest('.scene');
   $('#sheet-role-sub').textContent = art.querySelector('.co').textContent + ' · ' + art.querySelector('.title').textContent;
-  $('#sheet-role-list').innerHTML = src.querySelector('ul').innerHTML;
+  // on a short landscape screen the stop hides its fact list, so the sheet carries it
+  $('#sheet-role-list').innerHTML = (flat ? art.querySelector('.facts').innerHTML : '') + src.querySelector('ul').innerHTML;
   $('#sheet-role').style.setProperty('--acc', getComputedStyle(art).getPropertyValue('--acc'));
   openSheet('sheet-role', from);
 }
@@ -3268,7 +3346,16 @@ tick(); setInterval(tick, 1000);
 layout();
 { const i = sceneIndex(location.hash.slice(1)); if (i > 0) jumpTo(i, true); else { Pt = clamp(window.scrollY / STEP, 0, NS - 1); P = Pt; } }
 raf = requestAnimationFrame(frame);
-window.__aurora = { DBG, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
+function startGL() {
+  if (!initGL()) doc.classList.add('nogl'); else { W = 0; layout(); }
+  requestAnimationFrame(() => doc.classList.remove('pre'));
+}
+// wait for the browser to report that the text has painted (or 600 ms, whichever is first)
+{ let started = false; const go = () => { if (!started) { started = true; setTimeout(startGL, 0); } };
+  try { new PerformanceObserver(l => { if (l.getEntries().some(e => e.name === 'first-contentful-paint')) go(); }).observe({ type: 'paint', buffered: true }); } catch (e) { requestAnimationFrame(() => requestAnimationFrame(go)); }
+  setTimeout(go, 600); }
+window.__aurora = { DBG, setForce: v => { force = v; }, scale: () => dpr, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
+})();
 </script>
 </body>
 </html>

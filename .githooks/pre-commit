@@ -10,11 +10,12 @@ fi
 echo "Running npm run build..."
 npm run build
 
-# Sync profile page files to static/ (Vite dev) and docs/ (deploy)
+# Sync profile page assets to static/ (Vite dev) and docs/ (deploy).
+# profile.html itself is not copied here: the build already synced and
+# prerendered it, and a raw copy would wipe the prerendered content.
 echo "Syncing profile page to static/ and docs/..."
 for dest in static docs; do
   mkdir -p "$dest/css" "$dest/js" "$dest/data" "$dest/assets"
-  cp profile.html "$dest/profile.html"
   cp css/styles.css "$dest/css/styles.css"
   cp css/cinematic.css "$dest/css/cinematic.css"
   cp css/enhancements.css "$dest/css/enhancements.css"
