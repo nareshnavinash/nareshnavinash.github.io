@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System view · test harness</title>
+<meta name="claude:search" content="Test harness for the embeddable system view of Naresh Sekar's portfolio. Each button opens a 3D architecture map for one role, from Cognizant to Picari, with named flows that can be walked through hop by hop.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.183.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.1/examples/jsm/"
+  }
+}
+</script>
+<!-- Harness-only page styles. Not part of the embeddable blocks. -->
+<style>
+html, body { margin: 0; background: #080818; color: #f2f0ff; font-family: "Inter", system-ui, sans-serif; }
+.harness { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+.harness h1 { font-family: "Outfit", system-ui, sans-serif; font-weight: 300; font-size: 28px; margin: 0 0 8px; }
+.harness p { color: #b8b5d6; margin: 0 0 24px; }
+.harness .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.harness button { min-height: 48px; padding: 0 14px; font: 500 14px "JetBrains Mono", ui-monospace, monospace; color: #f2f0ff; background: #14143a; border: 1px solid rgba(184, 181, 214, 0.3); border-radius: 2px; cursor: pointer; text-align: left; }
+.harness button:hover { border-color: #f2f0ff; }
+.harness button:focus-visible { outline: 2px solid #f2f0ff; outline-offset: 2px; }
+</style>
+
+<!-- ===================== EMBED BLOCK 1 of 3: styles ===================== -->
+<style id="sysmap-style">
+.sysmap {
+  --sm-ink: #080818;
+  --sm-text: #f2f0ff;
+  --sm-sec: #b8b5d6;
+  --sm-peach: #ff7744;
+  --sm-blue: #4488ff;
+  --sm-mint: #00b880;
+  --sm-lav: #9a6cff;
+  --sm-gold: #e0b030;
+  --sm-red: #ff5566;
+  --sm-accent: #ff7744;
+  --sm-line: rgba(184, 181, 214, 0.22);
+  --sm-glass: rgba(9, 9, 26, 0.9);
+  --sm-display: "Outfit", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --sm-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sm-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden;
+  background: var(--sm-ink); color: var(--sm-text);
+  font-family: var(--sm-body); font-size: 14px; line-height: 1.5; text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.sysmap[hidden] { display: none; }
+.sysmap *, .sysmap *::before, .sysmap *::after { box-sizing: border-box; }
+.sysmap button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.sysmap h2, .sysmap h3, .sysmap h4, .sysmap p, .sysmap ul, .sysmap ol { margin: 0; padding: 0; }
+.sysmap ul, .sysmap ol { list-style: none; }
+.sysmap :focus-visible { outline: 2px solid var(--sm-text); outline-offset: 2px; }
+.sysmap [hidden] { display: none !important; }
+
+.sysmap .sm-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.sysmap .sm-canvas.sm-dragging { cursor: grabbing; }
+.sysmap .sm-canvas.sm-hot { cursor: pointer; }
+.sysmap .sm-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 55% 46%, rgba(8, 8, 24, 0) 45%, rgba(8, 8, 24, 0.7) 100%); }
+.sysmap .sm-leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.sysmap .sm-leaders line { stroke-width: 1; opacity: 0; }
+
+/* projected labels */
+.sysmap .sm-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sysmap .sm-lbl {
+  position: absolute; left: 0; top: 0;
+  display: flex; align-items: center; gap: 7px; padding: 3px 8px;
+  font-family: var(--sm-mono); font-size: 12px; line-height: 1.3; white-space: nowrap; color: var(--sm-text);
+  background: rgba(8, 8, 24, 0.84); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); border-radius: 2px;
+  pointer-events: auto; opacity: 0; will-change: transform, opacity;
+  transition: opacity 0.25s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.sysmap .sm-lbl i { width: 6px; height: 6px; background: var(--c); flex: none; }
+.sysmap .sm-lbl:hover, .sysmap .sm-lbl.sm-sel { border-color: var(--c); background: rgba(18, 18, 44, 0.97); }
+.sysmap .sm-lbl.sm-sel { box-shadow: 0 0 0 1px var(--c); }
+.sysmap .sm-lbl.sm-act { border-color: var(--f); box-shadow: 0 0 0 1px var(--f), 0 0 14px color-mix(in srgb, var(--f) 45%, transparent); }
+.sysmap .sm-lbl.sm-off { --c: var(--sm-red); }
+.sysmap .sm-lbl.sm-off::after { content: "offline"; color: #ff8a96; margin-left: 2px; }
+.sysmap .sm-lbl.sm-zone { background: none; border: 0; color: var(--sm-sec); padding: 2px 4px; text-shadow: 0 0 6px var(--sm-ink), 0 0 2px var(--sm-ink); }
+.sysmap .sm-lbl.sm-zone i { display: none; }
+.sysmap .sm-lbl .sm-num { display: none; font-style: normal; font-weight: 500; }
+.sysmap .sm-lbl.sm-dot { width: 24px; height: 24px; padding: 0; justify-content: center; border: 1px solid var(--c); border-radius: 50%; background: rgba(8, 8, 24, 0.9); color: var(--sm-text); text-shadow: none; }
+.sysmap .sm-lbl.sm-dot i, .sysmap .sm-lbl.sm-dot .sm-txt, .sysmap .sm-lbl.sm-dot::after { display: none; }
+.sysmap .sm-lbl.sm-dot .sm-num { display: inline; }
+.sysmap .sm-nbtn .sm-n { font-family: var(--sm-mono); font-size: 12px; font-style: normal; color: var(--sm-sec); min-width: 15px; flex: none; }
+
+/* top bar */
+.sysmap .sm-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px 0; pointer-events: none; }
+.sysmap .sm-top > * { pointer-events: auto; }
+.sysmap .sm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  font-family: var(--sm-mono); font-size: 13px; letter-spacing: 0.02em; color: var(--sm-text);
+  background: var(--sm-glass); border: 1px solid var(--sm-line); border-radius: 2px;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.sysmap .sm-btn:hover { border-color: var(--sm-sec); }
+.sysmap .sm-btn:disabled { color: #8a88ad; cursor: default; border-color: var(--sm-line); }
+.sysmap .sm-back { border-color: var(--sm-accent); font-weight: 500; }
+.sysmap .sm-back:hover { background: color-mix(in srgb, var(--sm-accent) 22%, #09091a); border-color: var(--sm-accent); }
+.sysmap .sm-rolenav { display: flex; gap: 6px; }
+.sysmap .sm-short { display: none; }
+
+/* left rail: role summary and components */
+.sysmap .sm-rail {
+  position: absolute; left: 24px; top: 78px; bottom: 24px; width: 316px;
+  display: flex; flex-direction: column; gap: 14px; padding: 18px 18px 16px;
+  background: var(--sm-glass); border: 1px solid var(--sm-line); border-top: 2px solid var(--sm-accent); border-radius: 3px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--sm-line) transparent;
+}
+.sysmap .sm-kicker { font-family: var(--sm-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--sm-accent) 75%, white); }
+.sysmap .sm-title { font-family: var(--sm-display); font-weight: 300; font-size: 25px; line-height: 1.15; margin-top: 4px; }
+.sysmap .sm-desc { color: var(--sm-sec); font-size: 13px; margin-top: 6px; }
+.sysmap .sm-h { font-family: var(--sm-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sm-sec); margin-bottom: 5px; }
+.sysmap .sm-facts { display: grid; gap: 5px; }
+.sysmap .sm-facts li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.45; color: var(--sm-text); }
+.sysmap .sm-facts li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 1px; background: var(--sm-accent); }
+.sysmap .sm-sumbtn { display: none; }
+.sysmap .sm-nodelist { display: grid; border-left: 1px solid var(--sm-line); }
+.sysmap .sm-nbtn { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; min-height: 27px; padding: 2px 10px; margin-left: -1px; font-size: 13px; color: var(--sm-sec); border-left: 1px solid transparent; }
+.sysmap .sm-nbtn i { width: 6px; height: 6px; background: var(--c); flex: none; }
+.sysmap .sm-nbtn:hover { color: var(--sm-text); }
+.sysmap .sm-nbtn[aria-current="true"] { color: var(--sm-text); border-left-color: var(--c); background: linear-gradient(to right, rgba(184, 181, 214, 0.12), rgba(184, 181, 214, 0)); }
+.sysmap .sm-legend { display: flex; flex-wrap: wrap; gap: 3px 12px; font-family: var(--sm-mono); font-size: 12px; color: var(--sm-sec); margin-bottom: 8px; }
+.sysmap .sm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sysmap .sm-legend i { width: 8px; height: 8px; background: var(--c); }
+
+/* bottom dock: flows and walk-through */
+.sysmap .sm-dock { position: absolute; left: 364px; right: 24px; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.sysmap .sm-dock > * { pointer-events: auto; width: min(780px, 100%); }
+.sysmap .sm-flows { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sysmap .sm-flows-h { font-family: var(--sm-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sm-sec); margin-right: 4px; }
+.sysmap .sm-flow {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px;
+  font-size: 13px; color: var(--sm-sec); background: var(--sm-glass); border: 1px solid var(--sm-line); border-radius: 2px; white-space: nowrap;
+}
+.sysmap .sm-flow i { width: 14px; height: 4px; border-radius: 2px; background: var(--f); flex: none; }
+.sysmap .sm-flow:hover { color: var(--sm-text); }
+.sysmap .sm-flow[aria-checked="true"] { color: var(--sm-text); border-color: var(--f); background: color-mix(in srgb, var(--f) 16%, #09091a); }
+.sysmap .sm-walk { display: flex; align-items: center; gap: 14px; padding: 8px 14px 8px 8px; background: var(--sm-glass); border: 1px solid var(--sm-line); border-left: 2px solid var(--f, var(--sm-accent)); border-radius: 3px; min-height: 64px; }
+.sysmap .sm-ctrls { display: flex; gap: 6px; flex: none; }
+.sysmap .sm-ctrl { min-width: 44px; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--sm-mono); font-size: 13px; color: var(--sm-text); border: 1px solid var(--sm-line); border-radius: 2px; }
+.sysmap .sm-ctrl:hover { border-color: var(--sm-sec); }
+.sysmap .sm-ctrl.sm-main { color: var(--sm-ink); background: var(--f, var(--sm-accent)); border-color: transparent; font-weight: 500; min-width: 84px; }
+.sysmap .sm-ctrl.sm-main:disabled { background: #2a2a4c; color: var(--sm-sec); cursor: default; }
+.sysmap .sm-ctrl svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+.sysmap .sm-cap { flex: 1; min-width: 0; }
+.sysmap .sm-count { font-family: var(--sm-mono); font-size: 12px; letter-spacing: 0.06em; color: color-mix(in srgb, var(--f, var(--sm-accent)) 70%, white); text-transform: uppercase; }
+.sysmap .sm-captext { font-size: 14px; line-height: 1.4; color: var(--sm-text); }
+.sysmap .sm-simtag { display: inline-block; margin-right: 6px; padding: 0 5px; font-family: var(--sm-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sm-gold); border: 1px solid rgba(224, 176, 48, 0.55); border-radius: 2px; }
+.sysmap .sm-chips { display: none; }
+
+/* view controls */
+.sysmap .sm-view { position: absolute; right: 24px; top: 78px; display: flex; flex-direction: column; gap: 6px; }
+.sysmap .sm-view button { width: 44px; height: 44px; display: grid; place-items: center; font-family: var(--sm-mono); font-size: 16px; color: var(--sm-text); background: var(--sm-glass); border: 1px solid var(--sm-line); border-radius: 2px; }
+.sysmap .sm-view button:hover { border-color: var(--sm-sec); }
+.sysmap .sm-view svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* detail panel */
+.sysmap .sm-panel {
+  position: absolute; right: 80px; top: 78px; width: 340px; max-height: calc(100% - 78px - 190px);
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--sm-line) transparent;
+  padding: 18px 20px 16px; background: var(--sm-glass); border: 1px solid var(--sm-line); border-top: 2px solid var(--c, var(--sm-accent)); border-radius: 3px;
+  transform: translateX(18px); opacity: 0; visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, visibility 0s 0.35s;
+}
+.sysmap .sm-panel.sm-open { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+.sysmap .sm-kind { font-family: var(--sm-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in srgb, var(--c, var(--sm-accent)) 72%, white); padding-right: 44px; }
+.sysmap .sm-panel h3 { font-family: var(--sm-display); font-weight: 300; font-size: 23px; line-height: 1.2; margin: 4px 0 10px; padding-right: 30px; }
+.sysmap .sm-panel h4 { font-family: var(--sm-mono); font-weight: 400; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sm-sec); margin: 13px 0 4px; }
+.sysmap .sm-panel p { font-size: 14px; color: var(--sm-text); }
+.sysmap .sm-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.sysmap .sm-tech li { font-family: var(--sm-mono); font-size: 12px; padding: 2px 8px; border: 1px solid var(--sm-line); border-radius: 2px; }
+.sysmap .sm-close { position: absolute; right: 6px; top: 6px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; color: var(--sm-sec); }
+.sysmap .sm-close:hover { color: var(--sm-text); }
+.sysmap .sm-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+.sysmap .sm-step { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--sm-line); }
+.sysmap .sm-step button { min-height: 40px; padding: 0 10px; font-family: var(--sm-mono); font-size: 12px; color: var(--sm-sec); border: 1px solid var(--sm-line); border-radius: 2px; }
+.sysmap .sm-step button:hover { color: var(--sm-text); border-color: var(--sm-sec); }
+
+/* narrow desktop: the detail panel takes the place of the summary rail, so the scene keeps its width */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .sysmap .sm-panel { left: 24px; right: auto; top: 78px; width: 316px; max-height: calc(100% - 78px - 24px); background: #0a0a1e; transform: translateX(-18px); }
+}
+
+/* text fallback when WebGL is unavailable */
+.sysmap .sm-fallback { display: none; }
+.sysmap.sm-nogl { overflow-y: auto; }
+.sysmap.sm-nogl .sm-canvas, .sysmap.sm-nogl .sm-vignette, .sysmap.sm-nogl .sm-labels, .sysmap.sm-nogl .sm-leaders,
+.sysmap.sm-nogl .sm-rail, .sysmap.sm-nogl .sm-dock, .sysmap.sm-nogl .sm-view, .sysmap.sm-nogl .sm-panel { display: none; }
+.sysmap.sm-nogl .sm-top { position: sticky; background: var(--sm-ink); padding-bottom: 12px; }
+.sysmap.sm-nogl .sm-fallback { display: block; max-width: 760px; padding: 16px 24px 60px; }
+.sysmap .sm-fallback .sm-note { font-family: var(--sm-mono); font-size: 12px; color: var(--sm-gold); border: 1px solid rgba(224, 176, 48, 0.5); padding: 8px 12px; border-radius: 2px; margin: 0 0 20px; }
+.sysmap .sm-fallback h3 { font-size: 15px; font-weight: 600; margin: 18px 0 4px; }
+.sysmap .sm-fallback ol { list-style: decimal; padding-left: 20px; color: var(--sm-sec); }
+.sysmap .sm-fallback p { color: var(--sm-sec); }
+
+/* phone */
+@media (max-width: 899px) {
+  .sysmap .sm-top { padding: 10px 10px 0; }
+  .sysmap .sm-btn { padding: 0 12px; }
+  .sysmap .sm-long { display: none; }
+  .sysmap .sm-short { display: inline; }
+  .sysmap .sm-rail { left: 10px; right: 64px; top: 62px; bottom: auto; width: auto; padding: 0; gap: 0; background: none; border: 0; overflow: visible; pointer-events: none; }
+  .sysmap .sm-rail > * { pointer-events: auto; }
+  .sysmap .sm-rail .sm-desc, .sysmap .sm-rail .sm-sum, .sysmap .sm-rail .sm-comps { display: none; }
+  .sysmap .sm-kicker, .sysmap .sm-title { text-shadow: 0 0 8px var(--sm-ink), 0 0 3px var(--sm-ink); }
+  .sysmap .sm-title { font-size: 20px; margin-top: 0; }
+  .sysmap .sm-sumbtn { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--sm-mono); font-size: 12px; color: var(--sm-text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--sm-accent); text-shadow: 0 0 8px var(--sm-ink); }
+  .sysmap .sm-view { right: 10px; top: 62px; }
+  .sysmap .sm-dock { left: 0; right: 0; bottom: 0; gap: 6px; padding: 14px 0 8px; background: linear-gradient(to top, rgba(8, 8, 24, 0.97) 70%, rgba(8, 8, 24, 0)); }
+  .sysmap .sm-dock > * { width: 100%; }
+  .sysmap .sm-flows, .sysmap .sm-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 2px 10px; scrollbar-width: none; }
+  .sysmap .sm-flows::-webkit-scrollbar, .sysmap .sm-chips::-webkit-scrollbar { display: none; }
+  .sysmap .sm-flows-h { display: none; }
+  .sysmap .sm-flow { min-height: 44px; flex: none; }
+  .sysmap .sm-walk { width: auto; margin: 0 10px; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; }
+  .sysmap .sm-ctrls { display: grid; grid-template-columns: 1fr 1.4fr 1fr; }
+  .sysmap .sm-captext { font-size: 13px; min-height: 4.2em; }
+  .sysmap .sm-chips .sm-nbtn { flex: none; width: auto; min-height: 44px; padding: 0 12px; margin: 0; border: 1px solid var(--sm-line); border-radius: 2px; background: var(--sm-glass); white-space: nowrap; color: var(--sm-text); }
+  .sysmap .sm-chips .sm-nbtn[aria-current="true"] { border-color: var(--c); background: rgba(24, 24, 52, 0.97); }
+  .sysmap .sm-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 54%; border-radius: 10px 10px 0 0; border-left: 0; border-right: 0; border-bottom: 0; transform: translateY(24px); padding: 16px 16px 18px; z-index: 5; background: #0a0a1e; }
+  .sysmap .sm-panel h3 { font-size: 21px; margin-bottom: 8px; }
+  .sysmap .sm-step button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sysmap *, .sysmap *::before, .sysmap *::after { transition-duration: 0s !important; }
+}
+</style>
+<!-- =================== end EMBED BLOCK 1 =================== -->
+</head>
+<body>
+<main class="harness">
+  <h1>System view: test harness</h1>
+  <p>Each button calls <code>SystemMap.open(id)</code>. The flight page will call the same function from each company stop.</p>
+  <div class="grid">
+    <button type="button" data-role="cognizant">cognizant</button>
+    <button type="button" data-role="freshworks">freshworks</button>
+    <button type="button" data-role="weinvest">weinvest</button>
+    <button type="button" data-role="vueai">vueai</button>
+    <button type="button" data-role="hopin">hopin</button>
+    <button type="button" data-role="tg-lead">tg-lead</button>
+    <button type="button" data-role="tg-em">tg-em</button>
+    <button type="button" data-role="picari">picari</button>
+    <button type="button" data-role="site">site</button>
+  </div>
+</main>
+<script>
+// Harness only: wire the nine buttons, and open a role named in the hash (for testing).
+document.querySelectorAll('.harness [data-role]').forEach(function (b) {
+  b.addEventListener('click', function () { if (window.SystemMap) window.SystemMap.open(b.dataset.role); });
+});
+window.addEventListener('load', function () {
+  var id = (location.hash || '').slice(1);
+  if (id && window.SystemMap) window.SystemMap.open(id);
+});
+</script>
+
+<!-- ===================== EMBED BLOCK 2 of 3: markup ===================== -->
+<div class="sysmap" id="sysmap" hidden role="dialog" aria-modal="true" aria-label="System view">
+  <canvas class="sm-canvas" aria-label="Interactive 3D map of the system. Every component is also in the component list."></canvas>
+  <div class="sm-vignette"></div>
+  <svg class="sm-leaders" aria-hidden="true"></svg>
+  <div class="sm-labels" aria-hidden="true"></div>
+
+  <div class="sm-top">
+    <button type="button" class="sm-btn sm-back" data-sm="back"><span aria-hidden="true">&larr;</span> Back to the flight</button>
+    <div class="sm-rolenav">
+      <button type="button" class="sm-btn" data-sm="prevRole"><span aria-hidden="true">&larr;</span><span class="sm-long"> Previous role</span><span class="sm-short"> Prev</span></button>
+      <button type="button" class="sm-btn" data-sm="nextRole"><span class="sm-long">Next role </span><span class="sm-short">Next </span><span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </div>
+
+  <section class="sm-rail" aria-label="Role summary">
+    <div>
+      <p class="sm-kicker" data-sm="kicker"></p>
+      <h2 class="sm-title" data-sm="title">System view</h2>
+      <p class="sm-desc" data-sm="desc"></p>
+      <button type="button" class="sm-sumbtn" data-sm="sumBtn">Role summary</button>
+    </div>
+    <div class="sm-sum">
+      <h3 class="sm-h" data-sm="factsH">What I did here</h3>
+      <ul class="sm-facts" data-sm="facts"></ul>
+    </div>
+    <div class="sm-comps">
+      <h3 class="sm-h">Components</h3>
+      <div class="sm-legend" aria-label="Component legend">
+        <span style="--c: var(--sm-blue)"><i></i>service</span>
+        <span style="--c: var(--sm-mint)"><i></i>data</span>
+        <span style="--c: var(--sm-gold)"><i></i>queue / gate</span>
+        <span style="--c: var(--sm-lav)"><i></i>external</span>
+        <span style="--c: var(--sm-peach)"><i></i>client</span>
+      </div>
+      <nav class="sm-nodelist" data-sm="nodeList" aria-label="Components"></nav>
+    </div>
+  </section>
+
+  <div class="sm-dock">
+    <div class="sm-flows" data-sm="flows" role="radiogroup" aria-label="Flows to walk through"></div>
+    <div class="sm-walk" data-sm="walk">
+      <div class="sm-ctrls" data-sm="ctrls" role="group" aria-label="Walk through">
+        <button type="button" class="sm-ctrl" data-sm="hopBack" aria-label="Back one hop"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M10 1v10L3 6zM1 1h1.6v10H1z"/></svg></button>
+        <button type="button" class="sm-ctrl sm-main" data-sm="play">Play</button>
+        <button type="button" class="sm-ctrl" data-sm="hopStep" aria-label="Step one hop">Step <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l7-5zM9.4 1H11v10H9.4z"/></svg></button>
+      </div>
+      <button type="button" class="sm-ctrl sm-main" data-sm="simBtn" hidden></button>
+      <div class="sm-cap" aria-live="polite">
+        <p class="sm-count" data-sm="count"></p>
+        <p class="sm-captext" data-sm="caption"></p>
+      </div>
+    </div>
+    <nav class="sm-chips" data-sm="chips" aria-label="Components"></nav>
+  </div>
+
+  <div class="sm-view" role="group" aria-label="View controls">
+    <button type="button" data-sm="zoomIn" aria-label="Zoom in">+</button>
+    <button type="button" data-sm="zoomOut" aria-label="Zoom out">&minus;</button>
+    <button type="button" data-sm="viewReset" aria-label="Reset view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 10v4h-4M2 2l4.5 4.5M14 14l-4.5-4.5"/></svg></button>
+  </div>
+
+  <aside class="sm-panel" data-sm="panel" aria-label="Detail">
+    <button type="button" class="sm-close" data-sm="panelClose" aria-label="Close detail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div data-sm="panelBody" aria-live="polite"></div>
+    <div class="sm-step" data-sm="stepRow">
+      <button type="button" data-sm="prevNode">&larr; Previous</button>
+      <button type="button" data-sm="nextNode">Next &rarr;</button>
+    </div>
+  </aside>
+
+  <div class="sm-fallback" data-sm="fallback"></div>
+</div>
+<!-- =================== end EMBED BLOCK 2 =================== -->
+
+<!-- ===================== EMBED BLOCK 3 of 3: script ===================== -->
+<script type="module" id="sysmap-script">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// ---------------------------------------------------------------------------
+// Content. Every label, caption and number comes from the public resume facts.
+// ---------------------------------------------------------------------------
+const COL = { service: '#4488ff', worker: '#4488ff', db: '#00b880', console: '#00b880', file: '#00b880', queue: '#e0b030', gate: '#e0b030', saas: '#9a6cff', client: '#ff7744', legacy: '#b8b5d6', zone: '#b8b5d6' };
+const KIND = { service: 'Service', worker: 'Worker / pipeline', db: 'Data store', console: 'Screen', file: 'Document', queue: 'Queue', gate: 'Gate / check', saas: 'External platform', client: 'Client', legacy: 'Legacy system', zone: 'Platform' };
+const F = { gold: '#e0b030', peach: '#ff7744', mint: '#00b880', lav: '#9a6cff', blue: '#4488ff', red: '#ff5566' };
+const ORDER = ['picari', 'tg-em', 'tg-lead', 'hopin', 'vueai', 'weinvest', 'freshworks', 'cognizant', 'site'];
+
+const ROLES = {
+  cognizant: {
+    title: 'Cognizant · Programmer Analyst', accent: '#4488ff', when: 'Jun 2015 – Jun 2017 · Chennai',
+    desc: 'Insurance applications moved off the mainframe and onto the web.',
+    facts: ["Moved Chubb Insurance's mainframe claims and billing applications to a Java web application", 'AJAX dynamic forms auto-filled from back-end lookups', 'Delivered under CMMI Level 5 processes'],
+    nodes: [
+      { id: 'claims', type: 'legacy', p: [-5.6, -2.2], label: 'Mainframe claims application', short: 'Mainframe claims',
+        what: "Chubb Insurance's claims application, running on the mainframe.", did: "Moved Chubb Insurance's mainframe claims and billing applications to a Java web application.", tech: ['Mainframe'] },
+      { id: 'billing', type: 'legacy', p: [-5.6, 2.2], label: 'Mainframe billing application', short: 'Mainframe billing',
+        what: "Chubb Insurance's billing application, running on the mainframe.", did: "Moved Chubb Insurance's mainframe claims and billing applications to a Java web application.", tech: ['Mainframe'] },
+      { id: 'java', type: 'service', p: [-0.6, 0], label: 'Java web application',
+        what: 'The web application that replaced the mainframe claims and billing applications.', did: "Moved Chubb Insurance's mainframe claims and billing applications to a Java web application. Delivered under CMMI Level 5 processes.", tech: ['Java', 'CMMI Level 5'] },
+      { id: 'form', type: 'console', tex: 'form', c: '#ff7744', p: [4.6, -2.2], label: 'AJAX dynamic form',
+        what: 'A form in the browser that fills itself in.', did: 'Built AJAX dynamic forms auto-filled from back-end lookups.', tech: ['AJAX'] },
+      { id: 'lookup', type: 'db', p: [4.4, 2.4], label: 'Back-end lookup',
+        what: 'The back-end data the forms are filled from.', did: 'Built AJAX dynamic forms auto-filled from back-end lookups.', tech: ['Java'] }
+    ],
+    edges: [['claims', 'java'], ['billing', 'java'], ['form', 'java'], ['java', 'lookup']],
+    flows: [
+      { id: 'migrate', name: 'Mainframe to web', color: F.gold, hops: [
+        { a: 'claims', b: 'java', cap: "Chubb Insurance's mainframe claims application is moved to a Java web application." },
+        { a: 'billing', b: 'java', cap: 'The mainframe billing application moves to the same Java web application.' }
+      ] },
+      { id: 'form', name: 'A form fills itself in', color: F.peach, hops: [
+        { a: 'form', b: 'java', cap: 'An AJAX dynamic form asks the back end for data, without reloading the page.' },
+        { a: 'java', b: 'lookup', cap: 'The Java application runs a back-end lookup.' },
+        { a: 'lookup', b: 'java', cap: 'The lookup result comes back.' },
+        { a: 'java', b: 'form', cap: 'The form fields are auto-filled from the lookup.' }
+      ] }
+    ]
+  },
+
+  freshworks: {
+    title: 'Freshworks · Software Engineer', accent: '#00b880', when: 'Jun 2017 – Jan 2019 · Chennai',
+    desc: 'Freshcaller, a cloud contact centre, from beta to GA.',
+    facts: ['Core engineer on Freshcaller, the cloud contact centre, from beta to GA', 'Browser-based calling on Twilio Voice APIs; every call becomes a ticket', 'Multi-tenant Ruby on Rails platform in regional data centres: US, EU, India and Australia', 'Tenant isolation at query level, with dedicated databases for the largest customers such as Ola', 'Freshdesk and Freshsales integrations, and company-wide SSO'],
+    nodes: [
+      { id: 'phone', type: 'client', p: [-7.8, -1.8], label: 'Browser softphone',
+        what: 'Calling from the browser, with no desk phone.', did: 'Built browser-based calling on Twilio Voice APIs.', tech: ['Twilio Voice APIs'] },
+      { id: 'twilio', type: 'saas', p: [-4.3, -1.8], label: 'Twilio Voice APIs',
+        what: 'The voice platform the calls run on.', did: 'Built browser-based calling on Twilio Voice APIs.', tech: ['Twilio Voice APIs'] },
+      { id: 'fc', type: 'service', p: [-0.6, -1.8], label: 'Freshcaller',
+        what: 'The cloud contact centre product.', did: 'Core engineer on Freshcaller, from beta to GA.', tech: ['Ruby on Rails'] },
+      { id: 'ticket', type: 'file', tex: 'doc', p: [2.7, -3.5], label: 'Ticket',
+        what: 'The record of a call.', did: 'Every call becomes a ticket.', tech: ['Ticketing'] },
+      { id: 'shared', type: 'db', p: [-0.9, 2.1], label: 'Shared database',
+        what: 'The database most tenants share.', did: 'Tenant isolation at query level.', tech: ['Multi-tenancy'] },
+      { id: 'dedicated', type: 'db', p: [2.7, 2.1], label: 'Dedicated database',
+        what: 'A database for one very large customer.', did: 'Dedicated databases for the largest customers such as Ola.', tech: ['Multi-tenancy'] },
+      { id: 'sso', type: 'gate', p: [-4.5, 1.8], label: 'Company-wide SSO',
+        what: 'One sign-in across the company’s products.', did: 'Worked on company-wide SSO.', tech: ['SSO'] },
+      { id: 'freshdesk', type: 'saas', p: [6.8, -2.6], label: 'Freshdesk',
+        what: 'A sister product Freshcaller integrates with.', did: 'Built the Freshdesk and Freshsales integrations.', tech: ['Freshdesk'] },
+      { id: 'freshsales', type: 'saas', p: [7.0, 0.8], label: 'Freshsales',
+        what: 'A sister product Freshcaller integrates with.', did: 'Built the Freshdesk and Freshsales integrations.', tech: ['Freshsales'] },
+      { id: 'rails', type: 'zone', rect: [-2.7, -4.8, 4.5, 3.9], label: 'Multi-tenant Rails platform · data centres in the US, EU, India, Australia', short: 'Multi-tenant Rails platform',
+        what: 'A multi-tenant Ruby on Rails platform hosted in regional data centres in the US, EU, India and Australia.', did: 'Worked on the multi-tenant platform: tenant isolation at query level, and dedicated databases for the largest customers such as Ola.', tech: ['Ruby on Rails', 'Multi-tenancy'] }
+    ],
+    edges: [['phone', 'twilio'], ['twilio', 'fc'], ['fc', 'ticket'], ['fc', 'shared'], ['fc', 'dedicated'], ['sso', 'fc'], ['fc', 'freshdesk'], ['fc', 'freshsales']],
+    flows: [
+      { id: 'call', name: 'A call arrives', color: F.gold, hops: [
+        { a: 'phone', b: 'twilio', cap: 'An agent takes the call in the browser. The calling runs on Twilio Voice APIs.' },
+        { a: 'twilio', b: 'fc', cap: 'Freshcaller, the cloud contact centre, handles the call.' },
+        { a: 'fc', b: 'ticket', cap: 'Every call becomes a ticket.' }
+      ] },
+      { id: 'tenant', name: 'Where tenant data lives', color: F.mint, hops: [
+        { a: 'fc', b: 'shared', cap: 'Most tenants share a database, isolated from each other at query level.' },
+        { a: 'fc', b: 'dedicated', cap: 'The largest customers, such as Ola, get a dedicated database.' }
+      ] },
+      { id: 'integrations', name: 'Sign-in and integrations', color: F.lav, hops: [
+        { a: 'sso', b: 'fc', cap: 'Company-wide SSO signs the user in.' },
+        { a: 'fc', b: 'freshdesk', cap: 'Freshcaller integrates with Freshdesk.' },
+        { a: 'fc', b: 'freshsales', cap: 'It integrates with Freshsales too.' }
+      ] }
+    ]
+  },
+
+  weinvest: {
+    title: 'WeInvest · Software Development Engineer', accent: '#e0b030', when: 'Jan 2019 – Feb 2020 · Chennai',
+    desc: 'Market data in every day, personalised portfolio dashboards out.',
+    facts: ['Personalised portfolio dashboards', 'A GraphQL API behind them', 'Daily syncs from mutual fund (NAV) and Singapore stock market feeds', 'Retirement-planning and gold-investment trackers'],
+    nodes: [
+      { id: 'nav', type: 'saas', p: [-7.4, -2.0], label: 'Mutual fund NAV feed',
+        what: 'The external feed of mutual fund net asset values.', did: 'Built daily syncs from mutual fund (NAV) feeds.', tech: ['Market data feeds'] },
+      { id: 'sgx', type: 'saas', p: [-7.4, 1.8], label: 'Singapore stock market feed', short: 'Singapore market feed',
+        what: 'The external feed of Singapore stock market prices.', did: 'Built daily syncs from Singapore stock market feeds.', tech: ['Market data feeds'] },
+      { id: 'sync', type: 'worker', p: [-3.6, -0.1], label: 'Daily sync',
+        what: 'The job that brings in the feeds every day.', did: 'Built daily syncs from mutual fund (NAV) and Singapore stock market feeds.', tech: ['Scheduled sync'] },
+      { id: 'store', type: 'db', p: [0, -0.1], label: 'Portfolio data',
+        what: 'The data the dashboards and trackers read.', did: 'Daily syncs from mutual fund (NAV) and Singapore stock market feeds keep it current.', tech: ['Daily sync'] },
+      { id: 'api', type: 'service', p: [3.5, -0.1], label: 'GraphQL API',
+        what: 'The API the dashboards and trackers query.', did: 'Built the GraphQL API.', tech: ['GraphQL'] },
+      { id: 'dash', type: 'console', c: '#ff7744', p: [7.3, -3.0], label: 'Portfolio dashboard',
+        what: "An investor's personalised view of their portfolio.", did: 'Built personalised portfolio dashboards.', tech: ['Dashboards', 'GraphQL'] },
+      { id: 'retire', type: 'console', tex: 'line', c: '#ff7744', p: [7.7, 0.3], label: 'Retirement-planning tracker', short: 'Retirement tracker',
+        what: 'A tracker for retirement planning.', did: 'Built retirement-planning and gold-investment trackers.', tech: ['Trackers'] },
+      { id: 'gold', type: 'console', tex: 'line', c: '#ff7744', p: [6.7, 3.4], label: 'Gold-investment tracker', short: 'Gold tracker',
+        what: 'A tracker for gold investments.', did: 'Built retirement-planning and gold-investment trackers.', tech: ['Trackers'] }
+    ],
+    edges: [['nav', 'sync'], ['sgx', 'sync'], ['sync', 'store'], ['api', 'store'], ['dash', 'api'], ['api', 'retire'], ['api', 'gold']],
+    flows: [
+      { id: 'sync', name: 'Daily sync', color: F.gold, hops: [
+        { a: 'nav', b: 'sync', cap: 'Every day, mutual fund NAVs are pulled from the feed.' },
+        { a: 'sgx', b: 'sync', cap: 'Singapore stock market prices are synced daily too.' },
+        { a: 'sync', b: 'store', cap: "The day's data is stored, ready for the API." }
+      ] },
+      { id: 'dash', name: 'A dashboard loads', color: F.peach, hops: [
+        { a: 'dash', b: 'api', cap: 'A personalised portfolio dashboard sends its query to the GraphQL API.' },
+        { a: 'api', b: 'store', cap: 'The API reads the portfolio data.' },
+        { a: 'api', b: 'dash', cap: 'The investor sees their own portfolio.' }
+      ] },
+      { id: 'trackers', name: 'The trackers', color: F.lav, hops: [
+        { a: 'api', b: 'retire', cap: 'A retirement-planning tracker.' },
+        { a: 'api', b: 'gold', cap: 'A gold-investment tracker.' }
+      ] }
+    ]
+  },
+
+  vueai: {
+    title: 'Vue.ai · Software Development Engineer', accent: '#9a6cff', when: 'Mar 2020 – Feb 2021 · Chennai',
+    desc: 'Computer vision that tags fashion product images the moment they are uploaded.',
+    facts: ['Integrated computer-vision models that auto-tag fashion product images on upload: category, colour, pattern, sleeve', 'Tags stored in Amazon DynamoDB keyed by product ID', 'Catalogues searchable by attribute', 'CI/CD for ML microservices on AWS with Jenkins and Spotinst'],
+    nodes: [
+      { id: 'upload', type: 'file', tex: 'image', c: '#ff7744', p: [-7.4, -1.2], label: 'Product image upload',
+        what: 'A fashion product image being uploaded.', did: 'Integrated computer-vision models that auto-tag fashion product images on upload.', tech: ['Image upload'] },
+      { id: 'cv', type: 'worker', p: [-3.6, -1.2], label: 'Computer-vision models',
+        what: 'ML microservices that read the image and tag it.', did: 'Integrated computer-vision models that auto-tag images: category, colour, pattern, sleeve.', tech: ['Computer vision', 'ML microservices'] },
+      { id: 'dynamo', type: 'db', p: [0.3, -1.2], label: 'Amazon DynamoDB',
+        what: 'Where the attribute tags are stored.', did: 'Tags stored in Amazon DynamoDB keyed by product ID.', tech: ['Amazon DynamoDB'] },
+      { id: 'search', type: 'service', p: [4.2, -1.2], label: 'Attribute search',
+        what: 'Search over a catalogue by attribute.', did: 'Made catalogues searchable by attribute.', tech: ['Search'] },
+      { id: 'catalogue', type: 'console', tex: 'grid', c: '#ff7744', p: [7.8, -1.2], label: 'Product catalogue',
+        what: 'A catalogue of fashion products.', did: 'Made catalogues searchable by attribute.', tech: ['Catalogue'] },
+      { id: 'jenkins', type: 'gate', p: [-7.2, 3.0], label: 'Jenkins CI/CD',
+        what: 'The pipeline that builds and ships the ML microservices.', did: 'Built CI/CD for ML microservices on AWS with Jenkins and Spotinst.', tech: ['Jenkins', 'CI/CD'] },
+      { id: 'spot', type: 'saas', p: [-3.6, 3.2], label: 'Spotinst',
+        what: 'Used alongside Jenkins to run the ML microservices on AWS.', did: 'Built CI/CD for ML microservices on AWS with Jenkins and Spotinst.', tech: ['Spotinst', 'AWS'] },
+      { id: 'aws', type: 'zone', rect: [-5.5, -3.1, 2.2, 0.9], label: 'AWS',
+        what: 'The ML microservices and DynamoDB run on AWS.', did: 'Built CI/CD for ML microservices on AWS with Jenkins and Spotinst.', tech: ['AWS'] }
+    ],
+    edges: [['upload', 'cv'], ['cv', 'dynamo'], ['catalogue', 'search'], ['search', 'dynamo'], ['jenkins', 'spot'], ['spot', 'cv']],
+    flows: [
+      { id: 'upload', name: 'An image is uploaded', color: F.peach, hops: [
+        { a: 'upload', b: 'cv', cap: 'A fashion product image is uploaded and goes straight to the computer-vision models.' },
+        { a: 'cv', b: 'dynamo', cap: 'The models tag it (category, colour, pattern, sleeve) and the tags are stored in DynamoDB, keyed by product ID.' }
+      ] },
+      { id: 'search', name: 'A catalogue search', color: F.mint, hops: [
+        { a: 'catalogue', b: 'search', cap: 'Someone searches the catalogue by attribute.' },
+        { a: 'search', b: 'dynamo', cap: 'The search reads the stored tags.' },
+        { a: 'search', b: 'catalogue', cap: 'Matching products come back.' }
+      ] },
+      { id: 'ship', name: 'A model service ships', color: F.gold, hops: [
+        { a: 'jenkins', b: 'spot', cap: 'CI/CD for the ML microservices runs on Jenkins, with Spotinst.' },
+        { a: 'spot', b: 'cv', cap: 'The new version of the microservice goes live on AWS.' }
+      ] }
+    ]
+  },
+
+  hopin: {
+    title: 'Hopin · Senior Software Development Engineer', accent: '#4488ff', when: 'Feb 2021 – Mar 2022 · Remote',
+    desc: 'A new registration and ticketing platform for events.',
+    facts: ['Replaced the legacy event registration system with a new registration and ticketing platform', 'Drag-and-drop, canvas-based page builder with configurable dynamic UI blocks', 'Per-event ticketing routes attendees into only the events they can join', 'Automated confirmation and reminder emails', 'Release pipeline cut from 45 to ~15 min, enabling ~20 releases a day'],
+    nodes: [
+      { id: 'builder', type: 'console', tex: 'blocks', c: '#ff7744', p: [-7.5, -2.2], label: 'Drag-and-drop page builder', short: 'Page builder',
+        what: 'A canvas where organisers lay out their registration page.', did: 'Built a drag-and-drop, canvas-based page builder with configurable dynamic UI blocks.', tech: ['Canvas', 'Dynamic UI blocks'] },
+      { id: 'page', type: 'file', tex: 'form', p: [-3.7, -2.2], label: 'Registration page',
+        what: 'The page attendees register on.', did: 'Registration pages are composed in the page builder.', tech: ['Registration'] },
+      { id: 'attendee', type: 'client', p: [-3.7, 2.0], label: 'Attendee',
+        what: 'Someone signing up for an event.', did: 'Per-event ticketing routes attendees into only the events they can join.', tech: ['Ticketing'] },
+      { id: 'platform', type: 'service', p: [0.3, -0.6], label: 'Registration + ticketing platform', short: 'Ticketing platform',
+        what: 'The new platform that replaced the legacy registration system.', did: 'Replaced the legacy event registration system with a new registration and ticketing platform.', tech: ['Registration', 'Ticketing'] },
+      { id: 'legacy', type: 'legacy', dim: true, p: [0.3, -4.5], label: 'Legacy registration system (replaced)', short: 'Legacy system (replaced)',
+        what: 'The registration system the new platform replaced.', did: 'Replaced the legacy event registration system with a new registration and ticketing platform.', tech: ['Legacy'] },
+      { id: 'router', type: 'gate', p: [4.0, -0.6], label: 'Per-event access',
+        what: 'The check that decides which events a ticket opens.', did: 'Per-event ticketing routes attendees into only the events they can join.', tech: ['Access routing'] },
+      { id: 'events', type: 'client', p: [7.5, -1.8], label: 'Events they can join',
+        what: 'The events this attendee has a ticket for.', did: 'Per-event ticketing routes attendees into only the events they can join.', tech: ['Events'] },
+      { id: 'emails', type: 'file', tex: 'mail', p: [4.6, 2.8], label: 'Confirmation + reminder emails', short: 'Emails',
+        what: 'Emails sent automatically around registration.', did: 'Automated confirmation and reminder emails.', tech: ['Email automation'] },
+      { id: 'pipeline', type: 'worker', p: [-0.3, 3.3], label: 'Release pipeline',
+        what: 'The pipeline that ships the platform.', did: 'Cut the release pipeline from 45 to ~15 min, enabling ~20 releases a day.', tech: ['CI/CD'] }
+    ],
+    edges: [['builder', 'page'], ['attendee', 'page'], ['page', 'platform'], ['platform', 'router'], ['router', 'events'], ['platform', 'emails'], ['pipeline', 'platform']],
+    flows: [
+      { id: 'build', name: 'An organiser builds a page', color: F.lav, hops: [
+        { a: 'builder', b: 'page', cap: 'On a drag-and-drop canvas, the registration page is composed from configurable dynamic UI blocks.' }
+      ] },
+      { id: 'register', name: 'An attendee registers', color: F.peach, hops: [
+        { a: 'attendee', b: 'page', cap: 'An attendee registers on the event’s page.' },
+        { a: 'page', b: 'platform', cap: 'The new registration and ticketing platform, which replaced the legacy system, takes the registration.' },
+        { a: 'platform', b: 'router', cap: 'Per-event ticketing works out which events this ticket covers.' },
+        { a: 'router', b: 'events', cap: 'The attendee is routed into only the events they can join.' },
+        { a: 'platform', b: 'emails', cap: 'Confirmation and reminder emails go out automatically.' }
+      ] },
+      { id: 'release', name: 'A release ships', color: F.gold, hops: [
+        { a: 'pipeline', b: 'platform', cap: 'The release pipeline was cut from 45 to ~15 minutes, enabling ~20 releases a day.' }
+      ] }
+    ]
+  },
+
+  'tg-lead': {
+    title: 'TestGorilla · Lead Software Development Engineer', accent: '#ff7744', when: 'Apr 2022 – Aug 2023 · Remote',
+    desc: 'A faster release pipeline, and the integrations that carry billing and usage data.',
+    facts: ['Rebuilt CI/CD: releases from bi-weekly to 5× a day', 'HubSpot and Chargebee integrations syncing customer, subscription and billing data', 'Apollo.io and in-house sales platform integrations tracking product usage per customer', 'k6 load tests and Lighthouse performance baselines'],
+    nodes: [
+      { id: 'commit', type: 'client', p: [-7.4, -3.6], label: 'Commit',
+        what: 'A change on its way to production.', did: 'Rebuilt CI/CD: releases from bi-weekly to 5× a day.', tech: ['CI/CD'] },
+      { id: 'ci', type: 'worker', p: [-3.8, -3.6], label: 'Rebuilt CI/CD pipeline',
+        what: 'The pipeline every change goes through.', did: 'Rebuilt CI/CD: releases from bi-weekly to 5× a day.', tech: ['CI/CD'] },
+      { id: 'perf', type: 'gate', p: [-0.2, -3.6], label: 'k6 + Lighthouse baselines',
+        what: 'Load tests and performance baselines.', did: 'Set up k6 load tests and Lighthouse performance baselines.', tech: ['k6', 'Lighthouse'] },
+      { id: 'prod', type: 'service', p: [3.6, -3.6], label: 'Production release',
+        what: 'The change, live.', did: 'Releases went from bi-weekly to 5× a day.', tech: ['Releases'] },
+      { id: 'product', type: 'service', p: [-7.4, 1.4], label: 'TestGorilla product',
+        what: 'The product, where customer and usage data starts.', did: 'Built the integrations that carry its data to the business tools.', tech: ['Integrations'] },
+      { id: 'sync', type: 'worker', p: [-3.4, 0.2], label: 'Billing data sync',
+        what: 'The sync of customer, subscription and billing data.', did: 'HubSpot and Chargebee integrations syncing customer, subscription and billing data.', tech: ['HubSpot', 'Chargebee'] },
+      { id: 'hubspot', type: 'saas', p: [0.6, -1.0], label: 'HubSpot',
+        what: 'External platform kept in sync.', did: 'HubSpot and Chargebee integrations syncing customer, subscription and billing data.', tech: ['HubSpot'] },
+      { id: 'chargebee', type: 'saas', p: [0.8, 1.5], label: 'Chargebee',
+        what: 'External subscription and billing platform.', did: 'HubSpot and Chargebee integrations syncing customer, subscription and billing data.', tech: ['Chargebee'] },
+      { id: 'usage', type: 'worker', p: [-3.4, 3.9], label: 'Usage tracking',
+        what: 'Tracks how each customer uses the product.', did: 'Apollo.io and in-house sales platform integrations tracking product usage per customer.', tech: ['Usage tracking'] },
+      { id: 'apollo', type: 'saas', p: [0.8, 5.4], label: 'Apollo.io',
+        what: 'External sales platform.', did: 'Apollo.io integration tracking product usage per customer.', tech: ['Apollo.io'] },
+      { id: 'sales', type: 'console', p: [4.6, 3.0], label: 'In-house sales platform',
+        what: "The company's own sales platform.", did: 'In-house sales platform integration tracking product usage per customer.', tech: ['Sales platform'] }
+    ],
+    edges: [['commit', 'ci'], ['ci', 'perf'], ['perf', 'prod'], ['product', 'sync'], ['sync', 'hubspot'], ['sync', 'chargebee'], ['product', 'usage'], ['usage', 'apollo'], ['usage', 'sales']],
+    flows: [
+      { id: 'release', name: 'A release ships', color: F.gold, hops: [
+        { a: 'commit', b: 'ci', cap: 'A change enters the CI/CD pipeline I rebuilt.' },
+        { a: 'ci', b: 'perf', cap: 'k6 load tests and Lighthouse performance baselines.' },
+        { a: 'perf', b: 'prod', cap: 'It is released. Releases went from bi-weekly to 5× a day.' }
+      ] },
+      { id: 'billing', name: 'Billing data syncs', color: F.mint, hops: [
+        { a: 'product', b: 'sync', cap: 'Customer, subscription and billing data leaves the product.' },
+        { a: 'sync', b: 'hubspot', cap: 'It is synced to HubSpot.' },
+        { a: 'sync', b: 'chargebee', cap: 'And to Chargebee.' }
+      ] },
+      { id: 'usage', name: 'Usage is tracked', color: F.lav, hops: [
+        { a: 'product', b: 'usage', cap: 'Product usage is tracked per customer.' },
+        { a: 'usage', b: 'apollo', cap: 'It flows into Apollo.io.' },
+        { a: 'usage', b: 'sales', cap: 'And into the in-house sales platform.' }
+      ] }
+    ]
+  },
+
+  'tg-em': {
+    title: 'TestGorilla · Engineering Manager', accent: '#00b880', when: 'Aug 2023 – Aug 2026 · Remote',
+    desc: 'Payments, pricing and every third-party integration, owned by my team as the company platform team.',
+    facts: ['Led engineers across Europe, Asia and the Americas; the team owned onboarding, payments and subscriptions and acted as the company platform team', 'Launched a credit-based pricing engine that meters and bills Generative AI usage per feature', 'Led the AI video interviewer built on Tavus, with LangFuse evals scoring prompts in production', 'Owned Stripe, Chargebee, HubSpot and 18 ATS platform integrations; 8–24 hour SLAs for HubSpot and ATS', 'HubSpot sync made fault-tolerant with Amazon SQS and dead-letter queues', 'Zero tolerance for failed payments; Datadog + Sentry, Slack alerts, on-call rotation'],
+    az: -0.36, el: 0.68,
+    nodes: [
+      { id: 'product', type: 'service', p: [-7.6, 0.8], label: 'TestGorilla product',
+        what: 'The product, emitting customer, subscription and billing events.', did: 'Led the team that owned onboarding, payments and subscriptions and acted as the company platform team: all third-party integrations, pricing, login.', tech: ['Payments', 'Subscriptions', 'Integrations'] },
+      { id: 'sqs', type: 'queue', p: [-3.6, 0.8], slots: 5, len: 2.2, label: 'Amazon SQS',
+        what: 'The queue between the product and the HubSpot sync.', did: 'HubSpot sync made fault-tolerant with Amazon SQS and dead-letter queues.', tech: ['Amazon SQS'] },
+      { id: 'worker', type: 'worker', p: [0.4, 0.8], label: 'HubSpot sync worker', short: 'Sync worker',
+        what: 'Takes events off the queue and writes them to HubSpot.', did: 'HubSpot sync made fault-tolerant with Amazon SQS and dead-letter queues.', tech: ['Amazon SQS', 'HubSpot'] },
+      { id: 'hubspot', type: 'saas', p: [4.6, 0.8], label: 'HubSpot',
+        what: 'External platform kept in sync with the product.', did: 'Owned the HubSpot integration, with 8–24 hour SLAs. Failed events, including during HubSpot outages, are kept and replayed.', tech: ['HubSpot'] },
+      { id: 'dlq', type: 'queue', p: [0.4, 4.0], slots: 10, len: 3.6, r: 0.55, item: '#ff5566', label: 'Dead-letter queue',
+        what: 'Where failed events wait instead of being lost.', did: 'Failed events, including those during HubSpot outages, are kept and replayed from the backlog.', tech: ['Amazon SQS', 'Dead-letter queues'] },
+      { id: 'interviewer', type: 'worker', p: [-5.0, -4.2], label: 'AI video interviewer',
+        what: 'A Generative AI feature that interviews candidates on video.', did: 'Led the AI video interviewer built on Tavus, with a LangFuse evals framework scoring prompts in production.', tech: ['Tavus', 'LangFuse', 'LLM evals'] },
+      { id: 'tavus', type: 'saas', p: [-8.3, -4.2], label: 'Tavus',
+        what: 'The external platform the AI video interviewer is built on.', did: 'Led the AI video interviewer built on Tavus.', tech: ['Tavus'] },
+      { id: 'langfuse', type: 'console', p: [-1.6, -5.8], label: 'LangFuse evals',
+        what: 'An evals framework that scores prompts in production.', did: 'Set up a LangFuse evals framework scoring prompts in production.', tech: ['LangFuse', 'LLM evals'] },
+      { id: 'pricing', type: 'service', p: [-1.6, -3.0], label: 'Credit-based pricing engine', short: 'Pricing engine',
+        what: 'Meters and bills Generative AI usage per feature.', did: 'Launched a credit-based pricing engine that meters and bills Generative AI usage (tokens/compute) per feature.', tech: ['Credit-based pricing', 'Usage metering'] },
+      { id: 'billing', type: 'saas', n: 2, p: [2.3, -3.2], label: 'Stripe + Chargebee',
+        what: 'External payments and subscription billing platforms.', did: 'Owned the Stripe and Chargebee integrations. Zero tolerance for failed payments and billing errors.', tech: ['Stripe', 'Chargebee'] },
+      { id: 'ats', type: 'saas', n: 3, p: [-4.4, 4.2], label: '18 ATS platforms',
+        what: 'Applicant tracking systems that customers connect to.', did: 'Owned 18 ATS platform integrations, with 8–24 hour SLAs.', tech: ['ATS integrations'] },
+      { id: 'monitor', type: 'console', p: [5.6, -4.6], label: 'Datadog + Sentry',
+        what: 'Monitoring and error tracking.', did: 'Datadog and Sentry feed Slack alerts and an on-call rotation.', tech: ['Datadog', 'Sentry'] },
+      { id: 'slack', type: 'saas', p: [8.4, -2.4], label: 'Slack alerts',
+        what: 'Where alerts arrive.', did: 'Datadog and Sentry feed Slack alerts and an on-call rotation.', tech: ['Slack'] },
+      { id: 'oncall', type: 'client', p: [8.6, 1.6], label: 'On-call rotation',
+        what: 'The engineer on call.', did: 'Datadog and Sentry feed Slack alerts and an on-call rotation.', tech: ['On-call'] }
+    ],
+    edges: [['product', 'sqs'], ['sqs', 'worker'], ['worker', 'hubspot'], ['worker', 'dlq', 0.7], ['dlq', 'worker', 0.7], ['interviewer', 'tavus'], ['interviewer', 'langfuse'], ['interviewer', 'pricing'], ['pricing', 'billing'], ['billing', 'monitor'], ['monitor', 'slack'], ['slack', 'oncall'], ['product', 'ats']],
+    flows: [
+      { id: 'failed', name: 'A failed HubSpot event', color: F.peach, hops: [
+        { a: 'product', b: 'sqs', set: { off: ['hubspot'] }, end: { items: { sqs: 1 } }, cap: 'HubSpot is down. The product still emits its event, onto Amazon SQS.' },
+        { a: 'sqs', b: 'worker', set: { items: { sqs: 0 } }, cap: 'The sync worker takes the event off the queue.' },
+        { a: 'worker', b: 'hubspot', cap: 'It tries to write the event to HubSpot.' },
+        { a: 'hubspot', b: 'worker', fail: true, cap: 'The write fails.' },
+        { a: 'worker', b: 'dlq', fail: true, end: { items: { dlq: 1 } }, cap: 'The failed event is kept in the dead-letter queue instead of being lost.' },
+        { a: 'dlq', b: 'worker', set: { off: [], items: { dlq: 0 } }, cap: 'HubSpot recovers. The event is replayed from the backlog.' },
+        { a: 'worker', b: 'hubspot', cap: 'This time the write succeeds. Nothing was dropped.' }
+      ] },
+      { id: 'outage', name: 'HubSpot outage, live', color: F.red, sim: true, hops: [] },
+      { id: 'ai', name: 'AI usage is billed', color: F.gold, hops: [
+        { a: 'interviewer', b: 'tavus', cap: 'The AI video interviewer is built on Tavus.' },
+        { a: 'interviewer', b: 'langfuse', cap: 'A LangFuse evals framework scores its prompts in production.' },
+        { a: 'interviewer', b: 'pricing', cap: 'Its Generative AI usage (tokens/compute) is metered per feature by the credit-based pricing engine.' },
+        { a: 'pricing', b: 'billing', cap: 'Credits are billed through Stripe and Chargebee, with zero tolerance for failed payments and billing errors.' }
+      ] },
+      { id: 'alert', name: 'An alert fires', color: F.lav, hops: [
+        { a: 'billing', b: 'monitor', cap: 'Datadog and Sentry watch payments and integrations.' },
+        { a: 'monitor', b: 'slack', cap: 'An alert lands in Slack.' },
+        { a: 'slack', b: 'oncall', cap: 'The on-call rotation picks it up.' }
+      ] }
+    ]
+  },
+
+  picari: {
+    title: 'Picari · Founding Engineer / Engineering Manager', accent: '#ff7744', when: 'Aug 2026 – present · Remote',
+    desc: 'The whole platform, built as founding and sole engineer.',
+    facts: ['Founding and sole engineer: recommendation engine, vendor and buyer backend and internal admin platform, all from scratch', 'Deterministic, explainable recommendations, with an evaluation harness measuring quality', 'MCP integration with OAuth 2.1; AI-agent pipelines research and enrich vendor profiles', 'Moved from Lovable to AWS with Terraform and a single Node.js backend', 'CI/CD, staging, per-PR preview environments, gated production deploys with rollback, observability', 'Design system (tokens, Storybook, accessibility checks in CI); self-hosted ClickHouse with an admin BI console'],
+    az: -0.42, el: 0.7,
+    nodes: [
+      { id: 'assistant', type: 'client', p: [-8.8, -0.2], label: "Customer's AI assistant", short: 'AI assistant',
+        what: 'An AI assistant the customer already uses.', did: 'Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.', tech: ['MCP', 'OAuth 2.1'] },
+      { id: 'mcp', type: 'gate', p: [-5.3, -0.2], label: 'MCP + OAuth 2.1',
+        what: 'The entry point for AI assistants, guarded by OAuth 2.1.', did: 'Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.', tech: ['MCP', 'OAuth 2.1'] },
+      { id: 'vb', type: 'service', p: [-1.8, -0.2], label: 'Vendor + buyer backend',
+        what: 'One of the three core services: the backend for vendors and buyers.', did: 'Built from scratch as founding and sole engineer.', tech: ['Node.js', 'AWS'] },
+      { id: 'reco', type: 'service', p: [1.9, -1.9], label: 'Recommendation engine',
+        what: 'One of the three core services. Deterministic and explainable.', did: 'Built from scratch, with an evaluation harness measuring quality.', tech: ['Deterministic', 'Explainable'] },
+      { id: 'evals', type: 'gate', p: [5.7, -1.9], label: 'Evaluation harness',
+        what: 'Measures the quality of the recommendation engine.', did: 'Built the recommendation engine with an evaluation harness measuring quality.', tech: ['Evaluation harness'] },
+      { id: 'admin', type: 'service', p: [1.9, 1.1], label: 'Admin platform',
+        what: 'One of the three core services: the internal admin platform.', did: 'Built from scratch as founding and sole engineer.', tech: ['Node.js'] },
+      { id: 'agents', type: 'worker', p: [-4.6, -3.7], label: 'Agent pipelines',
+        what: 'AI-agent pipelines that research and enrich vendor profiles.', did: 'Built AI-agent pipelines that research and enrich vendor profiles.', tech: ['AI agents', 'Agent pipelines'] },
+      { id: 'directory', type: 'client', p: [-8.8, 3.1], label: 'Public vendor directory', short: 'Vendor directory',
+        what: 'The public vendor directory and marketing website.', did: 'Redesigned the marketing website and rebuilt the public vendor directory, on a component library and design system: tokens, Storybook, accessibility checks in CI.', tech: ['Design tokens', 'Storybook', 'a11y checks in CI'] },
+      { id: 'clickhouse', type: 'db', p: [-1.4, 4.6], label: 'ClickHouse, self-hosted', short: 'ClickHouse',
+        what: 'Single source for user analytics, production events and logs.', did: 'Self-hosted ClickHouse as the single source for user analytics, production events and logs.', tech: ['ClickHouse'] },
+      { id: 'bi', type: 'console', p: [2.7, 4.6], label: 'Admin BI console',
+        what: 'An admin BI console on top of ClickHouse.', did: 'Built an admin BI console on top of the self-hosted ClickHouse store.', tech: ['ClickHouse'] },
+      { id: 'pr', type: 'client', p: [-5.6, -7.6], label: 'Pull request',
+        what: 'A change on its way to production.', did: 'Built CI/CD with staging, per-PR preview environments and gated production deploys with rollback.', tech: ['CI/CD'] },
+      { id: 'preview', type: 'service', p: [-1.8, -7.6], label: 'Preview environment per PR', short: 'Per-PR preview',
+        what: 'Each pull request gets its own environment.', did: 'Built per-PR preview environments, with accessibility checks running in CI.', tech: ['Preview environments', 'a11y checks in CI'] },
+      { id: 'deploy', type: 'gate', p: [1.9, -7.2], label: 'Gated production deploy', short: 'Gated deploy',
+        what: 'Production deploys go through a gate, with rollback.', did: 'Built gated production deploys with rollback.', tech: ['Gated deploys', 'Rollback'] },
+      { id: 'node', type: 'zone', rect: [-3.4, -3.3, 3.6, 2.5], label: 'Single Node.js backend',
+        what: 'The three core services run in a single Node.js backend.', did: 'Moved the platform from Lovable to AWS with Terraform and a single Node.js backend.', tech: ['Node.js'] },
+      { id: 'aws', type: 'zone', rect: [-6.7, -5.1, 7.4, 6.3], label: 'AWS, provisioned with Terraform', short: 'AWS + Terraform',
+        what: 'The platform runs on AWS, defined in Terraform.', did: 'Moved the platform from Lovable to AWS with Terraform.', tech: ['AWS', 'Terraform'] }
+    ],
+    edges: [['assistant', 'mcp'], ['mcp', 'vb'], ['vb', 'reco'], ['reco', 'evals'], ['admin', 'vb'], ['agents', 'vb'], ['vb', 'directory'], ['vb', 'clickhouse'], ['clickhouse', 'bi'], ['pr', 'preview'], ['preview', 'deploy'], ['deploy', 'reco']],
+    flows: [
+      { id: 'ask', name: 'An assistant asks for a recommendation', short: 'A recommendation', color: F.lav, hops: [
+        { a: 'assistant', b: 'mcp', cap: 'A customer asks from their own AI assistant, over MCP.' },
+        { a: 'mcp', b: 'vb', cap: 'OAuth 2.1 authorises the request into the backend.' },
+        { a: 'vb', b: 'reco', cap: 'The recommendation engine answers. It is deterministic and explainable.' },
+        { a: 'reco', b: 'evals', cap: 'An evaluation harness measures recommendation quality.' }
+      ] },
+      { id: 'enrich', name: 'A vendor profile is enriched', short: 'Vendor enrichment', color: F.gold, hops: [
+        { a: 'agents', b: 'vb', cap: 'AI-agent pipelines research and enrich a vendor profile.' },
+        { a: 'vb', b: 'directory', cap: 'Vendor profiles are what the rebuilt public vendor directory shows.' }
+      ] },
+      { id: 'analytics', name: 'Analytics in one place', short: 'Analytics', color: F.mint, hops: [
+        { a: 'vb', b: 'clickhouse', cap: 'User analytics, production events and logs all land in self-hosted ClickHouse, the single source.' },
+        { a: 'clickhouse', b: 'bi', cap: 'The admin BI console reads from it.' }
+      ] },
+      { id: 'ship', name: 'A change ships', color: F.peach, hops: [
+        { a: 'pr', b: 'preview', cap: 'Every pull request gets its own preview environment, and CI runs accessibility checks.' },
+        { a: 'preview', b: 'deploy', cap: 'After staging, the change reaches the production gate.' },
+        { a: 'deploy', b: 'reco', cap: 'The gated deploy puts the change live on AWS, with rollback available.' }
+      ] },
+      { id: 'blocked', name: 'A failing check', color: F.red, hops: [
+        { a: 'pr', b: 'preview', cap: 'A pull request opens and its checks run in CI.' },
+        { a: 'preview', b: 'deploy', fail: true, set: { closed: ['deploy'] }, cap: 'Production deploys are gated: a change that fails its checks does not ship.' }
+      ] }
+    ]
+  },
+
+  site: {
+    title: 'How nareshnavinash.github.io is built', when: 'The live site', factsTitle: 'How it works', accent: '#9a6cff',
+    desc: 'This map shows the live site\'s content pipeline and its "Ask about Naresh" chat.',
+    facts: ['resume.json is the single source of truth', 'Build scripts fetch GitHub repos and Medium articles, capture repo screenshots with Playwright, prerender the profile page and update the sitemap', 'Vite build, served from GitHub Pages; a monthly GitHub Action refreshes content', '"Ask about Naresh" chat: resume chunker, Fuse.js search, guards, a cache of 30 pre-generated answers, then Groq with Gemini Flash as fallback', 'A Cloudflare Worker proxy hides keys and rate-limits per IP; answers cite their sources'],
+    nodes: [
+      { id: 'resume', type: 'file', tex: 'code', p: [-7.6, 0.6], label: 'resume.json',
+        what: 'The single source of truth for the site.', did: 'Everything on the site, and everything the chat knows, comes from this one file.', tech: ['JSON'] },
+      { id: 'sources', type: 'saas', p: [-7.6, -2.3], label: 'GitHub + Medium',
+        what: 'Where repos and articles are fetched from at build time.', did: 'Build scripts fetch GitHub repos and Medium articles.', tech: ['GitHub', 'Medium'] },
+      { id: 'action', type: 'gate', p: [-7.6, -4.9], label: 'Monthly GitHub Action',
+        what: 'A scheduled job that refreshes the content.', did: 'A monthly GitHub Action refreshes content.', tech: ['GitHub Actions'] },
+      { id: 'scripts', type: 'worker', p: [-3.8, -3.0], label: 'Build scripts',
+        what: 'Scripts that gather and prepare content before the build.', did: 'Fetch GitHub repos and Medium articles, capture repo screenshots with Playwright, prerender the profile page, update the sitemap.', tech: ['Node.js', 'Playwright'] },
+      { id: 'vite', type: 'service', p: [-0.5, -3.0], label: 'Vite build',
+        what: 'Bundles the site.', did: 'Vite build, then deploy to GitHub Pages.', tech: ['Vite'] },
+      { id: 'pages', type: 'saas', p: [2.7, -4.3], label: 'GitHub Pages',
+        what: 'Where the site is hosted.', did: 'The built site is served from GitHub Pages.', tech: ['GitHub Pages'] },
+      { id: 'chunker', type: 'worker', p: [-3.8, 1.5], label: 'Resume chunker',
+        what: 'Splits the resume into chunks the chat can search.', did: 'First step of the "Ask about Naresh" chat.', tech: ['RAG'] },
+      { id: 'visitor', type: 'client', p: [-4.9, 4.7], label: 'Visitor question',
+        what: 'Someone asking the site about me.', did: 'The "Ask about Naresh" chat answers, and answers cite their sources.', tech: ['AI chat'] },
+      { id: 'fuse', type: 'service', p: [-0.6, 3.0], label: 'Fuse.js search',
+        what: 'Lexical search over the resume chunks.', did: 'Fuse.js lexical search finds the chunks that matter for the question.', tech: ['Fuse.js'] },
+      { id: 'guards', type: 'gate', p: [2.1, 3.0], label: 'Intent + off-topic guards', short: 'Guards',
+        what: 'Guards that check intent and turn away off-topic questions.', did: 'Intent and off-topic guards run before any model is called.', tech: ['Guards'] },
+      { id: 'cache', type: 'db', p: [4.7, 3.0], label: 'Answer cache',
+        what: 'An answer cache with 30 pre-generated answers.', did: 'Common questions are answered from the cache of 30 pre-generated answers.', tech: ['Cache'] },
+      { id: 'cf', type: 'service', p: [7.3, 1.2], label: 'Cloudflare Worker proxy', short: 'Cloudflare Worker',
+        what: 'A proxy that hides keys and rate-limits per IP.', did: 'Model calls go through a Cloudflare Worker proxy that hides keys and rate-limits per IP.', tech: ['Cloudflare Workers'] },
+      { id: 'groq', type: 'saas', p: [5.7, -2.3], label: 'Groq',
+        what: 'The first model provider.', did: 'Groq answers, with Gemini Flash as fallback.', tech: ['Groq'] },
+      { id: 'gemini', type: 'saas', p: [9.0, -2.3], label: 'Gemini Flash',
+        what: 'The fallback model provider.', did: 'Gemini Flash is the fallback when Groq is unavailable.', tech: ['Gemini Flash'] }
+    ],
+    edges: [['action', 'scripts'], ['sources', 'scripts'], ['resume', 'scripts'], ['scripts', 'vite'], ['vite', 'pages'], ['resume', 'chunker'], ['chunker', 'fuse'], ['visitor', 'fuse'], ['fuse', 'guards'], ['guards', 'cache'], ['cache', 'cf'], ['cf', 'groq'], ['cf', 'gemini']],
+    flows: [
+      { id: 'build', name: 'The site builds', color: F.mint, hops: [
+        { a: 'action', b: 'scripts', cap: 'A monthly GitHub Action starts a content refresh.' },
+        { a: 'sources', b: 'scripts', cap: 'Build scripts fetch GitHub repos and Medium articles, and capture repo screenshots with Playwright.' },
+        { a: 'resume', b: 'scripts', cap: 'From resume.json, the single source of truth, the scripts prerender the profile page and update the sitemap.' },
+        { a: 'scripts', b: 'vite', cap: 'Vite builds the site.' },
+        { a: 'vite', b: 'pages', cap: 'It is served from GitHub Pages.' }
+      ] },
+      { id: 'ask', name: 'A visitor asks a question', color: F.peach, hops: [
+        { a: 'resume', b: 'chunker', cap: 'The resume is split into chunks.' },
+        { a: 'chunker', b: 'fuse', cap: 'Fuse.js runs lexical search over those chunks.' },
+        { a: 'visitor', b: 'fuse', cap: 'A visitor asks a question, and the search finds the chunks that match it.' },
+        { a: 'fuse', b: 'guards', cap: 'Intent and off-topic guards check the question.' },
+        { a: 'guards', b: 'cache', cap: 'The cache holds 30 pre-generated answers. A match is answered from here.' },
+        { a: 'cache', b: 'cf', cap: 'Otherwise it goes to a Cloudflare Worker proxy, which hides the keys and rate-limits per IP.' },
+        { a: 'cf', b: 'groq', cap: 'Groq writes the answer, and the answer cites its sources.' }
+      ] },
+      { id: 'fallback', name: 'Groq is unavailable', color: F.red, hops: [
+        { a: 'cache', b: 'cf', set: { off: ['groq'] }, cap: 'A question that is not in the cache reaches the Cloudflare Worker proxy.' },
+        { a: 'cf', b: 'groq', cap: 'The Worker calls Groq.' },
+        { a: 'groq', b: 'cf', fail: true, cap: 'In this scenario, Groq does not answer.' },
+        { a: 'cf', b: 'gemini', cap: 'The Worker falls back to Gemini Flash, which answers instead.' }
+      ] }
+    ]
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Overlay UI (no WebGL needed up to here)
+// ---------------------------------------------------------------------------
+const root = document.getElementById('sysmap');
+const $ = (name) => root.querySelector('[data-sm="' + name + '"]');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const isPhone = () => window.innerWidth < 900;
+const nodeColor = (d) => d.c || COL[d.type];
+const compact = () => window.innerWidth < 1200;
+const nodeLabel = (d) => (compact() && d.short) || d.label;
+
+const ui = {
+  open: false, roleId: null, def: null, selectedId: null, panelOpen: false, flowId: null,
+  panel: $('panel'), panelBody: $('panelBody'), dock: root.querySelector('.sm-dock'),
+  prevFocus: null, engine: null, engineFailed: false, explicit: null, openedAt: 0
+};
+
+function fillRole(def, id) {
+  $('kicker').textContent = def.when;
+  $('title').textContent = def.title;
+  $('desc').textContent = def.desc;
+  $('factsH').textContent = def.factsTitle || 'What I did here';
+  $('facts').innerHTML = def.facts.map((f) => '<li>' + esc(f) + '</li>').join('');
+  const list = $('nodeList'), chips = $('chips');
+  list.innerHTML = ''; chips.innerHTML = '';
+  def.nodes.forEach((n) => {
+    [list, chips].forEach((host) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sm-nbtn'; b.dataset.id = n.id;
+      b.style.setProperty('--c', nodeColor(n));
+      b.innerHTML = '<i></i><em class="sm-n">' + (def.nodes.indexOf(n) + 1) + '</em>' + esc(host === chips && n.short ? n.short : n.label);
+      b.addEventListener('click', () => select(n.id));
+      host.appendChild(b);
+    });
+  });
+  const flows = $('flows');
+  flows.innerHTML = '<span class="sm-flows-h" aria-hidden="true">Flows</span>';
+  def.flows.forEach((f) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sm-flow'; b.dataset.id = f.id;
+    b.setAttribute('role', 'radio');
+    b.style.setProperty('--f', f.color);
+    b.innerHTML = '<i></i>' + esc(f.short && (isPhone() || def.flows.length > 4) ? f.short : f.name);
+    b.title = f.name;
+    b.addEventListener('click', () => setFlow(f.id));
+    flows.appendChild(b);
+  });
+  const i = ORDER.indexOf(id);
+  const prev = $('prevRole'), next = $('nextRole');
+  prev.disabled = i <= 0; next.disabled = i >= ORDER.length - 1;
+  prev.setAttribute('aria-label', i > 0 ? 'Previous role: ' + ROLES[ORDER[i - 1]].title : 'Previous role');
+  next.setAttribute('aria-label', i < ORDER.length - 1 ? 'Next role: ' + ROLES[ORDER[i + 1]].title : 'Next role');
+}
+
+function renderPanel(html, color, stepper) {
+  ui.panelBody.innerHTML = html;
+  ui.panel.style.setProperty('--c', color);
+  ui.panel.classList.add('sm-open');
+  ui.panelOpen = true;
+  ui.panel.scrollTop = 0;
+  $('stepRow').hidden = !stepper;
+  if (ui.engine) ui.engine.uiChanged();
+}
+function markSelected(id) {
+  root.querySelectorAll('.sm-nbtn').forEach((b) => b.setAttribute('aria-current', b.dataset.id === id ? 'true' : 'false'));
+  const chip = $('chips').querySelector('[data-id="' + id + '"]');
+  if (chip && isPhone()) $('chips').scrollLeft = chip.offsetLeft - 60;
+}
+function select(id) {
+  const d = ui.def.nodes.find((n) => n.id === id);
+  if (!d) return;
+  ui.selectedId = id;
+  renderPanel(
+    '<p class="sm-kind">' + esc(KIND[d.type]) + '</p><h3>' + esc(d.label) + '</h3>' +
+    '<h4>What it is</h4><p>' + esc(d.what) + '</p>' +
+    '<h4>What I did</h4><p>' + esc(d.did) + '</p>' +
+    '<h4>Tech</h4><ul class="sm-tech">' + d.tech.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>',
+    nodeColor(d), true);
+  markSelected(id);
+  if (ui.engine) ui.engine.focusNode(id);
+}
+function deselect() {
+  ui.selectedId = null;
+  ui.panel.classList.remove('sm-open');
+  ui.panelOpen = false;
+  markSelected(null);
+  if (ui.engine) { ui.engine.focusNode(null); ui.engine.uiChanged(); }
+}
+function showSummary() {
+  const d = ui.def;
+  ui.selectedId = null;
+  markSelected(null);
+  if (ui.engine) ui.engine.focusNode(null);
+  renderPanel('<p class="sm-kind">' + esc(d.when) + '</p><h3>' + esc(d.title) + '</h3><p>' + esc(d.desc) + '</p><h4>' + esc(d.factsTitle || 'What I did here') + '</h4><ul class="sm-facts">' +
+    d.facts.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>', 'var(--sm-accent)', false);
+}
+function stepNode(dir) {
+  const list = ui.def.nodes;
+  const i = list.findIndex((n) => n.id === ui.selectedId);
+  select(list[((i < 0 ? (dir > 0 ? -1 : 0) : i) + dir + list.length) % list.length].id);
+}
+
+// ----- flow UI -----
+function setFlow(id) {
+  const f = ui.def.flows.find((x) => x.id === id) || ui.def.flows[0];
+  ui.flowId = f.id;
+  $('flows').querySelectorAll('.sm-flow').forEach((b) => {
+    const on = b.dataset.id === f.id;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  $('walk').style.setProperty('--f', f.color);
+  $('ctrls').hidden = !!f.sim;
+  $('simBtn').hidden = !f.sim;
+  if (ui.engine) ui.engine.setFlow(f.id);
+  else setCaption(f.name, 'This flow has ' + f.hops.length + ' steps.');
+}
+function setCaption(count, text, sim) {
+  $('count').textContent = count;
+  $('caption').innerHTML = (sim ? '<span class="sm-simtag">Simulation</span>' : '') + esc(text);
+}
+function setPlayLabel(playing, atEnd) { $('play').textContent = playing ? 'Pause' : (atEnd ? 'Replay' : 'Play'); }
+$('flows').addEventListener('keydown', (ev) => {
+  if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+  const fl = ui.def.flows, i = fl.findIndex((f) => f.id === ui.flowId);
+  const n = fl[(i + (ev.key === 'ArrowRight' ? 1 : fl.length - 1)) % fl.length];
+  setFlow(n.id);
+  $('flows').querySelector('[data-id="' + n.id + '"]').focus();
+  ev.preventDefault();
+});
+$('play').addEventListener('click', () => ui.engine && ui.engine.walk('play'));
+$('hopStep').addEventListener('click', () => ui.engine && ui.engine.walk('step'));
+$('hopBack').addEventListener('click', () => ui.engine && ui.engine.walk('back'));
+$('simBtn').addEventListener('click', () => ui.engine && ui.engine.walk('sim'));
+$('panelClose').addEventListener('click', deselect);
+$('prevNode').addEventListener('click', () => stepNode(-1));
+$('nextNode').addEventListener('click', () => stepNode(1));
+$('sumBtn').addEventListener('click', showSummary);
+$('back').addEventListener('click', () => close());
+$('prevRole').addEventListener('click', () => switchRole(-1));
+$('nextRole').addEventListener('click', () => switchRole(1));
+function switchRole(dir) {
+  const id = ORDER[ORDER.indexOf(ui.roleId) + dir];
+  if (!id) return;
+  open(id);
+  window.dispatchEvent(new CustomEvent('sysmap:role', { detail: { roleId: id } }));
+}
+
+function showFallback(def) {
+  let h = '<p class="sm-note">The interactive 3D map needs WebGL, which is not available here. The same content follows as text.</p>';
+  h += '<p class="sm-kicker">' + esc(def.when) + '</p><h2 class="sm-title">' + esc(def.title) + '</h2><p>' + esc(def.desc) + '</p>';
+  h += '<h3>' + esc(def.factsTitle || 'What I did here') + '</h3><ul class="sm-facts">' + def.facts.map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul>';
+  def.flows.forEach((f) => {
+    if (!f.hops.length) return;
+    h += '<h3>' + esc(f.name) + '</h3><ol>' + f.hops.map((x) => '<li>' + esc(x.cap) + '</li>').join('') + '</ol>';
+  });
+  h += '<h3>Components</h3>' + def.nodes.map((n) => '<p><strong style="color:#f2f0ff">' + esc(n.label) + '.</strong> ' + esc(n.did) + '</p>').join('');
+  $('fallback').innerHTML = h;
+  root.classList.add('sm-nogl');
+}
+
+// ----- open / close / focus -----
+function focusables() {
+  return [...root.querySelectorAll('button, a[href]')].filter((el) => !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+}
+function onKey(ev) {
+  if (!ui.open) return;
+  if (ev.key === 'Escape') {
+    ev.preventDefault();
+    if (ui.panelOpen) deselect(); else close();
+    return;
+  }
+  if (ev.key !== 'Tab') return;
+  const f = focusables();
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (!root.contains(a)) { ev.preventDefault(); first.focus(); }
+  else if (ev.shiftKey && a === first) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && a === last) { ev.preventDefault(); first.focus(); }
+}
+function onResize() { if (ui.engine) ui.engine.resize(); }
+function onVisibility() { if (ui.engine) { if (document.hidden) ui.engine.stop(); else if (ui.open) ui.engine.start(); } }
+
+function open(roleId, opts) {
+  const def = ROLES[roleId];
+  if (!def) return false;
+  opts = opts || {};
+  // an explicit accent belongs to the role it was given for; every other role uses its own colour
+  if (opts.accent) ui.explicit = { roleId, accent: opts.accent };
+  const accent = ui.explicit && ui.explicit.roleId === roleId ? ui.explicit.accent : def.accent;
+  root.style.setProperty('--sm-accent', accent);
+  const wasOpen = ui.open;
+  if (!wasOpen) {
+    ui.prevFocus = document.activeElement;
+    root.hidden = false;
+    ui.open = true;
+    ui.openedAt = performance.now();
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('visibilitychange', onVisibility);
+  }
+  if (wasOpen && roleId === ui.roleId) { if (ui.engine) ui.engine.setAccent(accent); return true; }
+  ui.roleId = roleId; ui.def = def; ui.selectedId = null;
+  ui.panel.classList.remove('sm-open'); ui.panelOpen = false;
+  fillRole(def, roleId);
+  if (!ui.engine && !ui.engineFailed) {
+    try { ui.engine = createEngine(); } catch (err) { ui.engineFailed = true; console.warn('System view: WebGL unavailable, showing text.', err && err.message); }
+  }
+  if (ui.engine) {
+    ui.engine.show(roleId, !wasOpen);
+    ui.engine.setAccent(accent);
+    setFlow(def.flows[0].id);
+    if (!document.hidden) ui.engine.start();
+  } else {
+    showFallback(def);
+    root.scrollTop = 0;
+  }
+  if (!wasOpen) $('back').focus({ preventScroll: true });
+  return true;
+}
+function close() {
+  ui.explicit = null;
+  if (!ui.open) return;
+  ui.open = false;
+  if (ui.engine) ui.engine.stop();
+  root.hidden = true;
+  window.removeEventListener('keydown', onKey);
+  window.removeEventListener('resize', onResize);
+  document.removeEventListener('visibilitychange', onVisibility);
+  if (ui.prevFocus && typeof ui.prevFocus.focus === 'function' && document.contains(ui.prevFocus)) ui.prevFocus.focus({ preventScroll: true });
+  ui.prevFocus = null;
+  window.dispatchEvent(new CustomEvent('sysmap:close'));
+}
+window.SystemMap = {
+  open, close,
+  isOpen: () => ui.open,
+  roles: () => ORDER.slice(),
+  // for tests: how many frames have been rendered, and whether the loop is running
+  stats: () => (ui.engine ? ui.engine.stats() : { frames: 0, running: false }),
+  debugLayout: () => (ui.engine ? ui.engine.debugLayout() : null)
+};
+
+// ---------------------------------------------------------------------------
+// 3D engine. Created on first open; its loop runs only while the view is open.
+// ---------------------------------------------------------------------------
+function createEngine() {
+  const canvas = root.querySelector('.sm-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.toneMapping = THREE.NoToneMapping;
+
+  const NS = 1.32; // node forms are drawn larger than the layout grid, for presence
+  const RED = new THREE.Color(F.red), GOLD = new THREE.Color(F.gold), NEUTRAL = new THREE.Color('#6e6ca6');
+  const UP = new THREE.Vector3(0, 1, 0);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#080818');
+  scene.fog = new THREE.FogExp2('#080818', 0.016);
+  const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 260);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  scene.add(new THREE.HemisphereLight('#9aa0ff', '#080818', 0.7));
+  const key = new THREE.DirectionalLight('#fff1e2', 2.2);
+  key.position.set(-7, 12, 8);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight('#4488ff', 1.6);
+  rim.position.set(9, 5, -10);
+  scene.add(rim);
+
+  const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  composer.setSize(window.innerWidth, window.innerHeight);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.6, 0.7, 0.72);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  // floor grid, fading with distance from the system
+  const floorMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uCenter: { value: new THREE.Vector2() }, uMinor: { value: new THREE.Color('#2b2b66') }, uMajor: { value: new THREE.Color('#5a58b8') }, uSpot: { value: new THREE.Color('#1c1c58') } },
+    vertexShader: `
+      varying vec3 vWorld;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vWorld = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: `
+      varying vec3 vWorld;
+      uniform vec2 uCenter;
+      uniform vec3 uMinor;
+      uniform vec3 uMajor;
+      uniform vec3 uSpot;
+      float gridLine(vec2 p, float size) {
+        vec2 q = p / size;
+        vec2 g = abs(fract(q - 0.5) - 0.5) / fwidth(q);
+        return 1.0 - min(min(g.x, g.y), 1.0);
+      }
+      void main() {
+        vec2 p = vWorld.xz;
+        float d = length(p - uCenter);
+        float fade = smoothstep(25.0, 4.0, d);
+        float minor = gridLine(p, 1.0) * 0.34;
+        float major = gridLine(p, 4.0);
+        vec3 col = uMinor * minor + uMajor * major * 0.42;
+        float spot = smoothstep(17.0, 0.0, d);
+        gl_FragColor = vec4(col * fade + uSpot * spot * spot * 0.55, 1.0);
+      }`
+  });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+
+  // still dust, for depth only
+  const dustGeo = new THREE.BufferGeometry();
+  const dustPos = new Float32Array(240 * 3);
+  for (let i = 0; i < 240; i++) {
+    dustPos[i * 3] = (Math.random() - 0.5) * 50;
+    dustPos[i * 3 + 1] = 0.4 + Math.random() * 9;
+    dustPos[i * 3 + 2] = (Math.random() - 0.5) * 40;
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#b8b5d6', size: 0.05, transparent: true, opacity: 0.4, depthWrite: false })));
+
+  // ----- procedural textures -----
+  function radialTexture() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.35, 'rgba(255,255,255,0.35)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+  const texCache = {};
+  function screenTexture(kind) {
+    if (texCache[kind]) return texCache[kind];
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 160;
+    const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 256, 160);
+    g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineWidth = 4; g.lineJoin = 'round';
+    if (kind === 'code') {
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(60, 22); g.quadraticCurveTo(40, 22, 40, 40); g.lineTo(40, 66); g.lineTo(26, 80); g.lineTo(40, 94); g.lineTo(40, 120); g.quadraticCurveTo(40, 138, 60, 138); g.stroke();
+      g.beginPath(); g.moveTo(196, 22); g.quadraticCurveTo(216, 22, 216, 40); g.lineTo(216, 66); g.lineTo(230, 80); g.lineTo(216, 94); g.lineTo(216, 120); g.quadraticCurveTo(216, 138, 196, 138); g.stroke();
+      [44, 66, 88, 110].forEach((y, i) => g.fillRect(78, y, [90, 60, 100, 44][i], 7));
+    } else if (kind === 'doc') {
+      g.fillRect(40, 24, 110, 12);
+      [58, 80, 102, 124].forEach((y, i) => g.fillRect(40, y, [176, 150, 170, 96][i], 6));
+    } else if (kind === 'form') {
+      [20, 64, 108].forEach((y, i) => { g.fillRect(34, y, [70, 96, 56][i], 6); g.strokeRect(34, y + 12, 188, 22); });
+      g.fillRect(40, 38, 90, 10); g.fillRect(40, 82, 120, 10);
+    } else if (kind === 'mail') {
+      g.strokeRect(48, 34, 160, 96);
+      g.beginPath(); g.moveTo(48, 34); g.lineTo(128, 92); g.lineTo(208, 34); g.stroke();
+    } else if (kind === 'image') {
+      g.strokeRect(44, 26, 168, 110);
+      g.beginPath(); g.moveTo(52, 128); g.lineTo(104, 74); g.lineTo(140, 108); g.lineTo(166, 86); g.lineTo(204, 128); g.closePath(); g.fill();
+      g.beginPath(); g.arc(172, 54, 12, 0, Math.PI * 2); g.fill();
+    } else if (kind === 'blocks') {
+      g.fillRect(24, 22, 208, 26); g.strokeRect(24, 60, 96, 76); g.fillRect(132, 60, 100, 32); g.strokeRect(132, 104, 100, 32);
+    } else if (kind === 'grid') {
+      for (let r = 0; r < 2; r++) for (let q = 0; q < 4; q++) { g.strokeRect(22 + q * 55, 22 + r * 62, 44, 40); g.fillRect(22 + q * 55, 68 + r * 62, 30, 5); }
+    } else if (kind === 'line') {
+      g.beginPath();
+      [0.2, 0.28, 0.25, 0.4, 0.46, 0.6, 0.66, 0.84].forEach((b, i) => { const x = 26 + i * 29, y = 136 - b * 110; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+      g.stroke();
+      g.fillRect(24, 140, 208, 3);
+    } else {
+      [0.35, 0.55, 0.42, 0.7, 0.6, 0.85, 0.5, 0.75].forEach((b, i) => g.fillRect(22 + i * 27, 138 - b * 86, 16, b * 86));
+      g.lineWidth = 3;
+      g.beginPath();
+      [0.3, 0.42, 0.36, 0.55, 0.5, 0.68, 0.62, 0.8].forEach((b, i) => { const x = 30 + i * 27, y = 54 - b * 22; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+      g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return (texCache[kind] = t);
+  }
+  const glowTex = radialTexture();
+  const bodyMat = new THREE.MeshPhysicalMaterial({ color: '#23234f', metalness: 0.5, roughness: 0.36, clearcoat: 0.7, clearcoatRoughness: 0.28 });
+  const bodyMat2 = new THREE.MeshPhysicalMaterial({ color: '#30306a', metalness: 0.4, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
+  const G = {
+    slabA: new RoundedBoxGeometry(1.75, 0.44, 1.2, 4, 0.09),
+    slabB: new RoundedBoxGeometry(1.28, 0.3, 0.78, 4, 0.07),
+    seam: new THREE.BoxGeometry(1.3, 0.04, 0.8),
+    led: new THREE.BoxGeometry(0.09, 0.05, 0.02),
+    cyl: new THREE.CylinderGeometry(0.58, 0.58, 0.27, 40),
+    cylBand: new THREE.CylinderGeometry(0.585, 0.585, 0.035, 40),
+    capRing: new THREE.TorusGeometry(0.38, 0.016, 8, 40),
+    ico: new THREE.IcosahedronGeometry(0.64, 0),
+    icoCore: new THREE.IcosahedronGeometry(0.3, 0),
+    sphere: new THREE.SphereGeometry(0.42, 40, 28),
+    orbit: new THREE.TorusGeometry(0.66, 0.012, 8, 64),
+    gate: new THREE.TorusGeometry(0.58, 0.07, 16, 56),
+    gateInner: new THREE.TorusGeometry(0.47, 0.015, 8, 56),
+    gateDisc: new THREE.CircleGeometry(0.5, 40),
+    gateFoot: new RoundedBoxGeometry(0.5, 0.14, 1.3, 2, 0.05),
+    hexA: new THREE.CylinderGeometry(0.66, 0.66, 0.42, 6),
+    hexB: new THREE.CylinderGeometry(0.44, 0.44, 0.22, 6),
+    hexSeam: new THREE.CylinderGeometry(0.46, 0.46, 0.04, 6),
+    gear: new THREE.TorusGeometry(0.27, 0.05, 6, 6),
+    screen: new RoundedBoxGeometry(1.36, 0.86, 0.07, 2, 0.03),
+    screenFace: new THREE.PlaneGeometry(1.22, 0.72),
+    post: new THREE.CylinderGeometry(0.045, 0.045, 0.5, 10),
+    foot: new RoundedBoxGeometry(0.6, 0.08, 0.4, 2, 0.03),
+    plate: new RoundedBoxGeometry(1.0, 1.16, 0.06, 2, 0.03),
+    plateFace: new THREE.PlaneGeometry(0.88, 0.56),
+    cabinet: new RoundedBoxGeometry(1.15, 1.5, 0.9, 3, 0.05),
+    vent: new THREE.BoxGeometry(0.86, 0.035, 0.02),
+    glow: new THREE.PlaneGeometry(1, 1),
+    hit: new THREE.SphereGeometry(0.95, 10, 8),
+    packet: new THREE.SphereGeometry(0.115, 14, 12),
+    arrow: new THREE.ConeGeometry(0.1, 0.28, 12)
+  };
+
+  const labelsEl = root.querySelector('.sm-labels');
+  const leadersEl = root.querySelector('.sm-leaders');
+
+  // ----- node factory -----
+  function makeNode(def) {
+    const type = def.type;
+    const base = new THREE.Color(def.dim ? '#77759a' : nodeColor(def));
+    const node = {
+      id: def.id, def, type, base, color: base.clone(), goal: base.clone(),
+      pos: new THREE.Vector3(), group: new THREE.Group(), tints: [], pulse: 0, offline: false,
+      r: def.r || 1.0, port: 0.5, h: 1.2, items: 0, itemMeshes: [], closed: 0, closedGoal: 0, cand: -1, dot: false, lr: null
+    };
+    const g = node.group;
+    const emissive = (k) => { const m = new THREE.MeshStandardMaterial({ color: '#000', emissive: base, emissiveIntensity: k, roughness: 0.5 }); node.tints.push({ m, prop: 'emissive', k }); return m; };
+    const add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); g.add(m); return m; };
+
+    if (type === 'zone') {
+      const [x0, z0, x1, z1] = def.rect;
+      node.pos.set((x0 + x1) / 2, 0, (z0 + z1) / 2);
+      node.rect = def.rect;
+      const w = x1 - x0, d = z1 - z0, rad = 0.5, pts = [];
+      const corner = (cx, cz, a0) => { for (let i = 0; i <= 8; i++) { const a = a0 + (i / 8) * Math.PI / 2; pts.push(new THREE.Vector3(cx + Math.cos(a) * rad, 0, cz + Math.sin(a) * rad)); } };
+      corner(w / 2 - rad, d / 2 - rad, 0);
+      corner(-w / 2 + rad, d / 2 - rad, Math.PI / 2);
+      corner(-w / 2 + rad, -d / 2 + rad, Math.PI);
+      corner(w / 2 - rad, -d / 2 + rad, Math.PI * 1.5);
+      const big = w * d > 90;
+      node.zoneK = big ? [0.34, 0.022] : [0.6, 0.05];
+      const lm = new THREE.LineBasicMaterial({ color: base, transparent: true, opacity: node.zoneK[0] });
+      const loop = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), lm);
+      loop.position.y = 0.03;
+      g.add(loop);
+      const fill = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.3, d - 0.3), new THREE.MeshBasicMaterial({ color: base, transparent: true, opacity: node.zoneK[1], depthWrite: false }));
+      fill.rotation.x = -Math.PI / 2;
+      fill.position.y = 0.015;
+      g.add(fill);
+      node.zoneMats = [lm, fill.material];
+      node.h = 0.1;
+    } else {
+      node.pos.set(def.p[0], 0, def.p[1]);
+      const glow = new THREE.Mesh(G.glow, new THREE.MeshBasicMaterial({ map: glowTex, color: base, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
+      glow.rotation.x = -Math.PI / 2;
+      glow.position.y = 0.02;
+      glow.scale.setScalar(3.0);
+      g.add(glow);
+      node.tints.push({ m: glow.material, prop: 'color' });
+      node.glow = glow;
+    }
+
+    if (type === 'service') {
+      add(G.slabA, bodyMat, 0, 0.3, 0);
+      add(G.seam, emissive(1.25), 0, 0.535, 0);
+      add(G.slabB, bodyMat2, 0, 0.7, 0);
+      const led = emissive(1.6);
+      for (let i = 0; i < 3; i++) add(G.led, led, -0.62 + i * 0.16, 0.3, 0.605);
+      node.r = def.r || 1.1; node.port = 0.34; node.h = 0.95;
+    } else if (type === 'db') {
+      add(G.cyl, bodyMat, 0, 0.19, 0);
+      add(G.cyl, bodyMat2, 0, 0.5, 0);
+      add(G.cyl, bodyMat, 0, 0.81, 0);
+      const band = emissive(1.2);
+      add(G.cylBand, band, 0, 0.345, 0);
+      add(G.cylBand, band, 0, 0.655, 0);
+      add(G.capRing, band, 0, 0.955, 0).rotation.x = Math.PI / 2;
+      node.r = 0.8; node.port = 0.5; node.h = 1.1;
+    } else if (type === 'queue') {
+      const L = def.len || 2.2, n = def.slots || 5;
+      const glass = new THREE.MeshPhysicalMaterial({ color: base, transparent: true, opacity: 0.16, roughness: 0.15, metalness: 0, side: THREE.DoubleSide, depthWrite: false });
+      node.tints.push({ m: glass, prop: 'color' });
+      add(new THREE.CylinderGeometry(0.3, 0.3, L, 28, 1, true), glass, 0, 0.55, 0).rotation.z = Math.PI / 2;
+      const ringMat = emissive(1.0);
+      const ringGeo = new THREE.TorusGeometry(0.325, 0.026, 8, 36);
+      for (let i = 0; i <= n; i++) add(ringGeo, ringMat, -L / 2 + (L / n) * i, 0.55, 0).rotation.y = Math.PI / 2;
+      const itemCol = new THREE.Color(def.item || '#6aa2ff');
+      const itemGeo = new RoundedBoxGeometry((L / n) * 0.58, 0.27, 0.27, 2, 0.04);
+      for (let i = 0; i < n; i++) {
+        const im = new THREE.MeshStandardMaterial({ color: '#000', emissive: itemCol, emissiveIntensity: 1.5 });
+        const it = add(itemGeo, im, L / 2 - (L / n) * (i + 0.5), 0.55, 0);
+        it.visible = false; it.userData.s = 0;
+        node.itemMeshes.push(it);
+      }
+      const legGeo = new RoundedBoxGeometry(0.16, 0.26, 0.5, 2, 0.03);
+      add(legGeo, bodyMat, -L / 2 + 0.3, 0.13, 0);
+      add(legGeo, bodyMat, L / 2 - 0.3, 0.13, 0);
+      node.r = def.r || L / 2 + 0.15; node.port = 0.55; node.h = 1.0; node.len = L;
+      node.glow.scale.set(L * 1.45, 2.6, 1);
+    } else if (type === 'saas') {
+      const count = def.n || 1;
+      const lm = new THREE.LineBasicMaterial({ color: base });
+      node.tints.push({ m: lm, prop: 'color' });
+      const coreMat = emissive(1.1);
+      coreMat.flatShading = true;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2 + 0.5;
+        const sub = new THREE.Group();
+        const off = count > 1 ? (count > 2 ? 0.52 : 0.46) : 0;
+        sub.position.set(Math.cos(a) * off, 0.86 + (count > 1 ? (i - 1) * 0.14 : 0), Math.sin(a) * off);
+        sub.scale.setScalar(count > 1 ? 0.64 : 1);
+        sub.rotation.y = i * 0.7 + 0.3;
+        sub.add(new THREE.LineSegments(new THREE.EdgesGeometry(G.ico), lm));
+        sub.add(new THREE.Mesh(G.icoCore, coreMat));
+        g.add(sub);
+      }
+      const ring = add(G.capRing, emissive(0.7), 0, 0.03, 0);
+      ring.rotation.x = Math.PI / 2; ring.scale.setScalar(1.25);
+      node.r = 0.85; node.port = 0.86; node.h = 1.6;
+    } else if (type === 'client') {
+      const m = new THREE.MeshPhysicalMaterial({ color: base, emissive: base, emissiveIntensity: 0.2, roughness: 0.28, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.15 });
+      node.tints.push({ m, prop: 'color' }, { m, prop: 'emissive', k: 0.2 });
+      add(G.sphere, m, 0, 0.78, 0);
+      add(G.orbit, emissive(1.3), 0, 0.78, 0).rotation.x = 1.15;
+      add(G.capRing, emissive(0.7), 0, 0.03, 0).rotation.x = Math.PI / 2;
+      node.r = 0.8; node.port = 0.78; node.h = 1.45;
+    } else if (type === 'gate') {
+      const hold = new THREE.Group();
+      hold.rotation.y = Math.PI / 2 + 0.6;
+      g.add(hold);
+      const torus = new THREE.Mesh(G.gate, bodyMat2); torus.position.y = 0.76; hold.add(torus);
+      const inner = new THREE.Mesh(G.gateInner, emissive(1.5)); inner.position.y = 0.76; hold.add(inner);
+      const discMat = new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+      const disc = new THREE.Mesh(G.gateDisc, discMat); disc.position.y = 0.76; hold.add(disc);
+      node.disc = discMat;
+      const foot = new THREE.Mesh(G.gateFoot, bodyMat); foot.position.y = 0.07; foot.rotation.y = Math.PI / 2; hold.add(foot);
+      node.r = 0.35; node.port = 0.76; node.h = 1.5;
+    } else if (type === 'worker') {
+      add(G.hexA, bodyMat, 0, 0.21, 0);
+      add(G.hexSeam, emissive(1.25), 0, 0.44, 0);
+      add(G.hexB, bodyMat2, 0, 0.57, 0);
+      add(G.gear, emissive(1.4), 0, 0.74, 0).rotation.x = Math.PI / 2;
+      node.r = 0.85; node.port = 0.34; node.h = 0.95;
+    } else if (type === 'legacy') {
+      add(G.cabinet, bodyMat, 0, 0.76, 0);
+      const v = emissive(def.dim ? 0.5 : 1.0);
+      for (let i = 0; i < 6; i++) add(G.vent, v, 0, 0.36 + i * 0.16, 0.455);
+      node.r = 0.9; node.port = 0.6; node.h = 1.6;
+    } else if (type === 'console' || type === 'file') {
+      const isFile = type === 'file';
+      add(G.foot, bodyMat, 0, 0.04, 0);
+      add(G.post, bodyMat, 0, 0.3, 0);
+      const yaw = new THREE.Group(); // turned towards the camera
+      g.add(yaw);
+      node.yaw = yaw;
+      const tilt = new THREE.Group();
+      tilt.position.y = isFile ? 0.95 : 0.88;
+      yaw.add(tilt);
+      node.tilt = tilt;
+      tilt.add(new THREE.Mesh(isFile ? G.plate : G.screen, bodyMat));
+      const fm = new THREE.MeshBasicMaterial({ map: screenTexture(def.tex || (isFile ? 'doc' : 'bars')), color: base.clone().multiplyScalar(1.5) });
+      node.tints.push({ m: fm, prop: 'color', k: 1.5 });
+      const face = new THREE.Mesh(isFile ? G.plateFace : G.screenFace, fm);
+      face.position.z = isFile ? 0.032 : 0.037;
+      if (isFile) face.scale.set(1, 1.5, 1);
+      tilt.add(face);
+      node.r = 0.85; node.port = 0.6; node.h = 1.5;
+    }
+
+    if (type !== 'zone') {
+      const hit = new THREE.Mesh(G.hit, new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.y = 0.6;
+      if (type === 'queue') hit.scale.set(node.len / 1.9 + 0.2, 0.6, 0.6);
+      hit.userData.node = node;
+      g.add(hit);
+      node.hit = hit;
+      node.r *= NS; node.port *= NS; node.h *= NS; if (node.len) node.len *= NS;
+    }
+    g.position.copy(node.pos);
+
+    const el = document.createElement('button');
+    el.type = 'button'; el.tabIndex = -1;
+    el.className = 'sm-lbl' + (type === 'zone' ? ' sm-zone' : '');
+    el.style.setProperty('--c', '#' + base.getHexString());
+    el.innerHTML = '<i></i><b class="sm-num"></b><span class="sm-txt">' + esc(nodeLabel(def)) + '</span>';
+    node.txt = el.querySelector('.sm-txt');
+    el.addEventListener('click', () => { if (performance.now() - ui.openedAt > 500) select(def.id); });
+    labelsEl.appendChild(el);
+    node.el = el;
+    {
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      ln.setAttribute('stroke', '#' + base.getHexString());
+      leadersEl.appendChild(ln);
+      node.lead = ln;
+    }
+    return node;
+  }
+
+  function makeEdge(a, b, bend) {
+    const dir = new THREE.Vector3().subVectors(b.pos, a.pos).setY(0).normalize();
+    const p0 = a.pos.clone().addScaledVector(dir, a.r).setY(a.port);
+    const p1 = b.pos.clone().addScaledVector(dir, -b.r).setY(b.port);
+    const side = new THREE.Vector3().crossVectors(UP, dir);
+    const mid = p0.clone().add(p1).multiplyScalar(0.5);
+    mid.y += 0.3 + p0.distanceTo(p1) * 0.07;
+    mid.addScaledVector(side, bend || 0);
+    const curve = new THREE.QuadraticBezierCurve3(p0, mid, p1);
+    const N = 48;
+    const edge = { id: a.id + '>' + b.id, a, b, pts: curve.getSpacedPoints(N), N, len: curve.getLength(), color: NEUTRAL.clone(), goal: NEUTRAL.clone(), op: 0.3, opGoal: 0.3, hi: 0, group: new THREE.Group() };
+    edge.mat = new THREE.MeshBasicMaterial({ color: edge.color, transparent: true, opacity: 0.3 });
+    edge.group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.026, 6), edge.mat));
+    const arrow = new THREE.Mesh(G.arrow, edge.mat);
+    const tan = curve.getTangent(1);
+    arrow.position.copy(p1).addScaledVector(tan, -0.14);
+    arrow.quaternion.setFromUnitVectors(UP, tan);
+    edge.group.add(arrow);
+    return edge;
+  }
+
+  const systems = {};
+  function getSys(id) {
+    if (systems[id]) return systems[id];
+    const def = ROLES[id];
+    const sys = { id, def, group: new THREE.Group(), nodes: {}, nodeList: [], edges: {}, edgeList: [], packets: [], vis: 0 };
+    def.nodes.forEach((nd, i) => {
+      const node = makeNode(nd);
+      node.order = i;
+      node.el.querySelector('.sm-num').textContent = i + 1;
+      sys.nodes[nd.id] = node;
+      sys.nodeList.push(node);
+      sys.group.add(node.group);
+    });
+    def.edges.forEach((e) => {
+      const edge = makeEdge(sys.nodes[e[0]], sys.nodes[e[1]], e[2]);
+      sys.edges[edge.id] = edge;
+      sys.edgeList.push(edge);
+      sys.group.add(edge.group);
+    });
+    const box = new THREE.Box3();
+    sys.nodeList.forEach((n) => {
+      if (n.rect) return;
+      box.expandByPoint(new THREE.Vector3(n.pos.x - 1.3, 0, n.pos.z - 1.0));
+      box.expandByPoint(new THREE.Vector3(n.pos.x + 1.3, 1.9, n.pos.z + 1.6));
+    });
+    sys.center = box.getCenter(new THREE.Vector3()).setY(0.4);
+    sys.corners = [];
+    for (let i = 0; i < 8; i++) sys.corners.push(new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+    sys.group.visible = false;
+    scene.add(sys.group);
+    return (systems[id] = sys);
+  }
+
+  // floor rings: selected component, and the component the active hop is arriving at
+  function floorRing(inner, outer) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 72), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2;
+    scene.add(m);
+    return m;
+  }
+  const selRing = floorRing(1.14, 1.19);
+  selRing.position.y = 0.045;
+  const actRing = floorRing(1.28, 1.42);
+  actRing.position.y = 0.04;
+
+  // ----- packets -----
+  const MAXP = 400;
+  const packetMesh = new THREE.InstancedMesh(G.packet, new THREE.MeshBasicMaterial({ color: '#ffffff' }), MAXP);
+  packetMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  packetMesh.frustumCulled = false;
+  packetMesh.setColorAt(0, new THREE.Color(1, 1, 1));
+  scene.add(packetMesh);
+  const tmpM = new THREE.Matrix4(), tmpV = new THREE.Vector3(), tmpC = new THREE.Color();
+  function edgePoint(e, t, out) {
+    const f = clamp(t, 0, 1) * e.N, i = Math.min(e.N - 1, Math.floor(f));
+    return out.copy(e.pts[i]).lerp(e.pts[i + 1], f - i);
+  }
+  function pulse(node, k) { node.pulse = Math.max(node.pulse, k || 1); }
+  function setOffline(node, off) {
+    if (node.offline === off) return;
+    node.offline = off;
+    node.goal.copy(off ? RED : node.base);
+    node.el.classList.toggle('sm-off', off);
+  }
+
+  // ----- named flows: one packet, hop by hop -----
+  let active = null, shown = null;
+  const player = { flow: null, color: new THREE.Color(), i: -1, t: 0, moving: false, playing: false, wait: 0, edge: null, rev: false, hop: null };
+  function hopEdge(sys, hop) {
+    const fwd = sys.edges[hop.a + '>' + hop.b];
+    if (fwd) return { edge: fwd, rev: false };
+    return { edge: sys.edges[hop.b + '>' + hop.a], rev: true };
+  }
+  function stateAt(flow, idx, arrived) {
+    const st = { off: {}, closed: {}, items: {} };
+    const apply = (s) => {
+      if (!s) return;
+      if (s.off) { st.off = {}; s.off.forEach((k) => { st.off[k] = true; }); }
+      if (s.closed) { st.closed = {}; s.closed.forEach((k) => { st.closed[k] = true; }); }
+      if (s.items) Object.assign(st.items, s.items);
+    };
+    for (let i = 0; i <= idx && i < flow.hops.length; i++) {
+      apply(flow.hops[i].set);
+      if (i < idx || arrived) apply(flow.hops[i].end);
+    }
+    return st;
+  }
+  function applyState(st) {
+    active.nodeList.forEach((n) => {
+      if (n.type === 'zone') return;
+      setOffline(n, !!st.off[n.id]);
+      n.closedGoal = st.closed[n.id] ? 1 : 0;
+      if (n.disc) n.goal.copy(st.closed[n.id] ? RED : (n.offline ? RED : n.base));
+      if (n.itemMeshes.length) n.items = st.items[n.id] || 0;
+    });
+  }
+  function colorEdges(flow) {
+    const used = {};
+    if (flow.sim) ['product>sqs', 'sqs>worker', 'worker>hubspot', 'worker>dlq', 'dlq>worker'].forEach((k) => { used[k] = true; });
+    flow.hops.forEach((h) => { used[hopEdge(active, h).edge.id] = true; });
+    active.nodeList.forEach((n) => { n.inFlow = false; });
+    active.edgeList.forEach((e) => {
+      e.inFlow = !!used[e.id];
+      if (e.inFlow) { e.a.inFlow = true; e.b.inFlow = true; }
+      e.goal.copy(e.inFlow ? player.color : NEUTRAL);
+      e.opGoal = e.inFlow ? 0.62 : 0.26;
+    });
+  }
+  function showHop() {
+    const f = player.flow, n = f.hops.length;
+    if (player.i < 0 && player.playing) setCaption('Step 1 of ' + n + ' · ' + f.name, f.hops[0].cap);
+    else if (player.i < 0) setCaption(f.name, n + (n === 1 ? ' step.' : ' steps.') + ' Play runs them in order. Step moves one hop at a time.');
+    else setCaption('Step ' + (player.i + 1) + ' of ' + n + ' · ' + f.name, player.hop.cap);
+    setPlayLabel(player.playing, !player.playing && !player.moving && player.i === n - 1);
+    active.nodeList.forEach((nd) => nd.el.classList.remove('sm-act'));
+    if (player.i >= 0) {
+      const dest = active.nodes[player.hop.b];
+      dest.el.classList.add('sm-act');
+      dest.el.style.setProperty('--f', '#' + player.color.getHexString());
+    }
+  }
+  function startHop(i) {
+    const f = player.flow;
+    player.i = i; player.hop = f.hops[i];
+    const he = hopEdge(active, player.hop);
+    player.edge = he.edge; player.rev = he.rev;
+    player.t = 0; player.moving = true;
+    applyState(stateAt(f, i, false));
+    pulse(active.nodes[player.hop.a], 0.8);
+    if (RM) arrive();
+    showHop();
+  }
+  function arrive() {
+    player.t = 1; player.moving = false;
+    applyState(stateAt(player.flow, player.i, true));
+    pulse(active.nodes[player.hop.b], 1.5);
+    const last = player.i === player.flow.hops.length - 1;
+    player.wait = last ? 3.4 : 1.9 + player.hop.cap.length * 0.022;
+    showHop();
+  }
+  function resetWalk() {
+    player.i = -1; player.hop = null; player.edge = null; player.moving = false; player.t = 0;
+    applyState(stateAt(player.flow, -1, false));
+    showHop();
+  }
+  function stepWalk() {
+    if (player.moving) { arrive(); return; }
+    if (player.i >= player.flow.hops.length - 1) { startHop(0); return; }
+    startHop(player.i + 1);
+  }
+  function backWalk() {
+    if (player.i <= 0) { resetWalk(); return; }
+    const i = player.i - 1;
+    player.i = i; player.hop = player.flow.hops[i];
+    const he = hopEdge(active, player.hop);
+    player.edge = he.edge; player.rev = he.rev;
+    arrive();
+  }
+  function updateWalk(dt) {
+    if (!player.flow || player.flow.sim) return;
+    if (player.moving) {
+      player.t += (2.5 * dt) / player.edge.len;
+      if (player.t >= 1) arrive();
+    } else if (player.playing) {
+      player.wait -= dt;
+      if (player.wait <= 0) stepWalk();
+    }
+  }
+
+  // ----- live simulation: a stream of events during a HubSpot outage (tg-em only) -----
+  const sim = { on: false, st: null };
+  const SIM_IDLE = 'Each dot is one product event on its way to HubSpot. Press the button to take HubSpot down. This mirrors the real design: Amazon SQS with a dead-letter queue.';
+  function spawn(sys, edgeId, opt) {
+    opt = opt || {};
+    const p = { e: sys.edges[edgeId], t: opt.rev ? 1 : 0, dir: opt.rev ? -1 : 1, col: (opt.color || player.color).clone(), then: opt.then || null, size: opt.size || 1 };
+    sys.packets.push(p);
+    return p;
+  }
+  function simReset() {
+    const tg = active;
+    sim.st = { down: false, replay: false, sqs: 0, dlq: 0, evt: 0.4, rel: 0, rep: 0, flying: 0 };
+    tg.packets.length = 0;
+    tg.nodeList.forEach((n) => { if (n.type !== 'zone') { setOffline(n, false); n.closedGoal = 0; n.items = 0; } });
+    setCaption('Live simulation', SIM_IDLE, true);
+    simSync();
+  }
+  function simSync() {
+    const b = $('simBtn'), st = sim.st;
+    b.textContent = st.down ? 'Restore HubSpot' : (st.replay ? 'Replaying backlog' : 'Simulate a HubSpot outage');
+    b.disabled = st.replay;
+  }
+  const BLUE = new THREE.Color('#6aa2ff');
+  function simDeliver() {
+    const tg = active, st = sim.st;
+    spawn(tg, 'worker>hubspot', { color: BLUE, then: () => {
+      if (!st.down) { pulse(tg.nodes.hubspot); return; }
+      pulse(tg.nodes.hubspot, 1.6);
+      st.flying++;
+      spawn(tg, 'worker>hubspot', { rev: true, color: RED, then: () => spawn(tg, 'worker>dlq', { color: RED, then: () => {
+        st.flying--; st.dlq++; pulse(tg.nodes.dlq);
+        if (st.down && st.dlq >= 9) simRestore(true);
+      } }) });
+    } });
+  }
+  function simTick(dt) {
+    const tg = active, st = sim.st;
+    st.evt -= dt;
+    if (st.evt <= 0) { st.evt = 0.95; spawn(tg, 'product>sqs', { color: BLUE, then: () => { st.sqs++; pulse(tg.nodes.sqs); } }); }
+    st.rel -= dt;
+    if (!st.replay && st.sqs > 0 && st.rel <= 0) { st.sqs--; st.rel = 0.5; spawn(tg, 'sqs>worker', { color: BLUE, then: () => { pulse(tg.nodes.worker); simDeliver(); } }); }
+    if (st.replay) {
+      st.rep -= dt;
+      if (st.dlq > 0 && st.rep <= 0) {
+        st.dlq--; st.rep = 0.5; st.flying++;
+        spawn(tg, 'dlq>worker', { color: GOLD, size: 1.2, then: () => { pulse(tg.nodes.worker); spawn(tg, 'worker>hubspot', { color: GOLD, size: 1.2, then: () => { st.flying--; pulse(tg.nodes.hubspot); } }); } });
+      } else if (st.dlq === 0 && st.flying === 0) {
+        st.replay = false;
+        setCaption('Live simulation', 'Backlog drained. Every held event was delivered, and live events resume from SQS.', true);
+        simSync();
+      }
+    }
+    tg.nodes.sqs.items = Math.min(st.sqs, 5);
+    tg.nodes.dlq.items = st.dlq;
+    for (let i = tg.packets.length - 1; i >= 0; i--) {
+      const p = tg.packets[i];
+      p.t += p.dir * (3.0 * dt) / p.e.len;
+      if (p.t >= 1 || p.t <= 0) { tg.packets.splice(i, 1); if (p.then) p.then(p); }
+    }
+  }
+  function simOutage() {
+    const st = sim.st;
+    st.down = true;
+    setOffline(active.nodes.hubspot, true);
+    setCaption('Live simulation', 'HubSpot is offline. Events that fail (red) are diverted to the dead-letter queue and kept.', true);
+    if (RM) { st.dlq = 7; active.nodes.dlq.items = 7; }
+    simSync();
+  }
+  function simRestore(auto) {
+    const st = sim.st;
+    st.down = false; st.replay = true; st.rep = 0.9;
+    setOffline(active.nodes.hubspot, false);
+    setCaption('Live simulation', (auto ? 'HubSpot recovered. ' : 'HubSpot is back. ') + 'The backlog (gold) replays from the dead-letter queue, oldest first, while new events wait in SQS.', true);
+    if (RM) { st.dlq = 0; st.replay = false; active.nodes.dlq.items = 0; setCaption('Live simulation', 'HubSpot is back. The backlog was replayed from the dead-letter queue, which is empty again.', true); }
+    simSync();
+  }
+
+  function setFlowEngine(flowId) {
+    const f = active.def.flows.find((x) => x.id === flowId);
+    player.flow = f;
+    player.color.set(f.color);
+    active.packets.length = 0;
+    sim.on = !!f.sim;
+    colorEdges(f);
+    active.nodeList.forEach((nd) => nd.el.classList.remove('sm-act'));
+    if (f.sim) { player.i = -1; player.hop = null; player.moving = false; simReset(); return; }
+    player.playing = !RM;
+    resetWalk();
+    player.wait = 1.4;
+  }
+  function walk(cmd) {
+    if (!player.flow) return;
+    if (cmd === 'sim') { if (sim.st.down) simRestore(false); else if (!sim.st.replay) simOutage(); return; }
+    if (cmd === 'play') {
+      player.playing = !player.playing;
+      if (player.playing && !player.moving) player.wait = 0;
+      showHop();
+    } else if (cmd === 'step') { player.playing = false; stepWalk(); showHop(); }
+    else if (cmd === 'back') { player.playing = false; backWalk(); showHop(); }
+  }
+
+  // ----- camera -----
+  const cam = { az: -0.4, el: 0.62, zoom: 1, target: new THREE.Vector3(), d: 40, inset: { l: 0, r: 0, t: 0, b: 0 } };
+  const goal = { az: -0.4, el: 0.62, zoom: 1, target: new THREE.Vector3() };
+  const vDir = new THREE.Vector3(), vRight = new THREE.Vector3(), vUp = new THREE.Vector3(), vTmp = new THREE.Vector3();
+  let selected = null, hovered = null, clock = 0;
+
+  function insets() {
+    const W = window.innerWidth, H = window.innerHeight;
+    if (W < 900) {
+      const bottom = ui.panelOpen ? Math.min(H * 0.54, ui.panel.offsetHeight) : ui.dock.offsetHeight - 10;
+      return { l: 0, r: 0, t: 150, b: bottom };
+    }
+    return { l: 356, r: ui.panelOpen && W >= 1200 ? 436 : 84, t: 74, b: ui.dock.offsetHeight + 40 };
+  }
+  function fitDistance(az, el, ins) {
+    const W = window.innerWidth, H = window.innerHeight;
+    const freeW = Math.max(120, W - ins.l - ins.r), freeH = Math.max(120, H - ins.t - ins.b);
+    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (freeH / H);
+    const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (freeW / H);
+    vDir.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+    vRight.crossVectors(UP, vDir).normalize();
+    vUp.crossVectors(vDir, vRight);
+    let d = 6;
+    for (const c of active.corners) {
+      vTmp.subVectors(c, active.center);
+      const x = Math.abs(vTmp.dot(vRight)), y = Math.abs(vTmp.dot(vUp)), z = vTmp.dot(vDir);
+      d = Math.max(d, x / tanH + z, y / tanV + z);
+    }
+    return d;
+  }
+  function homeView() {
+    goal.az = isPhone() ? 1.42 : (active.def.az !== undefined ? active.def.az : -0.38);
+    goal.el = isPhone() ? 1.0 : (active.def.el !== undefined ? active.def.el : 0.64);
+    goal.zoom = 1;
+    goal.target.copy(active.center);
+  }
+
+  // ----- pointer input (on the canvas only) -----
+  const pointers = new Map();
+  let dragMoved = 0, pinchStart = 0, pinchZoom = 1, downNode = null;
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function pick(ev) {
+    if (!shown || shown.vis < 0.9) return null;
+    ndc.set((ev.clientX / window.innerWidth) * 2 - 1, -(ev.clientY / window.innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(shown.nodeList.filter((n) => n.hit).map((n) => n.hit), false);
+    return hits.length ? hits[0].object.userData.node : null;
+  }
+  canvas.addEventListener('pointerdown', (ev) => {
+    canvas.setPointerCapture(ev.pointerId);
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 1) { dragMoved = 0; downNode = pick(ev); }
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchStart = Math.hypot(a.x - b.x, a.y - b.y); pinchZoom = goal.zoom; dragMoved = 99;
+    }
+  });
+  canvas.addEventListener('pointermove', (ev) => {
+    const p = pointers.get(ev.pointerId);
+    if (!p) {
+      const n = pick(ev);
+      if (n !== hovered) { hovered = n; canvas.classList.toggle('sm-hot', !!n); }
+      return;
+    }
+    const dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+    p.x = ev.clientX; p.y = ev.clientY;
+    if (pointers.size === 1) {
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      if (dragMoved > 6) {
+        canvas.classList.add('sm-dragging');
+        goal.az -= dx * 0.0055;
+        goal.el = clamp(goal.el + dy * 0.0045, 0.3, 1.35);
+      }
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchStart > 0) goal.zoom = clamp(pinchZoom * (pinchStart / dist), 0.42, 1.4);
+    }
+  });
+  function pointerEnd(ev) {
+    if (!pointers.has(ev.pointerId)) return;
+    pointers.delete(ev.pointerId);
+    canvas.classList.remove('sm-dragging');
+    if (ev.type === 'pointerup' && pointers.size === 0 && dragMoved <= 6) {
+      if (performance.now() - ui.openedAt < 500) return; // a double-click on the opener must not select a component
+      const n = pick(ev);
+      if (n && n === downNode) select(n.id);
+      else if (!n && ui.selectedId) deselect();
+    }
+  }
+  canvas.addEventListener('pointerup', pointerEnd);
+  canvas.addEventListener('pointercancel', pointerEnd);
+  canvas.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    goal.zoom = clamp(goal.zoom * Math.exp(ev.deltaY * 0.0012), 0.42, 1.4);
+  }, { passive: false });
+  $('zoomIn').addEventListener('click', () => { goal.zoom = clamp(goal.zoom * 0.8, 0.42, 1.4); });
+  $('zoomOut').addEventListener('click', () => { goal.zoom = clamp(goal.zoom * 1.25, 0.42, 1.4); });
+  $('viewReset').addEventListener('click', () => {
+    if (ui.selectedId) deselect();
+    homeView();
+    cam.az = ((cam.az - goal.az + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI + goal.az;
+  });
+
+  // ----- label layout, run every frame -----
+  // 1. project every component to a screen rectangle; those rectangles and the HTML overlays are obstacles
+  // 2. in priority order (selected, current hop, current flow, the rest) give each label the nearest free spot
+  //    out of rings of candidate positions around its component; a leader line joins a displaced label
+  // 3. a label with no free spot collapses to a numbered dot (the number matches the component list),
+  //    so nothing is ever drawn over another label, another component or a panel
+  let uiAge = 999, uiUntil = 0, uiPending = false; // panels are measured again while they slide
+  const PAD = 3, RINGS = 26, DOT = 24;
+  const placed = [], uiRects = [];
+  const uiEls = ['.sm-top .sm-back', '.sm-rolenav', '.sm-rail', '.sm-dock', '.sm-view'].map((q) => root.querySelector(q));
+  function measureUi() {
+    uiRects.length = 0;
+    for (const el of uiEls.concat(ui.panelOpen ? [ui.panel] : [])) {
+      const b = el.getBoundingClientRect();
+      if (b.width && b.height) uiRects.push({ x: b.left, y: b.top, w: b.width, h: b.height });
+    }
+  }
+  function blocked(r, owner) {
+    if (r.x < 4 || r.y < 4 || r.x + r.w > window.innerWidth - 4 || r.y + r.h > window.innerHeight - 4) return true;
+    for (const o of placed) {
+      if (owner && o.own === owner) continue;
+      if (r.x < o.x + o.w + PAD && r.x + r.w + PAD > o.x && r.y < o.y + o.h + PAD && r.y + r.h + PAD > o.y) return true;
+    }
+    return false;
+  }
+  function project(v, out) {
+    tmpV.copy(v).project(camera);
+    out.x = (tmpV.x * 0.5 + 0.5) * window.innerWidth;
+    out.y = (-tmpV.y * 0.5 + 0.5) * window.innerHeight;
+    out.z = tmpV.z;
+    return out;
+  }
+  const scr = { x: 0, y: 0, z: 0 }, wp = new THREE.Vector3(), box = new THREE.Box3(), boxM = new THREE.Box3();
+  // the component's own box, measured once from its visible meshes (not the floor glow or the hit target)
+  function localBox(n) {
+    if (n.box && !n.yaw) return n.box; // screens turn to face the camera, so they are measured again
+    const b = new THREE.Box3();
+    n.group.updateWorldMatrix(true, true);
+    const inv = n.group.matrixWorld.clone().invert();
+    n.group.traverse((o) => {
+      if (!o.isMesh || o === n.glow || o === n.hit || !o.visible || o.material.visible === false) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      boxM.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).applyMatrix4(inv);
+      b.union(boxM);
+    });
+    n.box = b;
+    return b;
+  }
+  function bodyRect(n) {
+    const b = localBox(n), sc = n.group.scale.x;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, behind = false;
+    for (let i = 0; i < 8; i++) {
+      wp.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).multiplyScalar(sc).add(n.group.position);
+      project(wp, scr);
+      if (scr.z > 1) behind = true;
+      x0 = Math.min(x0, scr.x); x1 = Math.max(x1, scr.x); y0 = Math.min(y0, scr.y); y1 = Math.max(y1, scr.y);
+    }
+    n.behind = behind;
+    n.bx = x0; n.by = y0; n.bw = x1 - x0; n.bh = y1 - y0;
+  }
+  function candidate(n, i, w, h, out) {
+    const d = 5 + Math.floor(i / 12) * 15;
+    const x0 = n.bx, y0 = n.by, x1 = x0 + n.bw, y1 = y0 + n.bh, cx = x0 + n.bw / 2, cy = y0 + n.bh / 2;
+    switch (i % 12) {
+      case 0: out.x = cx - w / 2; out.y = y1 + d; break;
+      case 1: out.x = cx - w / 2; out.y = y0 - d - h; break;
+      case 2: out.x = x1 + d; out.y = cy - h / 2; break;
+      case 3: out.x = x0 - d - w; out.y = cy - h / 2; break;
+      case 4: out.x = cx - w * 0.15; out.y = y1 + d; break;
+      case 5: out.x = cx - w * 0.85; out.y = y1 + d; break;
+      case 6: out.x = cx - w * 0.15; out.y = y0 - d - h; break;
+      case 7: out.x = cx - w * 0.85; out.y = y0 - d - h; break;
+      case 8: out.x = x1 + d; out.y = y1 - h * 0.4; break;
+      case 9: out.x = x0 - d - w; out.y = y1 - h * 0.4; break;
+      case 10: out.x = x1 + d; out.y = y0 - h * 0.6; break;
+      default: out.x = x0 - d - w; out.y = y0 - h * 0.6;
+    }
+    out.w = w; out.h = h;
+    return out;
+  }
+  function hideLabel(n) {
+    if (n.el._on !== false) { n.el.style.opacity = '0'; n.el.style.pointerEvents = 'none'; n.el._on = false; }
+    if (n.lead) n.lead.style.opacity = '0';
+    n.lr = null;
+  }
+  function setLabel(n, r, dot) {
+    const el = n.el;
+    if (n.dot !== dot) { n.dot = dot; el.classList.toggle('sm-dot', dot); }
+    const x = Math.round(r.x), y = Math.round(r.y);
+    el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    if (el._on !== true) { el.style.opacity = '1'; el.style.pointerEvents = ''; el._on = true; }
+    n.lr = { x, y, w: r.w, h: r.h, own: n };
+    placed.push(n.lr);
+  }
+  function measureLabel(n) {
+    const el = n.el, wasDot = n.dot;
+    if (wasDot) el.classList.remove('sm-dot');
+    el._w = el.offsetWidth; el._h = el.offsetHeight;
+    if (wasDot) el.classList.add('sm-dot');
+  }
+  const tryR = { x: 0, y: 0, w: 0, h: 0 };
+  function placeDot(n, ax, ay) {
+    // ax, ay: preferred centre; a small spiral around it. A dot may sit on its own component, never on anything else.
+    for (let i = 0; i < 49; i++) {
+      const ring = Math.floor((i + 7) / 8), a = i * 0.785 + ring * 0.39;
+      tryR.x = ax - DOT / 2 + (i ? Math.cos(a) * ring * 18 : 0); tryR.y = ay - DOT / 2 + (i ? Math.sin(a) * ring * 18 : 0); tryR.w = DOT; tryR.h = DOT;
+      if (!blocked(tryR, n)) { setLabel(n, tryR, true); return true; }
+    }
+    hideLabel(n);
+    return false;
+  }
+  function updateLabels() {
+    const remeasure = uiAge++ > 90;
+    const moving = performance.now() < uiUntil;
+    if (remeasure || moving || uiPending) { measureUi(); uiPending = moving; }
+    if (remeasure) uiAge = 0;
+    placed.length = 0;
+    for (const id in systems) {
+      const s = systems[id];
+      if (s === shown && s.vis > 0.55) continue;
+      s.nodeList.forEach(hideLabel);
+    }
+    if (!shown || shown.vis <= 0.55) return;
+    for (const r of uiRects) placed.push(r);
+    const nodes = shown.nodeList.filter((n) => n.type !== 'zone');
+    for (const n of nodes) {
+      bodyRect(n);
+      if (!n.behind) placed.push({ x: n.bx, y: n.by, w: n.bw, h: n.bh, own: n });
+    }
+    const hopA = player.hop && !sim.on ? shown.nodes[player.hop.a] : null, hopB = player.hop && !sim.on ? shown.nodes[player.hop.b] : null;
+    const rank = (n) => (n === selected ? 0 : n === hopB ? 1 : n === hopA ? 2 : n.inFlow ? 3 : 4);
+    const order = nodes.slice().sort((a, b) => rank(a) - rank(b) || a.order - b.order);
+    const phone = isPhone();
+    for (const n of order) {
+      const el = n.el;
+      if (remeasure || !el._w) measureLabel(n);
+      if (n.behind || !el._w) { hideLabel(n); continue; }
+      let found = -1;
+      {
+        // on a phone, components outside the current flow keep their name only when it fits right beside them
+        const w = el._w, h = el._h, tries = phone && rank(n) === 4 ? 24 : RINGS * 12;
+        if (n.cand >= 0 && n.cand < tries && !blocked(candidate(n, n.cand, w, h, tryR), null)) found = n.cand;
+        else for (let i = 0; i < tries; i++) if (!blocked(candidate(n, i, w, h, tryR), null)) { found = i; break; }
+      }
+      if (found < 0) {
+        n.cand = -1;
+        n.lead.style.opacity = '0';
+        placeDot(n, n.bx + n.bw / 2, n.by + n.bh / 2);
+        continue;
+      }
+      n.cand = found;
+      candidate(n, found, el._w, el._h, tryR);
+      setLabel(n, tryR, false);
+      if (found >= 12) {
+        // leader: from the nearest point of the label to the component
+        const r = n.lr, cx = n.bx + n.bw / 2, cy = n.by + n.bh / 2;
+        const lx = clamp(cx, r.x, r.x + r.w), ly = clamp(cy, r.y, r.y + r.h);
+        n.lead.setAttribute('x1', lx); n.lead.setAttribute('y1', ly);
+        n.lead.setAttribute('x2', clamp(lx, n.bx + n.bw * 0.3, n.bx + n.bw * 0.7)); n.lead.setAttribute('y2', clamp(ly, n.by + n.bh * 0.25, n.by + n.bh * 0.75));
+        n.lead.style.opacity = '0.75';
+      } else n.lead.style.opacity = '0';
+    }
+    // platform outlines: the label sits on the outline, wherever a stretch of it is free
+    for (const n of shown.nodeList) {
+      if (n.type !== 'zone') continue;
+      const el = n.el;
+      if (remeasure || !el._w) measureLabel(n);
+      const [x0, z0, x1, z1] = n.rect, w = el._w, h = el._h;
+      let done = false;
+      if (!phone && w) {
+        for (const f of [0.03, 0.97, 0.5, 0.25, 0.75, 0.14, 0.86, 0.38, 0.62]) {
+          for (const side of [[z1, 4], [z0, -h - 4], [z1, -h - 4], [z0, 4]]) {
+            project(wp.set(x0 + (x1 - x0) * f, 0, side[0]), scr);
+            tryR.x = scr.x - w * f; tryR.y = scr.y + side[1]; tryR.w = w; tryR.h = h;
+            if (scr.z > 1 || blocked(tryR, null)) continue;
+            setLabel(n, tryR, false); done = true;
+            break;
+          }
+          if (done) break;
+        }
+      }
+      n.lead.style.opacity = '0';
+      if (done) continue;
+      // no free stretch of outline: search outwards from the outline's near corner and draw a leader to it
+      project(wp.set(x0, 0, z1), scr);
+      if (scr.z > 1) { hideLabel(n); continue; }
+      n.bx = scr.x - 2; n.by = scr.y - 2; n.bw = 4; n.bh = 4;
+      let found = -1;
+      if (!phone && w) for (let i = 0; i < RINGS * 12; i++) if (!blocked(candidate(n, i, w, h, tryR), null)) { found = i; break; }
+      if (found < 0) { placeDot(n, scr.x + 14, scr.y - 14); continue; }
+      setLabel(n, tryR, false);
+      n.lead.setAttribute('x1', clamp(scr.x, tryR.x, tryR.x + w)); n.lead.setAttribute('y1', clamp(scr.y, tryR.y, tryR.y + h));
+      n.lead.setAttribute('x2', scr.x); n.lead.setAttribute('y2', scr.y);
+      n.lead.style.opacity = '0.6';
+    }
+  }
+  // for the layout test: what is on screen right now
+  function debugLayout() {
+    if (!shown) return null;
+    return {
+      labels: shown.nodeList.map((n) => ({ id: n.id, zone: n.type === 'zone', dot: !!n.dot, hidden: !n.lr, rect: n.lr ? { x: n.lr.x, y: n.lr.y, w: n.lr.w, h: n.lr.h } : null })),
+      bodies: shown.nodeList.filter((n) => n.type !== 'zone' && !n.behind).map((n) => ({ id: n.id, rect: { x: n.bx, y: n.by, w: n.bw, h: n.bh } })),
+      ui: uiRects.map((r) => ({ x: r.x, y: r.y, w: r.w, h: r.h })), vis: shown.vis, settled: Math.abs(cam.d - goal.zoom * fitDistance(cam.az, cam.el, cam.inset)) < 0.05
+    };
+  }
+
+  // ----- per-frame update -----
+  function update(dt) {
+    clock += dt;
+    if (shown !== active) {
+      shown.vis -= dt / 0.38;
+      if (shown.vis <= 0) { shown.vis = 0; shown.group.visible = false; shown = active; shown.group.visible = true; }
+    } else if (shown.vis < 1) {
+      shown.vis = Math.min(1, shown.vis + dt / 1.0);
+    }
+    const s = shown, n = s.nodeList.length;
+    s.nodeList.forEach((node, i) => {
+      const k = easeOut(s.vis * 1.9 - (i / n) * 0.9);
+      if (node.type === 'zone') {
+        node.zoneMats[0].opacity = node.zoneK[0] * k;
+        node.zoneMats[1].opacity = node.zoneK[1] * k;
+        return;
+      }
+      node.group.scale.setScalar(Math.max(0.0001, k) * NS);
+      node.group.position.y = (1 - k) * -0.7;
+      node.color.lerp(node.goal, 1 - Math.exp(-dt * 7));
+      node.pulse = Math.max(0, node.pulse - dt * 2.0);
+      const boost = 1 + node.pulse * 0.9 + (node === selected ? 0.35 : 0) + (node === hovered ? 0.25 : 0);
+      for (const t of node.tints) {
+        if (t.prop === 'emissive') { t.m.emissive.copy(node.color); t.m.emissiveIntensity = t.k * boost * (node.offline ? 0.75 : 1); }
+        else if (t.k) t.m.color.copy(node.color).multiplyScalar(t.k);
+        else t.m.color.copy(node.color);
+      }
+      if (node.yaw) { node.yaw.rotation.y = cam.az * 0.85; node.tilt.rotation.x = -(0.02 + cam.el * 0.42); }
+      if (node.disc) { node.closed += (node.closedGoal - node.closed) * (1 - Math.exp(-dt * 8)); node.disc.opacity = node.closed * 0.55; }
+      node.itemMeshes.forEach((it, j) => {
+        const want = j < node.items ? 1 : 0;
+        it.userData.s += (want - it.userData.s) * (RM ? 1 : 1 - Math.exp(-dt * 12));
+        it.visible = it.userData.s > 0.02;
+        it.scale.setScalar(Math.max(0.001, it.userData.s));
+      });
+    });
+    const edgeVis = clamp((s.vis - 0.45) * 2.2, 0, 1);
+    const ready = s === active && s.vis >= 1;
+    s.edgeList.forEach((e) => {
+      const isHop = ready && !sim.on && player.edge === e && player.i >= 0;
+      e.hi += ((isHop ? 1 : 0) - e.hi) * (1 - Math.exp(-dt * 8));
+      e.color.lerp(e.goal, 1 - Math.exp(-dt * 7));
+      e.op += (e.opGoal - e.op) * (1 - Math.exp(-dt * 7));
+      e.mat.color.copy(e.color).multiplyScalar(1 + e.hi * 1.3);
+      e.mat.opacity = Math.min(1, e.op + e.hi * 0.4) * edgeVis;
+    });
+
+    // moving things: the single walk-through packet, or the event stream of the live simulation
+    let count = 0;
+    const put = (edge, t, dirSign, col, size) => {
+      for (let j = 0; j < 4 && count < MAXP; j++) {
+        const tt = t - dirSign * j * 0.19 / edge.len;
+        if (tt < 0 || tt > 1) break;
+        edgePoint(edge, tt, tmpV);
+        const sc = size * (1 - j * 0.24);
+        tmpM.makeScale(sc, sc, sc).setPosition(tmpV);
+        packetMesh.setMatrixAt(count, tmpM);
+        packetMesh.setColorAt(count, tmpC.copy(col).multiplyScalar(2.7 - j * 0.7));
+        count++;
+      }
+    };
+    if (ready) {
+      if (sim.on) {
+        if (!RM) simTick(dt);
+        for (const p of s.packets) put(p.e, p.t, p.dir, p.col, p.size);
+      } else {
+        updateWalk(dt);
+        if (player.i >= 0 && player.edge) {
+          const t = player.rev ? 1 - player.t : player.t;
+          const col = player.hop.fail ? RED : player.color;
+          if (player.moving) put(player.edge, t, player.rev ? -1 : 1, col, 1.15);
+          else {
+            edgePoint(player.edge, t, tmpV);
+            const sc = 1.15;
+            tmpM.makeScale(sc, sc, sc).setPosition(tmpV);
+            packetMesh.setMatrixAt(0, tmpM);
+            packetMesh.setColorAt(0, tmpC.copy(col).multiplyScalar(2.7));
+            count = 1;
+          }
+        }
+      }
+    }
+    packetMesh.count = count;
+    packetMesh.instanceMatrix.needsUpdate = true;
+    if (packetMesh.instanceColor) packetMesh.instanceColor.needsUpdate = true;
+
+    // rings
+    const kR = 1 - Math.exp(-dt * 8);
+    const selOn = selected && selected.type !== 'zone';
+    selRing.material.opacity += ((selOn ? 0.85 : 0) - selRing.material.opacity) * kR;
+    if (selOn) {
+      selRing.position.x = selected.pos.x; selRing.position.z = selected.pos.z;
+      selRing.scale.setScalar(selected.type === 'queue' ? selected.len / 2.5 : 1);
+      selRing.material.color.copy(selected.color);
+    }
+    const dest = ready && !sim.on && player.i >= 0 ? s.nodes[player.hop.b] : null;
+    actRing.material.opacity += ((dest ? (player.moving ? 0.35 : 0.8) : 0) - actRing.material.opacity) * kR;
+    if (dest) {
+      actRing.position.x = dest.pos.x; actRing.position.z = dest.pos.z;
+      actRing.scale.setScalar(dest.type === 'queue' ? dest.len / 2.5 : 1);
+      actRing.material.color.copy(player.hop.fail ? RED : player.color);
+    }
+
+    // camera
+    const ins = insets();
+    const kI = RM ? 1 : 1 - Math.exp(-dt * 5);
+    cam.inset.l += (ins.l - cam.inset.l) * kI; cam.inset.r += (ins.r - cam.inset.r) * kI;
+    cam.inset.t += (ins.t - cam.inset.t) * kI; cam.inset.b += (ins.b - cam.inset.b) * kI;
+    const k = RM ? 1 : 1 - Math.exp(-dt * 3.2);
+    cam.az += (goal.az - cam.az) * k;
+    cam.el += (goal.el - cam.el) * k;
+    cam.zoom += (goal.zoom - cam.zoom) * k;
+    cam.target.lerp(goal.target, k);
+    const fit = fitDistance(cam.az, cam.el, cam.inset);
+    cam.d += (fit * cam.zoom - cam.d) * (RM ? 1 : 1 - Math.exp(-dt * 6));
+    vDir.set(Math.sin(cam.az) * Math.cos(cam.el), Math.sin(cam.el), Math.cos(cam.az) * Math.cos(cam.el));
+    camera.position.copy(cam.target).addScaledVector(vDir, cam.d);
+    camera.lookAt(cam.target);
+    const W = window.innerWidth, H = window.innerHeight;
+    camera.setViewOffset(W, H, -(cam.inset.l - cam.inset.r) / 2, -(cam.inset.t - cam.inset.b) / 2, W, H);
+    camera.updateMatrixWorld();
+    floorMat.uniforms.uCenter.value.set(cam.target.x * 0.5 + s.center.x * 0.5, cam.target.z * 0.5 + s.center.z * 0.5);
+    updateLabels();
+  }
+
+  let last = 0, raf = 0, frames = 0, running = false;
+  function frame(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    update(dt);
+    composer.render();
+    frames++;
+  }
+  function resize() {
+    const W = window.innerWidth, H = window.innerHeight;
+    renderer.setSize(W, H, false);
+    composer.setSize(W, H);
+    bloom.resolution.set(W / 2, H / 2);
+    camera.aspect = W / H;
+    uiAge = 999;
+    // label wording follows the width: shorter names on narrow screens
+    for (const id in systems) systems[id].nodeList.forEach((n) => { const t = nodeLabel(n.def); if (n.txt.textContent !== t) { n.txt.textContent = t; n.el._w = 0; } });
+  }
+
+  return {
+    show(id, fresh) {
+      const s = getSys(id);
+      if (active && active !== s) {
+        active.packets.length = 0;
+        active.nodeList.forEach((n) => { if (n.type !== 'zone') { setOffline(n, false); n.closedGoal = 0; n.items = 0; n.el.classList.remove('sm-act', 'sm-sel'); } });
+      }
+      active = s; selected = null; hovered = null;
+      player.flow = null; player.i = -1; player.edge = null; sim.on = false;
+      homeView();
+      if (RM || !shown || fresh) {
+        if (shown && shown !== s) { shown.group.visible = false; shown.vis = 0; }
+        shown = s; s.group.visible = true; s.vis = RM ? 1 : 0;
+        cam.target.copy(goal.target);
+        cam.inset = insets();
+        if (RM) { cam.az = goal.az; cam.el = goal.el; cam.zoom = 1; }
+        else { cam.az = goal.az; cam.el = goal.el; cam.zoom = 1; } // no camera sweep: on open only the named flow moves
+        cam.d = fitDistance(cam.az, cam.el, cam.inset) * cam.zoom;
+      }
+      resize();
+    },
+    setFlow: setFlowEngine,
+    walk,
+    focusNode(id) {
+      if (!active) return;
+      active.nodeList.forEach((o) => o.el.classList.toggle('sm-sel', o.id === id));
+      selected = id ? active.nodes[id] : null;
+      // the camera keeps the whole system framed in the free rectangle; opening the panel only changes that rectangle
+      goal.target.copy(active.center);
+      if (goal.zoom < 1) goal.zoom = 1;
+    },
+    setAccent(css) {
+      try { tmpC.set(css); } catch (e) { return; }
+      floorMat.uniforms.uSpot.value.copy(tmpC).multiplyScalar(0.05).add(new THREE.Color('#191950'));
+    },
+    uiChanged() { uiUntil = performance.now() + 700; },
+    resize,
+    start() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop() { running = false; cancelAnimationFrame(raf); },
+    stats: () => ({ frames, running }),
+    debugLayout
+  };
+}
+</script>
+<!-- =================== end EMBED BLOCK 3 =================== -->
+</body>
+</html>
