@@ -26,6 +26,17 @@ Working notes for replacing the homepage with the 3D "career flight". Written De
 - Release build was made by hand (`sync-profile`, `prerender-profile`, `vite build`) because the full `prebuild` needs API keys and `ai/` dependencies not available in the build session.
 - Still open: content of the homepage is not generated from `resume.json` (monthly refresh does not touch it; counts 850+/42 are static); AI chat is not on the homepage; fonts come from Google Fonts; real-GPU, real-phone and touch checks; world WebGPU path and phone start untested in automation; asset pruning (~184 MB) not done; `scripts/generateCareerTextures.js` and `sources/LoadingScreen.js` are dead code; profile page overflows 27 px on a 390 px phone (AI section, pre-existing).
 
+## Round 2 (released 27 Dec 2026; details in `IMPROVEMENT-PLAN.md`)
+
+- Homepage data regions are generated from `resume.json` (`npm run generate-home`, in `prebuild` and the monthly refresh); a drift test guards role company/title/dates.
+- Fonts are self-hosted (`static/fonts/home/`); the homepage loads nothing from third parties.
+- Layout: phone career strip is a grid, portrait tablets stack strands over text, stop text hands over at the midpoint without overlap.
+- "What I built" captions were reworded to résumé wording; the inferred Picari step is gone.
+- New share image; résumé page titles use the slash title; one `Person` `@id` on all three pages; sitemap dates change only when a page changes; the monthly refresh runs tests and redeploys.
+- Résumé page no longer scrolls sideways on phones.
+- 3D world: `static/` cut from 216 MB to 36 MB, dead code removed (`src/`, `LoadingScreen.js`, career-texture script), Tweakpane only with `#debug`, short taps now start the world.
+- Supersedes the "Still open" items above that these cover. Still open: real-device checks, diagram confirmation by Naresh, Search Console tokens, AI chat keys, résumé PDF (a print of the résumé page was unusable), email on the homepage, GLB mesh pruning, sound preload.
+
 ## Content rules
 
 - Only facts from `resume.json` (or confirmed by Naresh). No invented numbers, users, latencies, star counts or team sizes. Simulations are labelled as simulations.

@@ -16,8 +16,8 @@
     },
     "site": {
         "seo": {
-            "title": "Naresh Sekar | Founding Engineer - AI-Native Product Engineering",
-            "description": "Naresh Sekar - Founding Engineer at Picari with 11+ years in software engineering. Builds products end to end - from design systems and recommendation engines to AWS infrastructure - with AI coding agents as his team. Former Engineering Manager at TestGorilla.",
+            "title": "Naresh Sekar | Founding Engineer / Engineering Manager",
+            "description": "Naresh Sekar - Founding Engineer / Engineering Manager at Picari, with 11+ years in software engineering. Builds products end to end - from design systems and recommendation engines to AWS infrastructure - with AI coding agents as his team. Previously at TestGorilla.",
             "keywords": "Founding Engineer, Full-Stack Engineer, AI-native product engineering, AI coding agents, AI-augmented development, Recommendation engine, MCP, OAuth 2.1, Design systems, AWS, Terraform, Infrastructure as code, Node.js, Engineering Manager, Engineering leadership",
             "author": "Naresh Sekar",
             "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -31,10 +31,10 @@
             "ogUrl": "https://nareshnavinash.github.io/profile.html",
             "imageWidth": "1200",
             "imageHeight": "630",
-            "imageAlt": "Naresh Sekar - Founding Engineer",
-            "schemaProfileName": "Naresh Sekar | Founding Engineer Portfolio",
-            "schemaJobTitle": "Founding Engineer",
-            "schemaPersonDescription": "Founding Engineer at Picari building products end to end with AI agents as his team; former Engineering Manager focused on AI adoption and engineering leadership.",
+            "imageAlt": "Naresh Sekar, Founding Engineer / Engineering Manager, beside career strands from 2015 to today",
+            "schemaProfileName": "Naresh Sekar | Founding Engineer / Engineering Manager",
+            "schemaJobTitle": "Founding Engineer / Engineering Manager",
+            "schemaPersonDescription": "Founding Engineer / Engineering Manager at Picari, building products end to end with AI agents as his team; previously Engineering Manager at TestGorilla.",
             "schemaKnowsAbout": [
                 "Full-Stack Product Engineering",
                 "AI-Augmented Development",

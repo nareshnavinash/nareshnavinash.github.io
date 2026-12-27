@@ -2061,3 +2061,9 @@ body.cmdk-open {
         transform: scale(1);
     }
 }
+
+@media (max-width: 420px) {
+    .search-btn__kbd {
+        display: none;
+    }
+}

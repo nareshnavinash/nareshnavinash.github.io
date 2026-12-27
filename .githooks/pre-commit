@@ -28,5 +28,5 @@ for dest in static docs; do
   [ -f static/data/ai-cache.json ] && cp static/data/ai-cache.json "$dest/data/ai-cache.json"
 done
 
-# Stage the updated docs/ and static/ folders
-git add docs/ static/
+# Stage the updated docs/ and static/ folders, plus sources the build rewrites
+git add docs/ static/ sources/index.html scripts/sitemap-hashes.json

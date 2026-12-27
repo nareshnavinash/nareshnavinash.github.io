@@ -30,6 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./favicons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Naresh Sekar">
 <link rel="manifest" href="./favicons/site.webmanifest">
+<!-- gen:jsonld -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -52,8 +53,8 @@
     "name": "Anna University"
    },
    "sameAs": [
-    "https://github.com/nareshnavinash",
     "https://www.linkedin.com/in/nareshnavinash/",
+    "https://github.com/nareshnavinash",
     "https://medium.com/@nareshnavinash",
     "https://x.com/navinashnaresh",
     "https://www.npmjs.com/~nareshnavinash",
@@ -77,11 +78,21 @@
  ]
 }
 </script>
+<!-- /gen:jsonld -->
 <script>document.documentElement.className = 'js';</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="./fonts/home/outfit-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/home/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* ---- fonts: self-hosted latin subsets (SIL OFL 1.1, licences in /fonts/home/) */
+@font-face{font-family:Outfit;font-style:normal;font-weight:200;font-display:swap;src:url(fonts/home/outfit-latin-200-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/home/outfit-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/home/outfit-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/home/inter-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/home/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/home/inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/home/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/home/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/home/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ink:#05070d;--ice:#e8f1ff;--mut:rgba(232,241,255,.66);--dim:rgba(232,241,255,.42);--hair:rgba(232,241,255,.14);--acc:#ff7744;--bar:56px;--slot:200px;--pad:clamp(28px,4.7vw,76px)}
 *{box-sizing:border-box}
 html{background:var(--ink);color:var(--ice);-webkit-text-size-adjust:100%}
@@ -375,6 +386,9 @@ html:not(.js) .bar{flex-wrap:wrap;height:auto;min-height:var(--bar);padding-top:
 html:not(.js) .rail{flex-wrap:wrap;margin-left:0}
 html.js.mid .col{width:50%}
 html.js.mid .chips li{font-size:9.5px;padding:4px 9px}
+html.js.tab .col{width:100%;top:calc(var(--bar) + var(--slot));padding:6px var(--pad) 30px;justify-content:safe center}
+html.js.tab #home .col{bottom:104px}
+html.js.tab .facts,html.js.tab .head,html.js.tab .capt{max-width:660px}
 html.js.narrow{--bar:44px;--pad:20px}
 html.js.narrow .brand span{display:none}
 html.js.narrow .bar .world{display:none}
@@ -407,14 +421,18 @@ html.js.narrow .stats li{padding:7px 0 8px}
 html.js.narrow .val{font-size:18px}
 html.js.narrow .val small{display:block;margin:2px 0 0;font-size:10px}
 html.js.narrow .lbl{font-size:11px}
-html.js.narrow #home .col{bottom:82px}
-html.js.narrow .tl{left:20px;right:20px;bottom:14px}
-html.js.narrow .tl ol{gap:2px;margin-top:6px}
-html.js.narrow .tl a{height:14px;padding:0;border-top-width:2px}
-html.js.narrow .tl li.now{min-width:14px}
-html.js.narrow .tl b,html.js.narrow .tl span{display:none}
-html.js.narrow .tl .seq{display:block;white-space:normal;margin-top:0;line-height:1.7;letter-spacing:.05em;text-transform:none;color:var(--mut)}
+html.js.narrow #home .col{bottom:106px}
+html.js.narrow.tight #home .col{bottom:84px}
+html.js.narrow .tl{left:20px;right:20px;bottom:12px}
+html.js.narrow .tl ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;margin-top:8px}
+html.js.narrow .tl li,html.js.narrow .tl li.now{flex:none;min-width:0}
+html.js.narrow .tl a{padding-top:5px}
+html.js.narrow .tl li.mg a{padding-top:4px}
+html.js.narrow .tl b{font-size:11.5px}
+html.js.narrow .tl ol span{font-size:8.5px;letter-spacing:.04em;margin-top:1px}
+html.js.narrow .tl .cap{letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.js.narrow.tight .tl .cap{display:none}
+html.js.narrow.tight .tl ol{margin-top:0}
 html.js.narrow .tile b{font-size:19px}
 html.js.narrow .tile{padding:10px 22px 11px 0}
 html.js.narrow .tiles{margin-top:12px;gap:0 14px}
@@ -459,8 +477,8 @@ html.js.narrow .d-h{font-size:27px}
     <div class="col">
       <p class="kicker mono"><i></i><span>Portfolio</span><span>2015 → today</span></p>
       <h1 class="name">Naresh Sekar</h1>
-      <p class="role">Founding Engineer <i>/</i> Engineering Manager</p>
-      <p class="tagline">I build products end to end, with AI agents as my team.</p>
+      <p class="role"><!-- gen:home-role -->Founding Engineer <i>/</i> Engineering Manager<!-- /gen:home-role --></p>
+      <p class="tagline"><!-- gen:home-tagline -->I build products end to end, with AI agents as my team.<!-- /gen:home-tagline --></p>
       <ul class="chips strengths" aria-label="Strengths">
         <li>End-to-End Product Engineering</li>
         <li>AI Agents as a Team</li>
@@ -469,8 +487,8 @@ html.js.narrow .d-h{font-size:27px}
       <ul class="stats" aria-label="Key numbers">
         <li><b class="val" data-since="2015-06-30T00:00:00Z">11+ years</b><span class="lbl">in software engineering, since June 30, 2015</span></li>
         <li><b class="val" data-since="2023-08-01T00:00:00Z">3+ years</b><span class="lbl">leading human + AI teams since Aug 1, 2023</span></li>
-        <li><b class="val">850+</b><span class="lbl">posts written on Medium</span></li>
-        <li><b class="val">42</b><span class="lbl">repos on GitHub</span></li>
+        <li><b class="val"><!-- gen:stat-posts -->850+<!-- /gen:stat-posts --></b><span class="lbl">posts written on Medium</span></li>
+        <li><b class="val"><!-- gen:stat-repos -->42<!-- /gen:stat-repos --></b><span class="lbl">repos on GitHub</span></li>
       </ul>
       <div class="acts">
         <a class="btn" href="#stop-2026">Scroll the journey <svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h17M12.5 .8 17 5l-4.5 4.2"/></svg></a>
@@ -484,6 +502,7 @@ html.js.narrow .d-h{font-size:27px}
     </div>
     <nav class="tl" aria-label="Career timeline, 2015 to today">
       <p class="mono cap" style="margin:0">Career at a glance <span class="accent">/</span> 2015 → today <span class="accent">/</span> management years marked</p>
+      <!-- gen:timeline -->
       <ol>
         <li style="--m:24"><a href="#stop-2015" aria-label="Cognizant, Programmer Analyst, 2015 to 17"><b>Cognizant</b><span>2015–17</span></a></li>
         <li style="--m:19"><a href="#stop-2017" aria-label="Freshworks, Software Engineer, 2017 to 19"><b>Freshworks</b><span>2017–19</span></a></li>
@@ -495,15 +514,16 @@ html.js.narrow .d-h{font-size:27px}
         <li class="mg now" style="--m:5"><a href="#stop-2026" aria-label="Picari, Founding Engineer / Engineering Manager, leading teams, 2026 to now"><b>Picari</b><span>2026–now</span></a></li>
       </ol>
       <p class="mono seq">Cognizant → Freshworks → WeInvest → Vue.ai → Hopin → TestGorilla → <span class="accent">Picari</span></p>
+      <!-- /gen:timeline -->
     </nav>
   </section>
 
   <article class="scene stop" id="stop-2026" data-role="picari" style="--acc:#ff7744">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 01 / 08</span><span><time datetime="2026-08">Aug 2026</time> – present · Remote</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2026-kicker --><span>Stop 01 / 08</span><span><time datetime="2026-08">Aug 2026</time> – present · Remote</span><!-- /gen:stop-2026-kicker --></p>
       <p class="year" aria-hidden="true">2026</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://picari.ai" target="_blank" rel="noopener">Picari</a><span class="title">Founding Engineer / Engineering Manager</span></h2>
+      <h2 class="who"><!-- gen:stop-2026-who --><a class="co" href="https://picari.ai" target="_blank" rel="noopener">Picari</a><span class="title">Founding Engineer / Engineering Manager</span><!-- /gen:stop-2026-who --></h2>
       <p class="head">Three core services, from scratch</p>
       <p class="capt">founding and sole engineer, with AI agents as the team</p>
       <ul class="facts">
@@ -535,10 +555,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2023" data-role="tg-em" style="--acc:#3ecf9e">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 02 / 08</span><span><time datetime="2023-08">Aug 2023</time> – <time datetime="2026-08">Aug 2026</time> · Remote</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2023-kicker --><span>Stop 02 / 08</span><span><time datetime="2023-08">Aug 2023</time> – <time datetime="2026-08">Aug 2026</time> · Remote</span><!-- /gen:stop-2023-kicker --></p>
       <p class="year" aria-hidden="true">2023</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a><span class="title">Engineering Manager</span></h2>
+      <h2 class="who"><!-- gen:stop-2023-who --><a class="co" href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a><span class="title">Engineering Manager</span><!-- /gen:stop-2023-who --></h2>
       <p class="head">~3 days</p>
       <p class="capt">complex-epic cycle time, with Claude Code sub-agents</p>
       <ul class="facts">
@@ -572,10 +592,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2022" data-role="tg-lead" style="--acc:#f2b25c">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 03 / 08</span><span><time datetime="2022-04">Apr 2022</time> – <time datetime="2023-08">Aug 2023</time> · Remote</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2022-kicker --><span>Stop 03 / 08</span><span><time datetime="2022-04">Apr 2022</time> – <time datetime="2023-08">Aug 2023</time> · Remote</span><!-- /gen:stop-2022-kicker --></p>
       <p class="year" aria-hidden="true">2022</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a><span class="title">Lead Software Development Engineer</span></h2>
+      <h2 class="who"><!-- gen:stop-2022-who --><a class="co" href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a><span class="title">Lead Software Development Engineer</span><!-- /gen:stop-2022-who --></h2>
       <p class="head">Bi-weekly → 5× a day</p>
       <p class="capt">releases, after rebuilding CI/CD</p>
       <ul class="facts">
@@ -602,10 +622,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2021" data-role="hopin" style="--acc:#6ea8ff">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 04 / 08</span><span><time datetime="2021-02">Feb 2021</time> – <time datetime="2022-03">Mar 2022</time> · Remote</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2021-kicker --><span>Stop 04 / 08</span><span><time datetime="2021-02">Feb 2021</time> – <time datetime="2022-03">Mar 2022</time> · Remote</span><!-- /gen:stop-2021-kicker --></p>
       <p class="year" aria-hidden="true">2021</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://hopin.com" target="_blank" rel="noopener">Hopin</a><span class="title">Senior Software Development Engineer</span></h2>
+      <h2 class="who"><!-- gen:stop-2021-who --><a class="co" href="https://hopin.com" target="_blank" rel="noopener">Hopin</a><span class="title">Senior Software Development Engineer</span><!-- /gen:stop-2021-who --></h2>
       <p class="head">45 → ~15 min</p>
       <p class="capt">release pipeline, enabling ~20 releases a day</p>
       <ul class="facts">
@@ -633,10 +653,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2020" data-role="vueai" style="--acc:#b79bff">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 05 / 08</span><span><time datetime="2020-03">Mar 2020</time> – <time datetime="2021-02">Feb 2021</time> · Chennai</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2020-kicker --><span>Stop 05 / 08</span><span><time datetime="2020-03">Mar 2020</time> – <time datetime="2021-02">Feb 2021</time> · Chennai</span><!-- /gen:stop-2020-kicker --></p>
       <p class="year" aria-hidden="true">2020</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://vue.ai" target="_blank" rel="noopener">Vue.ai</a><span class="title">Software Development Engineer</span></h2>
+      <h2 class="who"><!-- gen:stop-2020-who --><a class="co" href="https://vue.ai" target="_blank" rel="noopener">Vue.ai</a><span class="title">Software Development Engineer</span><!-- /gen:stop-2020-who --></h2>
       <p class="head">Auto-tagged on upload</p>
       <p class="capt">category · colour · pattern · sleeve</p>
       <ul class="facts">
@@ -662,10 +682,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2019" data-role="weinvest" style="--acc:#e6c65a">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 06 / 08</span><span><time datetime="2019-01">Jan 2019</time> – <time datetime="2020-02">Feb 2020</time> · Chennai</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2019-kicker --><span>Stop 06 / 08</span><span><time datetime="2019-01">Jan 2019</time> – <time datetime="2020-02">Feb 2020</time> · Chennai</span><!-- /gen:stop-2019-kicker --></p>
       <p class="year" aria-hidden="true">2019</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://weinvest.net" target="_blank" rel="noopener">WeInvest</a><span class="title">Software Development Engineer</span></h2>
+      <h2 class="who"><!-- gen:stop-2019-who --><a class="co" href="https://weinvest.net" target="_blank" rel="noopener">WeInvest</a><span class="title">Software Development Engineer</span><!-- /gen:stop-2019-who --></h2>
       <p class="head">Daily syncs</p>
       <p class="capt">mutual fund (NAV) and Singapore stock market feeds</p>
       <ul class="facts">
@@ -692,10 +712,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2017" data-role="freshworks" style="--acc:#58d6b0">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 07 / 08</span><span><time datetime="2017-06">Jun 2017</time> – <time datetime="2019-01">Jan 2019</time> · Chennai</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2017-kicker --><span>Stop 07 / 08</span><span><time datetime="2017-06">Jun 2017</time> – <time datetime="2019-01">Jan 2019</time> · Chennai</span><!-- /gen:stop-2017-kicker --></p>
       <p class="year" aria-hidden="true">2017</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://www.freshworks.com" target="_blank" rel="noopener">Freshworks</a><span class="title">Software Engineer</span></h2>
+      <h2 class="who"><!-- gen:stop-2017-who --><a class="co" href="https://www.freshworks.com" target="_blank" rel="noopener">Freshworks</a><span class="title">Software Engineer</span><!-- /gen:stop-2017-who --></h2>
       <p class="head">Every call becomes a ticket</p>
       <p class="capt">Freshcaller, beta to GA</p>
       <ul class="facts">
@@ -722,10 +742,10 @@ html.js.narrow .d-h{font-size:27px}
 
   <article class="scene stop" id="stop-2015" data-role="cognizant" style="--acc:#7fb4ff">
     <div class="col">
-      <p class="kicker mono"><i></i><span>Stop 08 / 08</span><span><time datetime="2015-06">Jun 2015</time> – <time datetime="2017-06">Jun 2017</time> · Chennai</span></p>
+      <p class="kicker mono"><i></i><!-- gen:stop-2015-kicker --><span>Stop 08 / 08</span><span><time datetime="2015-06">Jun 2015</time> – <time datetime="2017-06">Jun 2017</time> · Chennai</span><!-- /gen:stop-2015-kicker --></p>
       <p class="year" aria-hidden="true">2015</p>
       <div class="rule"></div>
-      <h2 class="who"><a class="co" href="https://www.cognizant.com" target="_blank" rel="noopener">Cognizant</a><span class="title">Programmer Analyst</span></h2>
+      <h2 class="who"><!-- gen:stop-2015-who --><a class="co" href="https://www.cognizant.com" target="_blank" rel="noopener">Cognizant</a><span class="title">Programmer Analyst</span><!-- /gen:stop-2015-who --></h2>
       <p class="head">Mainframe → Java web app</p>
       <p class="capt">Chubb Insurance claims and billing</p>
       <ul class="facts">
@@ -756,9 +776,9 @@ html.js.narrow .d-h{font-size:27px}
       <h2 class="name" style="font-size:clamp(40px,min(5.4vw,11vh),84px)">Beyond the day job</h2>
       <p class="edu"><b>2011–2015</b> · B.E. Electronics &amp; Communication, Anna University, Chennai</p>
       <ul class="tiles">
-        <li><a class="tile" href="#sheet-writing"><b>Writing</b><span>1 book · 850+ posts</span></a></li>
-        <li><a class="tile" href="#sheet-open-source"><b>Open source</b><span>12 repos · 3 registries</span></a></li>
-        <li><a class="tile" href="#sheet-certifications"><b>Certifications</b><span>11 certifications</span></a></li>
+        <li><a class="tile" href="#sheet-writing"><b>Writing</b><span><!-- gen:tile-writing -->1 book · 850+ posts<!-- /gen:tile-writing --></span></a></li>
+        <li><a class="tile" href="#sheet-open-source"><b>Open source</b><span><!-- gen:tile-oss -->12 repos · 3 registries<!-- /gen:tile-oss --></span></a></li>
+        <li><a class="tile" href="#sheet-certifications"><b>Certifications</b><span><!-- gen:tile-certs -->11 certifications<!-- /gen:tile-certs --></span></a></li>
         <li><a class="tile" href="#sheet-hello"><b>Say hello</b><span>LinkedIn + 7 more links</span></a></li>
         <li class="wide"><a class="tile play" href="/world.html"><b>Play the 3D world</b><span>A drivable version of this portfolio. Built on Bruno Simon’s folio-2025.</span></a></li>
       </ul>
@@ -806,7 +826,7 @@ html.js.narrow .d-h{font-size:27px}
     <h2 id="sheet-writing-h">Writing</h2>
     <button type="button" class="sheet-close" aria-label="Close Writing">Close ✕</button>
   </div>
-  <div class="sheet-body">
+  <div class="sheet-body"><!-- gen:sheet-writing -->
     <div class="card book">
       <h3>Management In Action</h3>
       <p class="when">by Naresh Sekar · Published on Amazon Kindle</p>
@@ -831,7 +851,7 @@ html.js.narrow .d-h{font-size:27px}
       <li><a href="https://medium.com/@nareshnavinash/project-landing-disneys-billion-dollar-wristband-94d95de16887" target="_blank" rel="noopener">Project Landing: Disney’s Billion-Dollar Wristband</a></li>
       <li><a href="https://medium.com/@nareshnavinash/taming-the-ai-tongue-f7e92333e306" target="_blank" rel="noopener">Taming the AI Tongue</a></li>
     </ul>
-  </div>
+  <!-- /gen:sheet-writing --></div>
 </section>
 
 <section class="sheet" id="sheet-open-source" aria-labelledby="sheet-open-source-h" style="--c:#00b880">
@@ -839,21 +859,21 @@ html.js.narrow .d-h{font-size:27px}
     <h2 id="sheet-open-source-h">Open source</h2>
     <button type="button" class="sheet-close" aria-label="Close Open source">Close ✕</button>
   </div>
-  <div class="sheet-body">
+  <div class="sheet-body"><!-- gen:sheet-oss -->
     <p class="sheet-lede">42 public repositories on GitHub; packages published on npm, PyPI and RubyGems.</p>
     <ul class="repos">
       <li><h3><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener">PyRest-Python</a></h3><i>Python</i><p>REST API automation framework with snap mode, includes comparing image files</p><p class="more"><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener" aria-label="PyRest-Python on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/PyRest-Python/" target="_blank" rel="noopener" aria-label="PyRest-Python project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener">newman-run</a></h3><i>JavaScript</i><p>Run multiple postman collections along with predefined configs using a single feed file.</p><p class="more"><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener" aria-label="newman-run on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/newman-run/" target="_blank" rel="noopener" aria-label="newman-run project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener">GhostEdit</a></h3><i>TypeScript</i><p>Free, open-source AI grammar checker. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener" aria-label="GhostEdit on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit/" target="_blank" rel="noopener" aria-label="GhostEdit project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener">Cypress-PageObjectModel</a></h3><i>JavaScript</i><p>Page Object Model framework using Cypress</p><p class="more"><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener" aria-label="Cypress-PageObjectModel on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/Cypress-PageObjectModel/" target="_blank" rel="noopener" aria-label="Cypress-PageObjectModel project page">Project page ↗</a></p></li>
-      <li><h3><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener">bonsai</a></h3><i>Go</i><p>CLI for running prism-ml&#x27;s 1-bit Bonsai models locally.</p><p class="more"><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener" aria-label="bonsai on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/bonsai/" target="_blank" rel="noopener" aria-label="bonsai project page">Project page ↗</a></p></li>
+      <li><h3><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener">bonsai</a></h3><i>Go</i><p>CLI for running prism-ml’s 1-bit Bonsai models locally.</p><p class="more"><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener" aria-label="bonsai on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/bonsai/" target="_blank" rel="noopener" aria-label="bonsai project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener">GhostEdit-mac-app</a></h3><i>Swift</i><p>Free, open-source AI grammar checker for macOS. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener" aria-label="GhostEdit-mac-app on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit-mac-app/" target="_blank" rel="noopener" aria-label="GhostEdit-mac-app project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener">tneb-solar</a></h3><i>TypeScript</i><p>TNEB Solar — Net metering bill tracker for Tamil Nadu rooftop solar consumers.</p><p class="more"><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener" aria-label="tneb-solar on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/tneb-solar/" target="_blank" rel="noopener" aria-label="tneb-solar project page">Project page ↗</a></p></li>
-      <li><h3><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener">chirp</a></h3><i>Dart</i><p>Chirp - Free, cross-platform digital wellness app with smart break reminders, Pomodoro timer, blink &amp; posture nudges.</p><p class="more"><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener" aria-label="chirp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/chirp/" target="_blank" rel="noopener" aria-label="chirp project page">Project page ↗</a></p></li>
-      <li><h3><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener">dobbe-mcp</a></h3><i>TypeScript</i><p>AI-powered MCP server + Claude Code skills - scan vulnerabilities, fix dependencies, review PRs, generate tests.</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener" aria-label="dobbe-mcp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe-mcp/" target="_blank" rel="noopener" aria-label="dobbe-mcp project page">Project page ↗</a></p></li>
+      <li><h3><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener">chirp</a></h3><i>Dart</i><p>Chirp – Free, cross-platform digital wellness app with smart break reminders, Pomodoro timer, blink &amp; posture nudges.</p><p class="more"><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener" aria-label="chirp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/chirp/" target="_blank" rel="noopener" aria-label="chirp project page">Project page ↗</a></p></li>
+      <li><h3><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener">dobbe-mcp</a></h3><i>TypeScript</i><p>AI-powered MCP server + Claude Code skills – scan vulnerabilities, fix dependencies, review PRs, generate tests.</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener" aria-label="dobbe-mcp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe-mcp/" target="_blank" rel="noopener" aria-label="dobbe-mcp project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener">dobbe</a></h3><i>Python</i><p>CLI that runs Claude Code agents to autonomously scan, fix, and verify vulnerable dependencies</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener" aria-label="dobbe on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe/" target="_blank" rel="noopener" aria-label="dobbe project page">Project page ↗</a></p></li>
       <li><h3><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener">aDictive</a></h3><i>TypeScript</i><p>Free, open-source alternative to Wispr Flow, local-first voice-to-text with whisper.cpp (offline) and optional Groq…</p><p class="more"><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener" aria-label="aDictive on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/aDictive/" target="_blank" rel="noopener" aria-label="aDictive project page">Project page ↗</a></p></li>
-      <li><h3><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener">shelldone</a></h3><i>Shell</i><p>shelldone - terminal notifications for long-running commands.</p><p class="more"><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener" aria-label="shelldone on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/shelldone/" target="_blank" rel="noopener" aria-label="shelldone project page">Project page ↗</a></p></li>
+      <li><h3><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener">shelldone</a></h3><i>Shell</i><p>shelldone – terminal notifications for long-running commands.</p><p class="more"><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener" aria-label="shelldone on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/shelldone/" target="_blank" rel="noopener" aria-label="shelldone project page">Project page ↗</a></p></li>
     </ul>
     <ul class="links small">
       <li><a href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub profile ↗</a></li>
@@ -861,7 +881,7 @@ html.js.narrow .d-h{font-size:27px}
       <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI packages ↗</a></li>
       <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
     </ul>
-  </div>
+  <!-- /gen:sheet-oss --></div>
 </section>
 
 <section class="sheet" id="sheet-certifications" aria-labelledby="sheet-certifications-h" style="--c:#9a6cff">
@@ -869,7 +889,7 @@ html.js.narrow .d-h{font-size:27px}
     <h2 id="sheet-certifications-h">Certifications</h2>
     <button type="button" class="sheet-close" aria-label="Close Certifications">Close ✕</button>
   </div>
-  <div class="sheet-body">
+  <div class="sheet-body"><!-- gen:sheet-certs -->
     <ul class="certs">
       <li><b>AWS Certified Solutions Architect – Associate</b><span>Amazon Web Services (AWS)</span></li>
       <li><b>Strategic Business Analytics</b><span>ESSEC Business School</span></li>
@@ -887,7 +907,7 @@ html.js.narrow .d-h{font-size:27px}
     <ul class="certs">
       <li><b>Bachelor of Engineering – Electronics &amp; Communication</b><span>Anna University · 2011–2015 · Chennai, India</span></li>
     </ul>
-  </div>
+  <!-- /gen:sheet-certs --></div>
 </section>
 
 <section class="sheet" id="sheet-hello" aria-labelledby="sheet-hello-h" style="--c:#ff7744">
@@ -951,7 +971,7 @@ html.js.narrow .d-h{font-size:27px}
 'use strict';
 const DETAILS = {
  "picari": {
-  "kicker": "Picari / 2026 / Founding Engineer · Engineering Manager",
+  "kicker": /* gen:kicker-2026 */"Picari / 2026 / Founding Engineer · Engineering Manager"/* /gen:kicker-2026 */,
   "headline": "Three core services, from scratch",
   "summary": "Founding and sole engineer, with AI agents as the team: I built the recommendation engine, the vendor and buyer backend and the internal admin platform.",
   "nodes": [
@@ -1009,35 +1029,30 @@ const DETAILS = {
   "base": "AWS · Terraform · single Node.js backend",
   "flows": [
    {
-    "name": "A recommendation",
+    "name": "From an AI assistant",
     "steps": [
      {
       "node": "assistant",
-      "caption": "A customer asks from their own AI assistant."
+      "caption": "Customers can use Picari from their own AI assistants."
      },
      {
       "node": "mcp",
-      "caption": "The request reaches Picari over MCP, authorised with OAuth 2.1.",
+      "caption": "That is the MCP integration I shipped, with OAuth 2.1.",
       "path": "request"
      },
      {
       "node": "backend",
-      "caption": "The vendor and buyer backend takes the request.",
+      "caption": "Also built from scratch: the backend for vendors and buyers.",
       "path": "request"
      },
      {
       "node": "reco",
-      "caption": "The recommendation engine answers. It is deterministic and explainable.",
+      "caption": "And the vendor recommendation engine, deterministic and explainable.",
       "path": "request"
      },
      {
       "node": "reco",
       "caption": "An evaluation harness measures recommendation quality."
-     },
-     {
-      "node": "assistant",
-      "caption": "The customer gets the answer in their own AI assistant.",
-      "path": "return"
      }
     ]
    },
@@ -1132,9 +1147,9 @@ const DETAILS = {
   }
  },
  "tg-em": {
-  "kicker": "TestGorilla / 2023 / Engineering Manager",
+  "kicker": /* gen:kicker-2023 */"TestGorilla / 2023 / Engineering Manager"/* /gen:kicker-2023 */,
   "headline": "~3 days complex-epic cycle time, with Claude Code sub-agents",
-  "summary": "My team owned payments, pricing and every third-party integration, and acted as the company platform team.",
+  "summary": "My team owned onboarding, payments and subscriptions, and worked as the company platform team: every third-party integration, plus pricing and login.",
   "nodes": [
    {
     "id": "product",
@@ -1154,7 +1169,7 @@ const DETAILS = {
    },
    {
     "id": "worker",
-    "label": "HubSpot sync worker",
+    "label": "HubSpot sync",
     "tag": "Sync",
     "glyph": "gear",
     "lane": "request",
@@ -1194,7 +1209,7 @@ const DETAILS = {
     "steps": [
      {
       "node": "product",
-      "caption": "The product emits an event for HubSpot."
+      "caption": "The product has an event to sync to HubSpot."
      },
      {
       "node": "sqs",
@@ -1203,7 +1218,7 @@ const DETAILS = {
      },
      {
       "node": "worker",
-      "caption": "The HubSpot sync worker takes it off the queue.",
+      "caption": "The HubSpot sync takes it off the queue.",
       "path": "request"
      },
      {
@@ -1223,7 +1238,7 @@ const DETAILS = {
      },
      {
       "node": "hubspot",
-      "caption": "This time the write succeeds. Nothing was dropped.",
+      "caption": "The replayed event reaches HubSpot. It was kept, not lost.",
       "path": "request"
      }
     ]
@@ -1233,7 +1248,7 @@ const DETAILS = {
     "steps": [
      {
       "node": "product",
-      "caption": "The product emits an event for HubSpot."
+      "caption": "The product has an event to sync to HubSpot."
      },
      {
       "node": "sqs",
@@ -1242,12 +1257,12 @@ const DETAILS = {
      },
      {
       "node": "worker",
-      "caption": "The HubSpot sync worker takes it off the queue.",
+      "caption": "The HubSpot sync takes it off the queue.",
       "path": "request"
      },
      {
       "node": "hubspot",
-      "caption": "The worker writes it to HubSpot.",
+      "caption": "It is written to HubSpot.",
       "path": "request"
      }
     ]
@@ -1257,7 +1272,7 @@ const DETAILS = {
     "steps": [
      {
       "node": "worker",
-      "caption": "Datadog and Sentry watch payments and integrations."
+      "caption": "Datadog and Sentry observe payments and integrations."
      },
      {
       "node": "monitor",
@@ -1347,7 +1362,7 @@ const DETAILS = {
   }
  },
  "tg-lead": {
-  "kicker": "TestGorilla / 2022 / Lead Software Development Engineer",
+  "kicker": /* gen:kicker-2022 */"TestGorilla / 2022 / Lead Software Development Engineer"/* /gen:kicker-2022 */,
   "headline": "Bi-weekly → 5× a day releases, after rebuilding CI/CD",
   "summary": "A faster release pipeline, and the integrations that carry billing and usage data.",
   "nodes": [
@@ -1370,7 +1385,7 @@ const DETAILS = {
    {
     "id": "perf",
     "label": "k6 + Lighthouse baselines",
-    "tag": "Checks",
+    "tag": "Baselines",
     "glyph": "chart",
     "lane": "request",
     "at": 0.6
@@ -1386,7 +1401,7 @@ const DETAILS = {
    {
     "id": "hubspot",
     "label": "HubSpot",
-    "tag": "Billing data",
+    "tag": "Sales + finance",
     "glyph": "cloud",
     "lane": "branch",
     "at": 0.6,
@@ -1395,7 +1410,7 @@ const DETAILS = {
    {
     "id": "chargebee",
     "label": "Chargebee",
-    "tag": "Billing data",
+    "tag": "Sales + finance",
     "glyph": "cloud",
     "lane": "branch",
     "at": 0.8,
@@ -1403,7 +1418,7 @@ const DETAILS = {
    },
    {
     "id": "usage",
-    "label": "Apollo.io + in-house sales platform",
+    "label": "Apollo.io + in-house sales platforms",
     "tag": "Usage data",
     "glyph": "user",
     "lane": "branch",
@@ -1427,7 +1442,7 @@ const DETAILS = {
      },
      {
       "node": "perf",
-      "caption": "k6 load tests and Lighthouse performance baselines run.",
+      "caption": "Performance baselines are set with k6 load tests and Lighthouse profiling.",
       "path": "request"
      },
      {
@@ -1467,7 +1482,7 @@ const DETAILS = {
      },
      {
       "node": "usage",
-      "caption": "And into the in-house sales platform."
+      "caption": "And into in-house sales platforms, so the sales team can work accounts without engineering help."
      }
     ]
    }
@@ -1483,7 +1498,7 @@ const DETAILS = {
       },
       {
        "title": "Performance",
-       "text": "k6 load tests and Lighthouse performance baselines."
+       "text": "Baselines set with k6 load tests and Lighthouse profiling."
       }
      ]
     },
@@ -1495,7 +1510,7 @@ const DETAILS = {
        "text": "Syncing customer, subscription and billing data."
       },
       {
-       "title": "Apollo.io and in-house sales platform",
+       "title": "Apollo.io and in-house sales platforms",
        "text": "Tracking product usage per customer."
       }
      ]
@@ -1512,7 +1527,7 @@ const DETAILS = {
   }
  },
  "hopin": {
-  "kicker": "Hopin / 2021 / Senior Software Development Engineer",
+  "kicker": /* gen:kicker-2021 */"Hopin / 2021 / Senior Software Development Engineer"/* /gen:kicker-2021 */,
   "headline": "45 → ~15 min release pipeline, enabling ~20 releases a day",
   "summary": "A new registration and ticketing platform for events, replacing the legacy registration system.",
   "nodes": [
@@ -1597,7 +1612,7 @@ const DETAILS = {
      },
      {
       "node": "access",
-      "caption": "Per-event ticketing works out which events this ticket covers.",
+      "caption": "Per-event ticketing decides which events a registered attendee can join.",
       "path": "request"
      },
      {
@@ -1695,7 +1710,7 @@ const DETAILS = {
   }
  },
  "vueai": {
-  "kicker": "Vue.ai / 2020 / Software Development Engineer",
+  "kicker": /* gen:kicker-2020 */"Vue.ai / 2020 / Software Development Engineer"/* /gen:kicker-2020 */,
   "headline": "Auto-tagged on upload",
   "summary": "Computer-vision models tag fashion product images the moment they are uploaded, so catalogues can be searched by attribute.",
   "nodes": [
@@ -1779,16 +1794,16 @@ const DETAILS = {
      },
      {
       "node": "search",
-      "caption": "The attribute search takes the query.",
+      "caption": "Catalogues are searchable by the tagged attributes.",
       "path": "return"
      },
      {
       "node": "dynamo",
-      "caption": "It reads the stored tags."
+      "caption": "Each product’s tags are served from Amazon DynamoDB."
      },
      {
       "node": "catalogue",
-      "caption": "Matching products come back.",
+      "caption": "That replaces manual tagging and data entry for every product listed.",
       "path": "return"
      }
     ]
@@ -1802,11 +1817,11 @@ const DETAILS = {
      },
      {
       "node": "cicd",
-      "caption": "Spotinst is used alongside it, on AWS."
+      "caption": "It runs on AWS with Spotinst, cutting infrastructure costs."
      },
      {
       "node": "cv",
-      "caption": "The new version of the microservice goes live."
+      "caption": "That is how the ML microservices ship."
      }
     ]
    }
@@ -1854,7 +1869,7 @@ const DETAILS = {
   }
  },
  "weinvest": {
-  "kicker": "WeInvest / 2019 / Software Development Engineer",
+  "kicker": /* gen:kicker-2019 */"WeInvest / 2019 / Software Development Engineer"/* /gen:kicker-2019 */,
   "headline": "Daily syncs from mutual fund (NAV) and Singapore stock market feeds",
   "summary": "Market data comes in every day; personalised portfolio dashboards go out.",
   "nodes": [
@@ -1877,7 +1892,7 @@ const DETAILS = {
    {
     "id": "store",
     "label": "Portfolio data",
-    "tag": "Stored",
+    "tag": "Holdings",
     "glyph": "db",
     "lane": "request",
     "at": 0.5
@@ -1929,7 +1944,7 @@ const DETAILS = {
      },
      {
       "node": "store",
-      "caption": "The day’s data is stored, ready for the API.",
+      "caption": "So portfolio values and gains or losses stay accurate.",
       "path": "request"
      }
     ]
@@ -1947,11 +1962,11 @@ const DETAILS = {
      },
      {
       "node": "store",
-      "caption": "The API reads the portfolio data."
+      "caption": "Clients request only the data they need, which keeps it fast as portfolio data grows."
      },
      {
       "node": "dash",
-      "caption": "The investor sees their own portfolio."
+      "caption": "Investors track their mutual fund and stock holdings every day."
      }
     ]
    },
@@ -1960,7 +1975,7 @@ const DETAILS = {
     "steps": [
      {
       "node": "api",
-      "caption": "The trackers use the same GraphQL API."
+      "caption": "Two trackers shipped alongside the dashboards."
      },
      {
       "node": "trackers",
@@ -2005,7 +2020,7 @@ const DETAILS = {
   }
  },
  "freshworks": {
-  "kicker": "Freshworks / 2017 / Software Engineer",
+  "kicker": /* gen:kicker-2017 */"Freshworks / 2017 / Software Engineer"/* /gen:kicker-2017 */,
   "headline": "Every call becomes a ticket",
   "summary": "Core engineer on Freshcaller, the cloud contact centre, from beta to GA.",
   "nodes": [
@@ -2052,7 +2067,7 @@ const DETAILS = {
    },
    {
     "id": "data",
-    "label": "Shared + dedicated databases",
+    "label": "Isolated + dedicated databases",
     "tag": "Tenant data",
     "glyph": "db",
     "lane": "branch",
@@ -2076,7 +2091,7 @@ const DETAILS = {
     "steps": [
      {
       "node": "phone",
-      "caption": "An agent takes the call in the browser."
+      "caption": "A support agent takes or makes a call in the browser."
      },
      {
       "node": "twilio",
@@ -2104,7 +2119,7 @@ const DETAILS = {
      },
      {
       "node": "data",
-      "caption": "Most tenants share a database, isolated from each other at query level."
+      "caption": "Each tenant’s data is kept isolated at the query level."
      },
      {
       "node": "data",
@@ -2117,15 +2132,15 @@ const DETAILS = {
     "steps": [
      {
       "node": "sso",
-      "caption": "Company-wide SSO signs the user in."
+      "caption": "Login moved to Freshworks’ company-wide single sign-on."
      },
      {
       "node": "sister",
-      "caption": "Freshcaller integrates with Freshdesk."
+      "caption": "Freshcaller launched with its Freshdesk integration, which I delivered."
      },
      {
       "node": "sister",
-      "caption": "It integrates with Freshsales too."
+      "caption": "I also worked on the Freshsales integration."
      }
     ]
    }
@@ -2179,7 +2194,7 @@ const DETAILS = {
   }
  },
  "cognizant": {
-  "kicker": "Cognizant / 2015 / Programmer Analyst",
+  "kicker": /* gen:kicker-2015 */"Cognizant / 2015 / Programmer Analyst"/* /gen:kicker-2015 */,
   "headline": "Mainframe → Java web app",
   "summary": "Chubb Insurance’s claims and billing applications moved off the mainframe and onto the web.",
   "nodes": [
@@ -2241,21 +2256,21 @@ const DETAILS = {
     "steps": [
      {
       "node": "form",
-      "caption": "An AJAX dynamic form asks the back end for data, without reloading the page."
+      "caption": "A dynamic form built with AJAX asks the back end for data."
      },
      {
       "node": "java",
-      "caption": "The Java application runs a back-end lookup.",
+      "caption": "The request reaches the back end.",
       "path": "request"
      },
      {
       "node": "lookup",
-      "caption": "The lookup finds the data.",
+      "caption": "A back-end lookup finds the data.",
       "path": "request"
      },
      {
       "node": "form",
-      "caption": "The form fields are auto-filled from the lookup.",
+      "caption": "The fields are auto-filled, cutting manual data entry.",
       "path": "return"
      }
     ]
@@ -2454,27 +2469,7 @@ const DETAILS = {
  }
 };
 
-const SAMPLE = { picari: {
-  kicker: 'Picari / 2026 / Founding Engineer · Engineering Manager', headline: 'Three core services, from scratch', summary: 'Founding and sole engineer, with AI agents as the team.',
-  nodes: [
-    { id: 'assistant', label: 'Customer’s AI assistant', tag: 'Customer side', glyph: 'spark', lane: 'outside', at: 0 },
-    { id: 'mcp', label: 'MCP + OAuth 2.1', tag: 'Integration', glyph: 'lock', lane: 'request', at: .18 },
-    { id: 'backend', label: 'Vendor + buyer backend', tag: 'Service 02', glyph: 'server', lane: 'request', at: .55 },
-    { id: 'reco', label: 'Recommendation engine', tag: 'Service 01', glyph: 'rank', lane: 'request', at: .92 },
-    { id: 'admin', label: 'Internal admin platform', tag: 'Service 03', glyph: 'grid', lane: 'branch', at: .7, from: 'backend' } ],
-  base: 'AWS · Terraform · single Node.js backend',
-  flows: [{ name: 'A recommendation', steps: [
-    { node: 'assistant', caption: 'A customer asks their own AI assistant.' },
-    { node: 'mcp', path: 'request', caption: 'The request reaches Picari over MCP, authorised with OAuth 2.1.' },
-    { node: 'backend', path: 'request', caption: 'The vendor + buyer backend takes the request.' },
-    { node: 'reco', path: 'request', caption: 'The recommendation engine works out the recommendation.' },
-    { node: 'assistant', path: 'return', caption: 'The answer returns to the customer’s assistant.' } ] }],
-  panel: { groups: [
-    { label: 'Services', items: [{ title: 'Recommendation engine' }, { title: 'Backend for vendors and buyers' }, { title: 'Internal admin platform' }] },
-    { label: 'Integration', items: [{ title: 'MCP + OAuth 2.1', text: 'Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.' }] },
-    { label: 'Platform move', items: [{ title: 'Lovable → AWS', text: 'Moved the platform from Lovable to AWS with Terraform and a single Node.js backend.' }] } ],
-    chips: ['Node.js', 'AWS', 'Terraform', 'MCP · OAuth 2.1', 'AI-agent pipelines', 'ClickHouse', 'Storybook'] } } };
-const DATA = DETAILS || SAMPLE;
+const DATA = DETAILS;
 
 const GLYPH = {
   spark: '<path d="M8 1.8c.5 3.4 2.3 5.5 6 6.2-3.7.7-5.5 2.8-6 6.2-.5-3.4-2.3-5.5-6-6.2 3.700-.7 5.500-2.800 6-6.200z"/>',
@@ -2502,8 +2497,8 @@ const ST = [-.9, -.4, .1, .6, 1.1], FAN = [-.9, -.46, -.45, .6, 1.1];
 const SC = [
   { st: FAN, w: .03, N: 2, braid: .04, bell: [.05, .6],
     s: [.6, .43, .26, .09, -.09, -.26, -.43, -.6].map((o, i) => ({ y: [0, 0, 0, o, o], hue: H4[i % 4], ac: i ? 0 : 1 })),
-    tags: [{ k: 0, x: -.9, s: 'u', h: '2015<b class="w">One origin</b>', p: 1 }, { k: 0, x: .58, s: 'u', h: '<span class="w">2026–now</span><span class="n">Today</span><b>Picari</b>', c: 'a', p: 1 }]
-      .concat([['2023–26', 'TestGorilla'], ['2022–23', 'TestGorilla'], ['2021–22', 'Hopin'], ['2020–21', 'Vue.ai'], ['2019–20', 'WeInvest'], ['2017–19', 'Freshworks'], ['2015–17', 'Cognizant']].map((r, i) => ({ k: i + 1, x: .58, s: 'u', h: `${r[0]}<b>${r[1]}</b>`, p: 2 }))) },
+    tags: [{ k: 0, x: -.9, s: 'u', h: '2015<b class="w">One origin</b>', p: 1 }, { k: 0, x: .58, s: 'u', h: /* gen:home-tag-now */"<span class=\"w\">2026–now</span><span class=\"n\">Today</span><b>Picari</b>"/* /gen:home-tag-now */, c: 'a', p: 1 }]
+      .concat(/* gen:home-tags */[["2023–26","TestGorilla"],["2022–23","TestGorilla"],["2021–22","Hopin"],["2020–21","Vue.ai"],["2019–20","WeInvest"],["2017–19","Freshworks"],["2015–17","Cognizant"]]/* /gen:home-tags */.map((r, i) => ({ k: i + 1, x: .58, s: 'u', h: `${r[0]}<b>${r[1]}</b>`, p: 2 }))) },
   // Picari: three services braid into one product; the customer's assistant joins over MCP
   { st: [-.9, -.55, 0, .62, 1.1], w: .1, N: 6, braid: .19, bell: [.1, .75], bellC: [.15, .7], acX: [.15, .75], warm: 1, glint: 1,
     s: [{ y: [.47, .44, .2, 0, 0], hue: 'v', ac: [0, 1] }, { y: [-.02, -.02, -.01, 0, 0], hue: 'c', ac: [0, 1] }, { y: [-.5, -.47, -.2, 0, 0], hue: 'p', ac: [0, 1] },
@@ -2570,7 +2565,7 @@ const SC = [
       { at: 'floor', x: .3, h: 'CMMI Level 5 process', p: 2 }] },
   { st: [-.9, -.26, -.25, .7, 1.1], w: .06, N: 4, braid: .05, bell: [.2, .5],
     s: P4.map((o, i) => ({ y: [0, 0, 0, o, o], hue: H4[i] })),
-    tags: [{ k: 0, x: -.9, s: 'u', h: '2011–2015<b>Anna University</b>', p: 1 }].concat(['Writing', 'Open source', 'Certifications', 'Say hello'].map((t, i) => ({ k: i, x: .74, s: 'u', h: t, dot: 1, p: 1 }))) },
+    tags: [{ k: 0, x: -.9, s: 'u', h: '2011–2015<b>Anna University</b>', p: 1 }].concat(['Writing', 'Open source', 'Certifications', 'Say hello'].map((t, i) => ({ k: i, x: .74, s: 'u', h: t, dot: 1, p: 1, mid: 1 }))) },
 ];
 const NK = 10, XL = -1.6, XR = 2.2;
 const TINT = { v: [.73, .71, 1], c: [.6, .89, 1], p: [.8, .86, 1], t: [.62, .95, .9], i: [.91, .95, 1] };
@@ -2797,7 +2792,7 @@ canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null
 canvas.addEventListener('webglcontextrestored', () => { if (initGL()) { doc.classList.remove('nogl'); layout(); } });
 
 /* ---------- state ---------- */
-let flat = false, W = 0, H = 1, Hs = 0, STEP = 1, dpr = 1, narrow = false;
+let flat = false, W = 0, H = 1, Hs = 0, STEP = 1, dpr = 1, narrow = false, tab = false, stack = false;
 const fStop = SC.map(() => ({ cx: 0, cy: 0, S: 100 })), fDet = { cx: 0, cy: 0, S: 100 }, fNow = { cx: 0, cy: 0, S: 100 };
 let P = 0, Pt = 0, m = 0, mFrom = 0, mTo = 0, mStart = 0, jump = null, dirty = true, raf = 0, tPrev = performance.now(), time = 12;
 const M_DUR = 1300;
@@ -2832,15 +2827,15 @@ function buildTags() {
   order.forEach(j => {
     const [i, t] = all[j], sc = SC[i], f = fStop[i], n = tagsEl.children[j], maxP = narrow ? 1 : f.S < 175 ? 2 : 3;
     const px = x => f.cx + x * f.S * AX, py = y => f.cy - y * YS * f.S;
-    if ((t.p || 1) > maxP || (t.only === 'n' && !narrow) || (t.only === 'w' && narrow)) { n.style.display = 'none'; return; }
+    if ((t.p || 1) > maxP || (t.only === 'n' && !stack) || (t.only === 'w' && stack)) { n.style.display = 'none'; return; }
     tagNodes[i].push(n);
     if (t.ticks) {
       let h = ''; const hh = Math.round(hw(sc, t.k, f) * 2 + 7), nT = narrow ? Math.round(t.ticks / 2) : t.ticks;
       for (let q = 0; q < nT; q++) { const x = lerp(t.x0, t.x1, q / (nT - 1)); h += `<i style="left:${px(x).toFixed(1)}px;top:${(py(yAt(sc, t.k, x)) - hh / 2).toFixed(1)}px;height:${hh}px;background:${sc.acc}"></i>`; }
       n.innerHTML = h; return;
     }
-    const wd = n.offsetWidth, ht = n.offsetHeight, X = px(t.x), gap = narrow ? 3 : f.S < 220 ? 4 : 6, lead = t.lead ? (narrow ? Math.round(t.lead * .6) : t.lead) : 0;
-    const left = clamp(t.al === 'r' ? X - wd : t.al === 'c' || t.at ? X - wd / 2 : X, narrow ? 8 : 0, W - wd - 8);
+    const wd = n.offsetWidth, ht = n.offsetHeight, X = px(t.x), gap = narrow ? (t.mid ? clamp(Math.floor((Math.abs(yAt(sc, 0, t.x) - yAt(sc, 1, t.x)) * YS * f.S - 2 * hw(sc, t.k, f) - ht) / 2), 3, 12) : 3) : f.S < 220 ? 4 : 6, lead = t.lead ? (narrow ? Math.round(t.lead * .6) : t.lead) : 0;
+    const left = clamp(t.al === 'r' ? X - wd : t.al === 'c' || t.at ? X - wd / 2 : X, stack ? 8 : 0, W - wd - 8);
     const rectFor = side => {
       if (t.at) { const y0 = f.cy - floorY * f.S + 10; return { l: left, t: y0, r: left + wd, b: y0 + ht }; }
       let br = 0; for (let q = 0; q <= 4; q++) br = Math.max(br, bellJ(sc, (lerp(left, left + wd, q / 4) - f.cx) / (f.S * AX)));
@@ -2850,10 +2845,10 @@ function buildTags() {
     };
     const why = m2 => { DBG.push(i + ' ' + n.textContent.slice(0, 24) + ': ' + m2); return false; };
     const ok = r => {
-      if (r.t < barH + 2 || r.b > (narrow ? slotB - 2 : H - 8) || r.r > W - 4) return why('bounds');
-      if (!narrow && r.l < W * (W < 1100 ? .5 : .46) - 6) return why('column');
+      if (r.t < barH + 2 || r.b > (stack ? slotB - 2 : H - 8) || r.r > W - 4) return why('bounds');
+      if (!stack && r.l < W * (W < 1100 ? .5 : .46) - 6) return why('column');
       if (taken[i].some(q => r.l < q.r + 6 && r.r > q.l - 6 && r.t < q.b + 3 && r.b > q.t - 3)) return why('label');
-      if (t.at || (t.f && f.S >= 230 && !narrow)) return true;
+      if (t.at || (t.f && f.S >= 230 && !stack)) return true;
       const yk = yAt(sc, t.k, t.x);
       for (let q = 0; q <= 6; q++) {
         const xn = (lerp(r.l, r.r, q / 6) - f.cx) / (f.S * AX);
@@ -2881,20 +2876,21 @@ function layout() {
   // a phone's address bar showing or hiding changes only the height: resize the canvas, keep the layout and the scroll position
   if (coarse && w === W && Hs && Math.abs(h - Hs) <= 180) { H = h; sizeCanvas(); return; }
   W = w; H = Hs = h;
-  narrow = W < 700;
-  doc.classList.toggle('narrow', narrow); doc.classList.toggle('mid', !narrow && W < 1100); flat = !narrow && H < 500; doc.classList.toggle('flat', flat); doc.classList.toggle('short', H < 780); doc.classList.toggle('tight', H < 760);
+  // narrow: phones. tab: portrait tablets, which stack the strands over the text like a phone but keep desktop type
+  narrow = W < 700; tab = !narrow && W <= 900 && H >= W * 1.2; stack = narrow || tab;
+  doc.classList.toggle('narrow', narrow); doc.classList.toggle('tab', tab); doc.classList.toggle('mid', !stack && W < 1100); flat = !stack && H < 500; doc.classList.toggle('flat', flat); doc.classList.toggle('short', H < 780); doc.classList.toggle('tight', H < 760);
   const barH = narrow || flat ? 44 : 56;
-  const slotH = Math.round(narrow ? clamp(H * (H < 700 ? .24 : .3), 118, 270) : clamp(H * (H < 700 ? .22 : .26), 118, 230));
+  const slotH = Math.round(tab ? clamp(H * .36, 300, 460) : narrow ? clamp(H * (H < 700 ? .24 : .3), 118, 270) : clamp(H * (H < 700 ? .22 : .26), 118, 230));
   doc.style.setProperty('--slot', slotH + 'px');
   STEP = Math.round(H * 1.1);
   track.style.height = (STEP * (NS - 1) + H) + 'px';
   sizeCanvas();
   const colW = W < 1100 ? .5 : .46;
   const axN = (W - 14) / (2.37 * slotH * .62);
-  AX = narrow ? axN : 1; YS = narrow ? .82 : 1;
+  AX = stack ? axN : 1; YS = stack ? .82 : 1;
   for (let i = 0; i < NS; i++) {
     const f = fStop[i];
-    if (narrow) { f.S = slotH * .62; f.cx = 16 + .92 * f.S * axN; f.cy = barH + slotH * .5 + 4; }
+    if (stack) { f.S = slotH * .62; f.cx = 16 + .92 * f.S * axN; f.cy = barH + slotH * .5 + 4; }
     else { const x0 = W * colW, sw = W - 30 - x0, tl = i === 0 && !flat ? 100 : 0, hh = H - barH - tl; f.cx = x0 + sw * .46; f.cy = barH + hh * .5; f.S = Math.min(sw * .4, hh * .56); }
   }
   const f1 = fStop[1];
@@ -2902,7 +2898,9 @@ function layout() {
   tagsEl.classList.toggle('cmp', !narrow && f1.S < 230);
   for (const s of SC) s.bell = !narrow && f1.S < 230 && s.bellC ? s.bellC : s.bell0;
   fadeL = -.92;
-  floorY = narrow ? -(slotH * .5 - 8) / f1.S : -.92;
+  floorY = stack ? -(slotH * .5 - 8) / f1.S : -.92;
+  // on a phone the last screen's four strands fan wider, and each label sits midway between its strand and the one above (tag.mid)
+  { const s = SC[NS - 1]; if (!s.Y0) s.Y0 = Float32Array.from(s.Y); const k = narrow ? 1.3 : 1; for (let q = 0; q < s.Y.length; q++) s.Y[q] = s.Y0[q] * k; }
   doc.classList.remove('fit1', 'fit2');
   const over = () => scenes.some(s => { const c = s.querySelector('.col'); return c.scrollHeight > c.clientHeight + 1; });
   if (over()) { doc.classList.add('fit1'); if (over()) doc.classList.add('fit2'); }
@@ -2913,7 +2911,7 @@ function layout() {
   dirty = true;
 }
 
-function apply() {
+function apply(textOnly) {
   const i0 = clamp(Math.floor(P), 0, NS - 2), f = clamp(P - i0, 0, 1), e = ease(f);
   const A = SC[i0], B = SC[i0 + 1];
   const bump = Math.pow(Math.sin(Math.PI * f), 2), open = 1 - .93 * bump, km = ease(m);
@@ -2924,7 +2922,7 @@ function apply() {
   for (let k = 0; k < NK * 3; k++) vTn[k] = lerp(A.TN[k], B.TN[k], e);
   const fa = fStop[i0], fb = fStop[i0 + 1];
   fNow.cx = lerp(lerp(fa.cx, fb.cx, e), fDet.cx, km); fNow.cy = lerp(lerp(fa.cy, fb.cy, e), fDet.cy, km); fNow.S = lerp(lerp(fa.S, fb.S, e), fDet.S, km);
-  if (gl) {
+  if (gl && !textOnly) {
     gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uC, fNow.cx * dpr, (H - fNow.cy) * dpr); gl.uniform1f(U.uS, fNow.S * dpr); gl.uniform1f(U.uDpr, dpr);
     gl.uniform1f(U.uT, time); gl.uniform1f(U.uM, km); gl.uniform3f(U.uPtr, ptr.x, ptr.y, ptr.a * (1 - km)); gl.uniform1f(U.uCam, P * 2.4);
     gl.uniform1fv(U.uY, vY); gl.uniform1fv(U.uSt, vSt); gl.uniform1fv(U.uX0, vX0); gl.uniform1fv(U.uX1, vX1); gl.uniform1fv(U.uAc, vAc); gl.uniform1fv(U.uWk, vWk); gl.uniform1fv(U.uA, vA); gl.uniform1fv(U.uBr, vBr); gl.uniform3fv(U.uTint, vTn);
@@ -2932,19 +2930,21 @@ function apply() {
     gl.uniform2f(U.uBell, lerp(A.bell[0], B.bell[0], e), lerp(A.bell[1], B.bell[1], e)); gl.uniform2f(U.uAcX, lerp(A.acX[0], B.acX[0], e), lerp(A.acX[1], B.acX[1], e));
     gl.uniform1f(U.uWarm, lerp(A.warm || 0, B.warm || 0, e) * open); gl.uniform1f(U.uGl, reduced ? 0 : lerp(A.glint || 0, B.glint || 0, e) * open * (1 - km)); gl.uniform1f(U.uAx, AX);
     gl.uniform3f(U.uAcc, lerp(A.rgb[0], B.rgb[0], e), lerp(A.rgb[1], B.rgb[1], e), lerp(A.rgb[2], B.rgb[2], e));
-    gl.uniform1f(U.uFadeL, fadeL); gl.uniform1f(U.uFloor, floorY); gl.uniform1f(U.uNarrow, narrow ? 1 : 0);
+    gl.uniform1f(U.uFadeL, fadeL); gl.uniform1f(U.uFloor, floorY); gl.uniform1f(U.uNarrow, stack ? 1 : 0);
     gl.uniform1f(U.uH, G.H / fDet.S); gl.uniform1f(U.uL, G.L / fDet.S); gl.uniform1f(U.uPitch, G.pitch * dpr); gl.uniform3f(U.uBase, G.baseY, G.baseW, G.baseOn);
     gl.uniform1f(U.uPulseS, pulse.s / fDet.S); gl.uniform1f(U.uPulseA, pulse.a); gl.uniform1f(U.uTail, pulse.tail); gl.uniform1f(U.uPDir, pulse.dir); gl.uniform3f(U.uPulseC, pulse.rgb[0], pulse.rgb[1], pulse.rgb[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  // text: a stop stays until the next one replaces it with a short crossfade at the midpoint
+  // text: a stop stays until the next one replaces it at the midpoint. The leaving text dims to .58 and the arriving one
+  // waits at .12 or less; at the midpoint they swap. So two texts are never both readable, and the screen is never blank.
   for (let i = 0; i < NS; i++) {
-    const dd = Math.abs(P - i), o = Math.round((1 - sstep(.478, .522, dd)) * 100) / 100, ot = Math.round((1 - sstep(.1, .3, dd)) * 100) / 100;
+    const d = P - i, dd = Math.abs(d), front = dd < .5 || d === -.5;
+    const o = Math.round((front ? 1 - .42 * sstep(.46, .5, dd) : .12 * (1 - sstep(.5, .54, dd))) * 100) / 100, ot = Math.round((1 - sstep(.1, .3, dd)) * 100) / 100;
     if (ot !== lastTag[i]) { lastTag[i] = ot; const t = tagNodes[i]; for (let j = 0; j < t.length; j++) t[j].style.opacity = ot; }
     if (o === lastOp[i]) continue;
     lastOp[i] = o;
     const L = scenes[i].style;
-    L.transform = reduced || o === 1 || o === 0 ? '' : `translateY(${((i - P) * 2 * (1 - o) * 26).toFixed(1)}px)`;
+    L.transform = reduced || o === 1 || o === 0 ? '' : `translateY(${((d < 0 ? 22 : -22) * sstep(.46, .54, dd)).toFixed(1)}px)`;
     L.opacity = o; L.visibility = o > 0 ? 'visible' : 'hidden'; L.pointerEvents = o > .5 ? 'auto' : 'none';
   }
   const act = clamp(Math.round(P), 0, NS - 1);
@@ -3354,7 +3354,7 @@ function startGL() {
 { let started = false; const go = () => { if (!started) { started = true; setTimeout(startGL, 0); } };
   try { new PerformanceObserver(l => { if (l.getEntries().some(e => e.name === 'first-contentful-paint')) go(); }).observe({ type: 'paint', buffered: true }); } catch (e) { requestAnimationFrame(() => requestAnimationFrame(go)); }
   setTimeout(go, 600); }
-window.__aurora = { DBG, setForce: v => { force = v; }, scale: () => dpr, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
+window.__aurora = { DBG, setP: (v, textOnly) => { jump = null; P = Pt = clamp(v, 0, NS - 1); apply(textOnly); dirty = true; }, setForce: v => { force = v; }, scale: () => dpr, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
 })();
 </script>
 </body>

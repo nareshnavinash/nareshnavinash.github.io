@@ -185,11 +185,7 @@
                 el('a', { href: 'https://medium.com/@nareshnavinash', target: '_blank', rel: 'noreferrer' }, 'medium'),
                 el('a', { href: 'https://x.com/navinashnaresh', target: '_blank', rel: 'noreferrer' }, 'x')
             ),
-            el(
-                'div',
-                { class: 'footer-end__meta' },
-                el('span', {}, `© ${new Date().getFullYear()} · built with vanilla html, css & a sprinkle of AI`)
-            )
+            el('div', { class: 'footer-end__meta' }, el('span', {}, `© ${new Date().getFullYear()} · naresh sekar`))
         )
         existing.replaceWith(end)
 

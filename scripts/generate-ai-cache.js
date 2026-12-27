@@ -91,7 +91,7 @@ function chunkResume(resume) {
             id: 'bio',
             section: 'about',
             label: personal.name,
-            text: `${personal.name} is an ${personal.title || 'Engineering Manager'}. ${bio}`
+            text: `${personal.name} is a ${personal.title || 'Founding Engineer / Engineering Manager'}. ${bio}`
         })
     }
 

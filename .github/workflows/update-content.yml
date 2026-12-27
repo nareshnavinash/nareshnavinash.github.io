@@ -8,6 +8,7 @@ on:
 
 permissions:
     contents: write
+    actions: write # to redeploy after the bot commit
 
 jobs:
     update:
@@ -51,18 +52,28 @@ jobs:
               env:
                   VITE_PROXY_URL: ${{ secrets.VITE_PROXY_URL }}
 
+            - name: Test
+              run: npm test
+
             - name: Check for changes
               id: changes
               run: |
-                  git diff --quiet resume.json static/ docs/ || echo "changed=true" >> "$GITHUB_OUTPUT"
+                  git diff --quiet resume.json static/ docs/ sources/index.html scripts/sitemap-hashes.json || echo "changed=true" >> "$GITHUB_OUTPUT"
 
             - name: Commit and push
               if: steps.changes.outputs.changed == 'true'
               run: |
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add resume.json static/ docs/
+                  git add resume.json static/ docs/ sources/index.html scripts/sitemap-hashes.json
                   git commit -m "chore: update dynamic content (GitHub repos + Medium articles)
 
                   Automated monthly update via GitHub Actions."
                   git push
+
+            # Pushes made with GITHUB_TOKEN do not trigger deploy.yml
+            - name: Deploy
+              if: steps.changes.outputs.changed == 'true'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: gh workflow run deploy.yml --ref main

@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Interactive 3D portfolio for Naresh Sekar, built on Bruno Simon's folio-2025. Features a driveable 3D world (Three.js WebGPU + Rapier physics) where visitors explore career sections. Also includes a separate static profile page (`profile.html`) for SEO/social sharing.
+Portfolio site for Naresh Sekar: a self-contained homepage, an optional driveable 3D world built on Bruno Simon's folio-2025 (Three.js WebGPU + Rapier physics), and a static résumé page (`profile.html`).
 
 ## Current layout (Dec 2026, overrides stale notes below)
 
-- `/` homepage: `sources/index.html`, a single self-contained "Aurora" page (inline CSS + one inline script, raw WebGL2, no imports). Edit it directly.
-- `/world.html`: optional 3D world, code in `sources/Game/` (`src/` is dead code).
+- `/` homepage: `sources/index.html`, a single self-contained "Aurora" page (inline CSS + one inline script, raw WebGL2, no imports). Edit it directly, except regions between `gen:NAME` markers: those are rewritten from `resume.json` by `npm run generate-home` (part of `prebuild`), so change `resume.json` or `scripts/generate-home.js` instead.
+- `/world.html`: optional 3D world, code in `sources/Game/`.
 - `/profile.html`: résumé page (`profile.html`, `js/`, `css/`), prerendered from `resume.json`.
-- See `REDESIGN-PLAN.md` for decisions and open items.
+- See `REDESIGN-PLAN.md` for decisions and `IMPROVEMENT-PLAN.md` for the second round and open items.
 
 ## Commands
 
@@ -28,44 +28,37 @@ Interactive 3D portfolio for Naresh Sekar, built on Bruno Simon's folio-2025. Fe
 
 ## Architecture
 
-There are **two separate apps** in this repo:
+Three front ends share this repo; `vite.config.js` sets `root: 'sources/'`, `publicDir: '../static/'` and builds into `docs/` (deployed to GitHub Pages).
 
-### 1. 3D Game World (Vite app)
+### 1. Homepage
 
-- **Entry:** `sources/index.js` → `sources/Game/Game.js`
-- **Vite root:** `sources/` (configured in `vite.config.js` with `root: 'sources/'`)
-- **Static assets:** `static/` (served as Vite's `publicDir`)
-- **Build output:** `docs/` (deployed to GitHub Pages)
-- **Original folio-2025 code:** `sources/Game/` - singleton-based architecture with subsystems (Physics, Rendering, Inputs, World, Weather, etc.)
+- `sources/index.html` (see "Current layout").
 
-### 2. Custom 3D Game Layer (`src/`)
+### 2. 3D world
 
-- **Entry:** `src/main.js` → `src/Game/Game.js`
-- Extends the base world with portfolio-specific areas: `src/Game/World/Areas/` (Career, Skills, About, Contact, etc.)
-- Each area extends `BaseArea.js` and places 3D objects + interactive points in the world
-- UI components in `src/UI/` (HUD, Minimap, ContentPanel, LoadingScreen, MobileControls, Menu)
-- Color palette and world config in `src/Data/`
+- **Entry:** `sources/world.html` → `sources/index.js` → `sources/Game/Game.js`
+- Built on folio-2025: singleton subsystems (Physics, Rendering, Inputs, World, Audio, etc.) in `sources/Game/`, portfolio areas in `sources/Game/World/Areas/`, content adapters in `sources/data/`, styles in `sources/style/`.
+- Project and lab boards are drawn on canvas from `resume.json` (`sources/Game/TerminalCanvasRenderer.js`); there are no board images.
+- `#debug` in the URL enables the Tweakpane panel (loaded only then).
+- Textures are committed as `.ktx` / `.webp` only. `npm run compress` needs the PNG originals, which are in git history.
 
-### 3. Static Profile Page
+### 3. Résumé page
 
-- **Files:** `profile.html`, `js/`, `css/`
-- Standalone HTML page (no Vite bundling) with its own Three.js background scene (`js/three-scene.js`)
-- Content loaded from `resume.json` via `js/resume-loader.js`
-- Synced to `static/` (for dev) and `docs/` (for deploy) via `npm run sync-profile`
+- **Files:** `profile.html`, `js/`, `css/` (standalone, no Vite bundling)
+- Prerendered from `resume.json` (`scripts/prerender-profile.js`) and rendered client-side by `js/profile-render.js`.
+- Synced to `static/` (for dev) and `docs/` (for deploy) via `npm run sync-profile`. `js/three-scene.js` is still copied but not loaded by the page.
 
 ## Key Data Files
 
-- **`resume.json`** - Single source of truth for all portfolio content (personal info, career history, skills, publications, certifications, SEO metadata). Changes here propagate to both the 3D world and the profile page.
-- **`src/Data/portfolioData.js`** - Maps resume sections to 3D world area configs
-- **`src/Data/colorPalette.js`** / `src/Data/worldConfig.js` - Visual theming and world layout
+- **`resume.json`** - Single source of truth for portfolio content (personal info, career history, skills, publications, certifications, SEO metadata). The 3D world and the résumé page read it (`static/data/resume.json` is the synced copy).
 
 ## Testing
 
 - Framework: Vitest with jsdom environment
 - Test files: `tests/**/*.test.js`
 - Setup file: `tests/setup.js`
-- Coverage: 100% threshold on `js/main.js`, `js/resume-loader.js`, and `sources/Game/utilities/`
-- 3D/WebGL code (`three-scene.js`, `src/`, `sources/Game/`) is excluded from coverage - requires GPU context
+- Coverage: 100% threshold on the files listed in `vitest.config.js` (`js/profile-render.js` and three `sources/Game/utilities/` modules)
+- 3D/WebGL code is excluded from coverage - requires GPU context
 
 ## Pre-commit Hook
 

@@ -342,8 +342,35 @@ h1 {
     .nav__links {
         display: none;
     }
-    .nav__cta {
+    .nav__cta,
+    .nav__cta.magnetic {
         display: none;
+    }
+}
+
+/* Narrow nav: links scroll inside their own row instead of widening the page. */
+@media (min-width: 761px) and (max-width: 1100px) {
+    .nav__links {
+        min-width: 0;
+        margin: 0 14px;
+        gap: 16px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+    .nav__brand,
+    .nav__right {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+@media (max-width: 420px) {
+    .nav__brand {
+        font-size: 22px;
+        white-space: nowrap;
+    }
+    .nav__right {
+        gap: 6px;
     }
 }
 
@@ -620,6 +647,7 @@ html.is-embedded body {
 }
 .ask__input input {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     outline: none;
@@ -1479,7 +1507,7 @@ html.is-embedded body {
         padding: 60px var(--pad) 48px;
     }
     .ai-section__inner {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
     }
     .ai-section__sub {

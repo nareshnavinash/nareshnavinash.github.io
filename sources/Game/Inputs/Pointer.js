@@ -15,6 +15,7 @@ export class Pointer {
         this.isDown = false
         this.mode = Pointer.MODE_MOUSE
         this.upcomingDown = false
+        this.pendingDown = false
         this.hasMoved = false
         this.upcomingTouches = []
         this.touches = []
@@ -41,6 +42,7 @@ export class Pointer {
             this.mode = Pointer.MODE_MOUSE
 
             this.upcomingDown = true
+            this.pendingDown = true
 
             this.current.x = _event.clientX
             this.current.y = _event.clientY
@@ -86,6 +88,7 @@ export class Pointer {
 
                 this.mode = Pointer.MODE_TOUCH
                 this.upcomingDown = true
+                this.pendingDown = true
                 this.upcomingTouches = [..._event.touches]
 
                 // Calculate average
@@ -166,6 +169,16 @@ export class Pointer {
 
         // Define what has changed and trigger events
         this.hasMoved = this.delta.x !== 0 || this.delta.y !== 0
+
+        // A tap or click can start and end between two ticks (slow devices): still report the press
+        if (this.pendingDown) {
+            this.pendingDown = false
+
+            if (!this.isDown && !this.upcomingDown) {
+                this.isDown = true
+                this.events.trigger('down')
+            }
+        }
 
         if (this.upcomingDown !== this.isDown) {
             this.isDown = this.upcomingDown
