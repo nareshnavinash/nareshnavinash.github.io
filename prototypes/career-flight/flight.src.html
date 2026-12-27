@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Naresh Sekar — Founding Engineer / Engineering Manager</title>
-<meta name="claude:search" content="Homepage of Naresh Sekar, Founding Engineer / Engineering Manager at Picari. A home screen with live experience timers and a career timeline, then a 3D camera flight back through eleven years of work, from Picari in 2026 to Cognizant in 2015, with one procedural sculpture per role. Each stop lists the role, dates and what he built. Ends with about, experience in detail, skills, leadership, open source, writing, certifications and contact links.">
+<meta name="claude:search" content="Homepage of Naresh Sekar, Founding Engineer / Engineering Manager at Picari. A home screen with live experience timers and a career timeline, then a 3D camera flight back through eleven years of work, from Picari in 2026 to Cognizant in 2015, with one procedural sculpture per role. Each stop lists the role, dates, stack and what he built. The last screen opens sheets for writing, open source, certifications and contact; the Engineering Manager stop opens his leadership principles.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Naresh Sekar, Founding Engineer / Engineering Manager at Picari. 11+ years in software, previously Engineering Manager at TestGorilla. Career, leadership, open source and writing.">
 <meta name="author" content="Naresh Sekar">
@@ -109,7 +109,6 @@
     border-bottom: 1px solid rgba(184,181,214,0.2); opacity: 1; transition: opacity 0.25s linear;
   }
   html.fly .top::before { opacity: 0; }
-  html.fly.at-end .top::before { opacity: 1; }
   .brand {
     font-family: var(--display); font-weight: 300; font-size: 20px; letter-spacing: 0.01em;
     text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; gap: 10px;
@@ -134,6 +133,8 @@
   .h-role { font-family: var(--display); font-weight: 300; font-size: clamp(21px, min(2.3vw, 4.2vh), 33px); line-height: 1.15; margin: 12px 0 0; }
   .h-role i { font-style: normal; color: var(--peach); padding: 0 0.12em; }
   .home .tag { font-size: clamp(16px, 1.4vw, 20px); font-weight: 300; margin: 12px 0 0; max-width: 30em; }
+  .strengths { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: clamp(10px, 1.8vh, 16px) 0 0; padding: 0; }
+  .strengths li { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; padding: 5px 11px; border: 1px solid rgba(184,181,214,0.38); border-radius: 999px; background: rgba(8,8,24,0.55); }
   .stats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.6vh, 16px) 28px; margin: clamp(14px, 3vh, 28px) 0 0; padding: 0; }
   .stats .val { display: block; font-family: var(--display); font-weight: 300; font-size: clamp(21px, min(2.1vw, 3.6vh), 30px); line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stats .val small { font-size: 0.6em; color: var(--text2); }
@@ -182,8 +183,37 @@
   .s-facts li { font-size: clamp(13.5px, 1.9vh, 15px); line-height: 1.5; margin: 0 0 clamp(4px, 0.9vh, 8px); padding-left: 16px; position: relative; }
   .s-facts li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 1px; background: var(--c); }
   .s-note { font-family: var(--mono); font-size: 12px; color: var(--text2); margin: 12px 0 0; }
+  .s-tech { list-style: none; display: flex; flex-wrap: wrap; gap: 5px 6px; margin: clamp(6px, 1.3vh, 12px) 0 0; padding: 0; }
+  .s-tech li { font-family: var(--mono); font-size: 12px; line-height: 1.3; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 999px; color: var(--text); }
+  .s-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: clamp(8px, 1.6vh, 14px); }
+  .lead-btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; text-decoration: none;
+    border: 1px solid var(--c); color: var(--text); background: rgba(8,8,24,0.6);
+    font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.03em;
+  }
+  .lead-btn:hover { background: var(--c); color: var(--ink); }
+  .s-more { flex: 1 1 100%; }
+  .s-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em; color: var(--text); text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px; list-style: none; }
+  .s-more summary::-webkit-details-marker { display: none; }
+  .s-more summary:hover { color: var(--c); }
+  .s-more ul, .sheet-body .facts { list-style: none; margin: 6px 0 0; padding: 0; }
+  .s-more li, .sheet-body .facts li { font-size: 14.5px; line-height: 1.5; margin: 0 0 8px; padding-left: 16px; position: relative; }
+  .s-more li::before, .sheet-body .facts li::before { content: ''; position: absolute; left: 0; top: 0.66em; width: 7px; height: 1px; background: var(--c); }
+  .f-eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin: 0; }
+  .f-title { font-family: var(--display); font-weight: 200; font-size: clamp(32px, min(3.5vw, 7vh), 50px); line-height: 1.02; letter-spacing: -0.02em; margin: 8px 0 0; }
+  .f-edu { font-size: 14.5px; line-height: 1.45; margin: clamp(8px, 1.6vh, 14px) 0 0; padding-left: 14px; border-left: 2px solid var(--text2); }
+  .f-edu b { font-family: var(--mono); font-weight: 500; font-size: 13px; }
+  .tiles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: clamp(12px, 2.4vh, 22px) 0 0; padding: 0; }
+  .tile {
+    display: block; min-height: 66px; padding: 11px 14px 12px; text-decoration: none;
+    border: 1px solid rgba(184,181,214,0.28); border-left: 3px solid var(--c); border-radius: 4px; background: rgba(12,12,34,0.8);
+    transition: background 0.15s linear, border-color 0.15s linear;
+  }
+  .tile b { display: block; font-family: var(--display); font-weight: 300; font-size: 20px; line-height: 1.2; }
+  .tile span { display: block; font-family: var(--mono); font-size: 12px; line-height: 1.35; color: var(--text2); margin-top: 3px; }
+  .tile:hover, .tile.hot, .tile:focus-visible { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, #0c0c22); }
   .sys {
-    display: none; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 22px; margin-top: clamp(8px, 1.6vh, 14px);
+    display: none; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 0 22px;
     border: 0; border-radius: 999px; background: var(--c); color: var(--ink); cursor: pointer;
     font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: 0.03em;
   }
@@ -192,31 +222,28 @@
   .sys:hover { background: var(--text); }
   .sys svg { flex: none; }
 
-  .landing { position: relative; z-index: 3; padding: 40px clamp(20px, 6vw, 96px) 96px; }
-  .landing h2 { font-family: var(--display); font-weight: 200; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 10px; }
-  .landing h2.l-title { font-size: clamp(38px, 5vw, 76px); line-height: 1.02; letter-spacing: -0.02em; max-width: 14em; margin: 0; }
-  .landing .lede { font-size: 18px; font-weight: 300; max-width: 40em; margin: 18px 0 0; }
-  .secnav {
-    position: sticky; top: 72px; z-index: 4; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
-    margin: 30px calc(-1 * clamp(20px, 6vw, 96px)) 0; padding: 0 clamp(12px, 5.4vw, 88px);
-    background: rgba(8,8,24,0.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(184,181,214,0.2); border-bottom: 1px solid rgba(184,181,214,0.2);
-  }
-  .secnav::-webkit-scrollbar { display: none; }
-  .secnav a { flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 12px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em; text-decoration: none; color: var(--text2); }
-  .secnav a:hover { color: var(--peach); }
-  .sec { margin-top: 64px; scroll-margin-top: 136px; }
-  .sec-lede { font-size: 16px; line-height: 1.6; color: var(--text2); margin: 0 0 22px; max-width: 62em; }
-  .sec-foot { font-family: var(--mono); font-size: 12.5px; color: var(--text2); margin: 16px 0 0; }
+  /* ---------- sheets: on the plain page they are ordinary sections; in the flight they open over the scene ---------- */
+  .sheets { padding: 0 clamp(20px, 6vw, 96px) 96px; max-width: 1100px; }
+  .sheet { --c: var(--peach); margin-top: 64px; scroll-margin-top: 90px; }
+  .sheet-head h2 { font-family: var(--display); font-weight: 200; font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 14px; }
+  .sheet-close { display: none; }
+  html:not(.fly) #sheet-role, .veil { display: none; }
+  .sheet-lede { font-size: 15.5px; line-height: 1.55; color: var(--text2); margin: 0 0 18px; }
+  .sheet-sub { font-family: var(--mono); font-weight: 500; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); margin: 26px 0 10px; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 11.5em 1fr; gap: 4px 18px; padding: 11px 0; border-top: 1px solid rgba(184,181,214,0.22); font-size: 14.5px; line-height: 1.5; }
+  .rows b { font-family: var(--mono); font-weight: 500; font-size: 12.5px; color: var(--text2); padding-top: 2px; }
   .grid { display: grid; gap: 16px; }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .card {
-    --c: var(--peach);
     margin: 0; padding: 20px 22px 18px; border: 1px solid rgba(184,181,214,0.22); border-top: 2px solid var(--c);
     border-radius: 4px; background: rgba(8,8,24,0.62);
   }
   .card h3 { font-family: var(--display); font-weight: 300; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .card.mini { padding: 14px 16px 13px; }
+  .card.mini h3 { font-size: 18px; margin-bottom: 5px; }
+  .card.mini p { font-size: 14px; line-height: 1.45; color: var(--text2); }
   .card h3 a { text-decoration: none; }
   .card h3 a:hover { color: var(--c); }
   .card p { font-size: 14.5px; line-height: 1.55; margin: 0; }
@@ -225,7 +252,6 @@
   .more a { display: inline-block; padding: 8px 0; }
   .card.chat { margin-top: 16px; border-style: dashed; border-top-style: solid; --c: #9a6cff; }
   .card.book { margin-bottom: 16px; --c: #e0b030; }
-  .card.edu { margin-top: 16px; --c: #4488ff; }
   .role.wide { grid-column: 1 / -1; }
   .role h3 span { display: block; font-family: var(--mono); font-weight: 400; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); margin-top: 6px; }
   .role ul, .arts { list-style: none; margin: 0; padding: 0; }
@@ -236,19 +262,19 @@
   .arts a:hover { color: var(--peach); }
   .chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .chips li { font-size: 13.5px; padding: 6px 12px; border: 1px solid rgba(184,181,214,0.3); border-radius: 999px; }
-  .repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .repos li { padding: 16px 18px 12px; border: 1px solid rgba(184,181,214,0.22); border-radius: 4px; background: rgba(8,8,24,0.62); }
+  .repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .repos li { padding: 13px 15px 8px; border: 1px solid rgba(184,181,214,0.22); border-radius: 4px; background: rgba(8,8,24,0.62); }
   .repos h3 { display: inline; font-family: var(--display); font-weight: 400; font-size: 18px; margin: 0 10px 0 0; }
   .repos h3 a { text-decoration: none; }
   .repos h3 a:hover { color: var(--peach); }
   .repos i { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--peach); }
   .repos p { font-size: 14px; line-height: 1.5; margin: 8px 0 0; color: var(--text2); }
   .repos .more { color: var(--text); margin-top: 6px; }
-  .certs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 34px; }
+  .certs { list-style: none; margin: 0; padding: 0; }
   .certs li { padding: 11px 0; border-top: 1px solid rgba(184,181,214,0.22); }
   .certs b { display: block; font-weight: 500; font-size: 14.5px; }
   .certs span { display: block; font-family: var(--mono); font-size: 12px; color: var(--text2); margin-top: 2px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
   .links a, .again, .sys-site {
     display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
     border: 1px solid rgba(242,240,255,0.5); border-radius: 999px; text-decoration: none; color: var(--text);
@@ -259,7 +285,7 @@
   .links a.primary:hover { background: var(--text); border-color: var(--text); color: var(--ink); }
   .again { border-color: var(--peach); color: var(--peach); }
   .again:hover { background: var(--peach); color: var(--ink); }
-  .end-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  .end-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(12px, 2.4vh, 22px); }
 
   /* ---------- plain page: no JavaScript, or no WebGL ---------- */
   #gl, .scrim, #track, .rail, .again, .s-note { display: none; }
@@ -268,6 +294,7 @@
   .panel { margin: 0 0 64px; }
   .plain-note { font-family: var(--mono); font-size: 12.5px; color: var(--text2); margin: 0 0 18px; }
   html:not(.fly) .s-year { font-size: 64px; }
+  html:not(.fly) .final { padding-top: 24px; border-top: 1px solid rgba(184,181,214,0.22); }
 
   /* ---------- flight layout ---------- */
   html.fly .plain-note { display: none; }
@@ -299,18 +326,31 @@
     left: clamp(20px, 6vw, 96px); top: calc(50% + 28px); width: min(460px, 39vw);
     transform: translateY(-50%); transform-origin: left center; opacity: 0; visibility: hidden;
   }
-  html.fly .sys { pointer-events: auto; }
+  html.fly .sys, html.fly .lead-btn, html.fly .s-more summary, html.fly .tile, html.fly .again, html.fly .sys-site { pointer-events: auto; }
+  html.fly .s-more { flex: 0 1 auto; }
+  html.fly .s-more > ul { display: none; }
+  html.fly .sheets { padding: 0; max-width: none; }
+  html.fly .sheet {
+    display: none; position: fixed; z-index: 31; top: 0; right: 0; bottom: 0; width: min(700px, 94vw); margin: 0;
+    flex-direction: column; background: #0b0b20; border-left: 1px solid rgba(184,181,214,0.28); box-shadow: -30px 0 80px rgba(0,0,0,0.5);
+  }
+  html.fly .sheet.open { display: flex; animation: sheet-in 0.26s ease-out; }
+  html.fly .sheet-head {
+    flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px clamp(18px, 3vw, 32px) 14px; border-bottom: 1px solid rgba(184,181,214,0.22); border-top: 3px solid var(--c);
+  }
+  html.fly .sheet-head h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); }
+  html.fly .sheet-close {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(242,240,255,0.5); background: transparent; color: var(--text); font-family: var(--mono); font-size: 13px;
+  }
+  html.fly .sheet-close:hover { border-color: var(--c); color: var(--c); }
+  html.fly .sheet-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 20px clamp(18px, 3vw, 32px) 40px; }
+  html.fly.sheet-open .veil { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(4,4,14,0.62); }
+  @keyframes sheet-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
   html.fly .s-note { display: block; }
-  html.fly #track { display: block; height: calc(var(--step) * 8.5); pointer-events: none; }
-  html.fly .landing {
-    min-height: 100vh; background: rgba(8,8,24,0.78);
-    padding: clamp(80px, 12vh, 140px) max(130px, 6vw) 96px clamp(20px, 6vw, 96px);
-  }
-  html.fly .landing > .l-title { padding-top: 0; }
-  html.fly .landing::before {
-    content: ''; position: absolute; left: 0; right: 0; top: -140px; height: 140px; pointer-events: none;
-    background: linear-gradient(180deg, rgba(8,8,24,0), rgba(8,8,24,0.78));
-  }
+  html.fly #track { display: block; height: calc(var(--step) * 9); pointer-events: none; }
   html.fly .again { display: inline-flex; }
   html.fly.sys-open { overflow: hidden; }
 
@@ -337,18 +377,36 @@
   @media (max-height: 640px) and (min-width: 761px) and (orientation: landscape) {
     .rail button { height: 34px; }
     html.fly .s-note { display: none; }
-    html.fly .s-facts li:nth-child(3) { display: none; }
+    html.fly .s-facts li:nth-child(n+2) { display: none; }
+    html.fly .s-tech { display: none; }                       /* the stack is listed in "More about this role" */
+  }
+  @media (max-height: 740px) and (min-width: 761px) and (orientation: landscape) {
+    html.fly .strengths { display: none; }
+  }
+  @media (max-height: 820px) and (min-width: 761px) and (orientation: landscape) {
+    html.fly .s-facts li:nth-child(3) { display: none; }      /* every fact is in "More about this role" */
+    html.fly .s-note { display: none; }
   }
   /* phones, and tablets or windows held upright: the text sits under the scene, the rail becomes a bottom bar */
   @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
     .top { padding: 6px 8px 6px 16px; }
     .brand { font-size: 17px; }
     .top nav a { padding: 0 7px; font-size: 12px; }
-    .g2, .g3, .repos, .certs { grid-template-columns: 1fr; }
-    .role.wide ul { columns: 1; }
+    .g2, .g3, .repos { grid-template-columns: 1fr; }
     .card { padding: 16px 16px 14px; }
-    .secnav { top: 56px; }
-    .sec { margin-top: 48px; scroll-margin-top: 116px; }
+    .rows li { grid-template-columns: 1fr; }
+    html.fly .sheet { top: auto; left: 0; right: 0; width: auto; max-height: 86vh; max-height: 86svh; border-left: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -30px 80px rgba(0,0,0,0.5); }
+    html.fly .sheet.open { animation-name: sheet-up; }
+    html.fly .sheet-head { border-radius: 16px 16px 0 0; }
+    html.fly .s-tech { margin-top: 8px; flex-wrap: nowrap; overflow: hidden; }
+    html.fly .s-tech li { flex: none; }
+    html.fly .s-actions { margin-top: 8px; gap: 4px 8px; }
+    html.fly .sys, html.fly .lead-btn { min-height: 46px; padding: 0 16px; }
+    html.fly .s-facts li:nth-child(3) { display: none; }
+    html.fly .f-title { font-size: 30px; }
+    html.fly .tile { min-height: 58px; padding: 8px 12px 9px; }
+    html.fly .tile b { font-size: 18px; }
+    html.fly .again, html.fly .sys-site { min-height: 46px; padding: 0 14px; font-size: 12px; }
     .home { padding: 84px 20px 28px; }
     .stats { gap: 12px 16px; }
     .stats .t-clock { display: block; margin: 0; }
@@ -374,7 +432,6 @@
     html.fly .s-facts li { font-size: 13.5px; line-height: 1.4; margin-bottom: 5px; }
     html.fly .s-big .cap { font-size: 12px; }
     html.fly .s-note { display: none; }
-    html.fly .sys { margin-top: 8px; min-height: 46px; }
     html.fly .rail {
       top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; justify-content: safe center;
       overflow-x: auto; background: rgba(8,8,24,0.94); border-top: 1px solid rgba(184,181,214,0.25);
@@ -383,20 +440,21 @@
     html.fly .rail::-webkit-scrollbar { display: none; }
     .rail button { flex: 0 0 auto; min-width: 54px; height: 50px; justify-content: center; padding: 0 6px; flex-direction: column; gap: 5px; }
     .rail button[aria-current="true"]::after { width: 26px; }
-    html.fly .landing { padding-right: 20px; padding-bottom: 110px; }
   }
   @media (max-width: 760px) and (max-height: 760px) {
-    html.fly .s-facts li:nth-child(3) { display: none; }
+    html.fly .s-facts li:nth-child(n+2) { display: none; }
   }
   @media (max-width: 760px) and (max-height: 700px) {
     /* small phones: one fact per stop, the rest is in "Career in detail" */
-    html.fly .s-facts li:nth-child(2) { display: none; }
+    html.fly .s-tech { display: none; }
     html.fly .s-year { font-size: 48px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html.fly .cue svg { animation: none; }
     .rail button::after { transition: none; }
     html.fly #gl, html.fly .panels { transition: none; }
+    html.fly .sheet.open { animation: none; }
+    .tile { transition: none; }
   }
 </style>
 <noscript>
@@ -427,8 +485,8 @@
   <a class="brand" href="#top"><i></i>Naresh Sekar</a>
   <nav aria-label="Site">
     <a href="#stop-2026" data-goto="1">Career</a>
-    <a href="#about">About</a>
-    <a href="#links">Contact</a>
+    <a href="#home" data-goto="0">About</a>
+    <a href="#sheet-hello" data-sheet="hello">Contact</a>
   </nav>
 </header>
 
@@ -439,6 +497,11 @@
       <h1>Naresh Sekar</h1>
       <p class="h-role">Founding Engineer <i>/</i> Engineering Manager</p>
       <p class="tag">I build products end to end, with AI agents as my team.</p>
+      <ul class="strengths" aria-label="Strengths">
+        <li>End-to-End Product Engineering</li>
+        <li>AI Agents as a Team</li>
+        <li>Engineering Leadership &amp; Delivery</li>
+      </ul>
       <ul class="stats" aria-label="Key numbers">
         <li class="timer" data-since="2015-06-30T00:00:00Z"><b class="val"><span class="t-ymd">11+ years</span><span class="t-clock" aria-hidden="true"></span></b><span class="lbl">in software engineering, since June 30, 2015</span></li>
         <li class="timer" data-since="2023-08-01T00:00:00Z"><b class="val"><span class="t-ymd">3+ years</span><span class="t-clock" aria-hidden="true"></span></b><span class="lbl">leading human + AI teams since Aug 1, 2023</span></li>
@@ -482,7 +545,24 @@
         <li>Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.</li>
         <li>Moved the platform from Lovable to AWS with Terraform and a single Node.js backend.</li>
       </ul>
-      <button type="button" class="sys" data-role="picari">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Node.js</li><li>AWS</li><li>Terraform</li><li>MCP · OAuth 2.1</li><li>AI-agent pipelines</li><li>ClickHouse</li><li>Storybook</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="picari">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Founding and sole engineer. Built three core services from scratch: the recommendation engine, the backend for vendors and buyers, and the internal admin platform.</li>
+            <li>The recommendation engine is deterministic and explainable, with an evaluation harness measuring quality.</li>
+            <li>Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.</li>
+            <li>AI-agent pipelines research and enrich vendor profiles.</li>
+            <li>Moved the platform from Lovable to AWS with Terraform and a single Node.js backend.</li>
+            <li>CI/CD, staging, per-PR preview environments, gated production deploys with rollback, and observability.</li>
+            <li>Component library and design system: tokens, Storybook, accessibility checks in CI.</li>
+            <li>Redesigned the marketing website and rebuilt the public vendor directory.</li>
+            <li>Self-hosted ClickHouse as the single source for user analytics, production events and logs, with an admin BI console on top.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -500,7 +580,26 @@
         <li>Led engineers across Europe, Asia and the Americas; owned Stripe, Chargebee, HubSpot and 18 ATS platform integrations.</li>
         <li>Launched a credit-based pricing engine that meters and bills Generative AI usage (tokens / compute) per feature.</li>
       </ul>
-      <button type="button" class="sys" data-role="tg-em">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Claude Code</li><li>Tavus</li><li>LangFuse</li><li>Stripe</li><li>Chargebee</li><li>HubSpot</li><li>Amazon SQS</li><li>Datadog</li><li>Sentry</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="tg-em">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <a class="lead-btn" href="#sheet-lead" data-sheet="lead">How I lead</a>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Ran weekly 1:1s, wrote performance reviews, built career-growth plans and promotion cases, and was hiring manager for the team.</li>
+            <li>Led engineers across Europe, Asia and the Americas. The team owned onboarding, payments and subscriptions, and acted as the company platform team: all third-party integrations, pricing and login.</li>
+            <li>Collaborated with Product, Design, Sales, Marketing, GTM, and Finance to scope and prioritize projects aligned with business goals.</li>
+            <li>Launched a credit-based pricing engine that meters and bills Generative AI usage (tokens / compute) per feature.</li>
+            <li>Led the AI video interviewer built on Tavus, with a LangFuse evals framework scoring prompts in production.</li>
+            <li>Claude Code sub-agents in the dev workflow cut complex-epic cycle time to ~3 days.</li>
+            <li>Owned Stripe, Chargebee, HubSpot and 18 ATS platform integrations.</li>
+            <li>Reliability: zero tolerance for failed payments and billing errors; 8–24 hour SLAs for HubSpot and ATS integrations; Datadog and Sentry to Slack alerts to an on-call rotation.</li>
+            <li>HubSpot sync made fault-tolerant with Amazon SQS and dead-letter queues: failed events, including during HubSpot outages, are kept and replayed from the backlog.</li>
+            <li>Defined and tracked team OKRs and DORA metrics.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -518,7 +617,19 @@
         <li>HubSpot and Chargebee integrations syncing customer, subscription and billing data.</li>
         <li>k6 load tests and Lighthouse performance baselines.</li>
       </ul>
-      <button type="button" class="sys" data-role="tg-lead">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>CI/CD</li><li>k6</li><li>Lighthouse</li><li>HubSpot</li><li>Chargebee</li><li>Apollo.io</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="tg-lead">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Rebuilt CI/CD: releases went from bi-weekly to 5× a day.</li>
+            <li>HubSpot and Chargebee integrations syncing customer, subscription and billing data.</li>
+            <li>Apollo.io and in-house sales platform integrations tracking product usage per customer.</li>
+            <li>k6 load tests and Lighthouse performance baselines.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -536,7 +647,20 @@
         <li>Drag-and-drop, canvas-based page builder with configurable dynamic UI blocks.</li>
         <li>Per-event ticketing routes attendees into only the events they can join.</li>
       </ul>
-      <button type="button" class="sys" data-role="hopin">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Registration + ticketing</li><li>Canvas page builder</li><li>Release pipeline</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="hopin">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Replaced the legacy event registration system with a new registration and ticketing platform.</li>
+            <li>Drag-and-drop, canvas-based page builder with configurable dynamic UI blocks.</li>
+            <li>Per-event ticketing routes attendees into only the events they can join, with automated confirmation and reminder emails.</li>
+            <li>Release pipeline cut from 45 to ~15 minutes, enabling ~20 releases a day.</li>
+            <li>Interviewed candidates and mentored engineers.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -554,7 +678,18 @@
         <li>Tags stored in Amazon DynamoDB keyed by product ID; catalogues searchable by attribute.</li>
         <li>CI/CD for ML microservices on AWS with Jenkins and Spotinst.</li>
       </ul>
-      <button type="button" class="sys" data-role="vueai">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Computer vision</li><li>Amazon DynamoDB</li><li>AWS</li><li>Jenkins</li><li>Spotinst</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="vueai">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Integrated computer-vision models that auto-tag fashion product images on upload: category, colour, pattern, sleeve.</li>
+            <li>Tags stored in Amazon DynamoDB keyed by product ID; catalogues searchable by attribute.</li>
+            <li>CI/CD for ML microservices on AWS with Jenkins and Spotinst.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -572,7 +707,19 @@
         <li>Daily syncs from mutual fund (NAV) and Singapore stock market feeds.</li>
         <li>Retirement-planning and gold-investment trackers.</li>
       </ul>
-      <button type="button" class="sys" data-role="weinvest">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>GraphQL</li><li>NAV + stock feeds</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="weinvest">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Personalised portfolio dashboards.</li>
+            <li>GraphQL API.</li>
+            <li>Daily syncs from mutual fund (NAV) and Singapore stock market feeds.</li>
+            <li>Retirement-planning and gold-investment trackers.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -590,7 +737,19 @@
         <li>Browser-based calling on Twilio Voice APIs.</li>
         <li>Multi-tenant Ruby on Rails platform in regional data centres in the US, EU, India and Australia, with tenant isolation at query level.</li>
       </ul>
-      <button type="button" class="sys" data-role="freshworks">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Ruby on Rails</li><li>Twilio Voice</li><li>Multi-tenant</li><li>SSO</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="freshworks">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
+          <ul>
+            <li>Core engineer on Freshcaller, the cloud contact centre, from beta to GA.</li>
+            <li>Browser-based calling on Twilio Voice APIs; every call becomes a ticket.</li>
+            <li>Worked on a multi-tenant Ruby on Rails platform hosted in regional data centres in the US, EU, India and Australia, with tenant isolation at query level and dedicated databases for the largest customers such as Ola.</li>
+            <li>Freshdesk and Freshsales integrations; company-wide SSO.</li>
+          </ul>
+        </details>
+      </div>
       <p class="s-note">3D set piece is an illustration, not live data.</p>
     </article>
 
@@ -608,237 +767,193 @@
         <li>AJAX dynamic forms auto-filled from back-end lookups.</li>
         <li>CMMI Level 5 process.</li>
       </ul>
-      <button type="button" class="sys" data-role="cognizant">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <p class="s-note">3D set piece is an illustration, not live data.</p>
-    </article>
-
-  </div>
-
-  <div id="track" aria-hidden="true"></div>
-
-  <section class="landing" id="landing">
-    <h2 class="l-title">Eleven years, flown back to the start.</h2>
-    <p class="lede">Founding Engineer / Engineering Manager at Picari, previously Engineering Manager at TestGorilla. 11+ years in software.</p>
-    <nav class="secnav" aria-label="On this page">
-      <a href="#about">About</a><a href="#career-in-detail">Experience</a><a href="#skills">Skills</a><a href="#leadership">Leadership</a><a href="#open-source">Open source</a><a href="#writing">Writing</a><a href="#certifications">Certifications</a><a href="#links">Contact</a>
-    </nav>
-
-    <section class="sec" id="about">
-      <h2>About</h2>
-      <p class="sec-lede">I&#x27;m the founding and sole engineer at Picari, where my work spans the whole stack – from design system and website to recommendation engine, security, performance, and cloud infrastructure. I deliver with the help of AI coding agents so that one engineer can operate like a team. Before that, I spent over a decade across startups and scale-ups, most recently as an Engineering Manager at TestGorilla leading AI product work and AI-augmented development. That background in engineering leadership and shipping reliably at speed shapes how I build today: explainable systems, rigorous evals, automated guardrails, and production-grade infrastructure from day one.</p>
-      <div class="grid g3">
-        <div class="card"><h3>End-to-End Product Engineering</h3><p>Owning the whole stack as a founding engineer – design system and website, recommendation engine, security, performance, analytics, and AWS infrastructure-as-code.</p></div>
-        <div class="card"><h3>AI Agents as a Team</h3><p>Delivering with AI coding agents so one engineer operates like a team – plus shipping AI into the product itself: agent pipelines, evals, and MCP integrations.</p></div>
-        <div class="card"><h3>Engineering Leadership &amp; Delivery</h3><p>Shipping fast without breaking things – CI/CD, release engineering, observability, and risk-aware execution at scale.</p></div>
-      </div>
-      <div class="card chat" role="note">
-        <h3>Ask about Naresh</h3>
-        <p>AI chat connects here on the live site. It is not running in this prototype.</p>
-      </div>
-    </section>
-
-    <section class="sec" id="career-in-detail">
-      <h2>Experience in detail</h2>
-      <p class="sec-lede">Every role in full, newest first. The same facts sit behind each stop of the flight.</p>
-      <div class="grid g2">
-        <div class="card role wide" style="--c:#ff7744">
-          <h3><a href="https://picari.ai" target="_blank" rel="noopener">Picari</a> <span>Founding Engineer / Engineering Manager</span></h3>
-          <p class="when"><time datetime="2026-08">Aug 2026</time> – present · Remote</p>
-          <ul>
-            <li>Founding and sole engineer. Built three core services from scratch: the recommendation engine, the backend for vendors and buyers, and the internal admin platform.</li>
-            <li>The recommendation engine is deterministic and explainable, with an evaluation harness measuring quality.</li>
-            <li>Shipped an MCP integration with OAuth 2.1 so customers use Picari from their own AI assistants.</li>
-            <li>AI-agent pipelines research and enrich vendor profiles.</li>
-            <li>Moved the platform from Lovable to AWS with Terraform and a single Node.js backend.</li>
-            <li>CI/CD, staging, per-PR preview environments, gated production deploys with rollback, and observability.</li>
-            <li>Component library and design system: tokens, Storybook, accessibility checks in CI.</li>
-            <li>Redesigned the marketing website and rebuilt the public vendor directory.</li>
-            <li>Self-hosted ClickHouse as the single source for user analytics, production events and logs, with an admin BI console on top.</li>
-          </ul>
-        </div>
-        <div class="card role wide" style="--c:#00b880">
-          <h3><a href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a> <span>Engineering Manager</span></h3>
-          <p class="when"><time datetime="2023-08">Aug 2023</time> – <time datetime="2026-08">Aug 2026</time> · Remote</p>
-          <ul>
-            <li>Ran weekly 1:1s, wrote performance reviews, built career-growth plans and promotion cases, and was hiring manager for the team.</li>
-            <li>Led engineers across Europe, Asia and the Americas. The team owned onboarding, payments and subscriptions, and acted as the company platform team: all third-party integrations, pricing and login.</li>
-            <li>Collaborated with Product, Design, Sales, Marketing, GTM, and Finance to scope and prioritize projects aligned with business goals.</li>
-            <li>Launched a credit-based pricing engine that meters and bills Generative AI usage (tokens / compute) per feature.</li>
-            <li>Led the AI video interviewer built on Tavus, with a LangFuse evals framework scoring prompts in production.</li>
-            <li>Claude Code sub-agents in the dev workflow cut complex-epic cycle time to ~3 days.</li>
-            <li>Owned Stripe, Chargebee, HubSpot and 18 ATS platform integrations.</li>
-            <li>Reliability: zero tolerance for failed payments and billing errors; 8–24 hour SLAs for HubSpot and ATS integrations; Datadog and Sentry to Slack alerts to an on-call rotation.</li>
-            <li>HubSpot sync made fault-tolerant with Amazon SQS and dead-letter queues: failed events, including during HubSpot outages, are kept and replayed from the backlog.</li>
-            <li>Defined and tracked team OKRs and DORA metrics.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#ff7744">
-          <h3><a href="https://www.testgorilla.com" target="_blank" rel="noopener">TestGorilla</a> <span>Lead Software Development Engineer</span></h3>
-          <p class="when"><time datetime="2022-04">Apr 2022</time> – <time datetime="2023-08">Aug 2023</time> · Remote</p>
-          <ul>
-            <li>Rebuilt CI/CD: releases went from bi-weekly to 5× a day.</li>
-            <li>HubSpot and Chargebee integrations syncing customer, subscription and billing data.</li>
-            <li>Apollo.io and in-house sales platform integrations tracking product usage per customer.</li>
-            <li>k6 load tests and Lighthouse performance baselines.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#4488ff">
-          <h3><a href="https://hopin.com" target="_blank" rel="noopener">Hopin</a> <span>Senior Software Development Engineer</span></h3>
-          <p class="when"><time datetime="2021-02">Feb 2021</time> – <time datetime="2022-03">Mar 2022</time> · Remote</p>
-          <ul>
-            <li>Replaced the legacy event registration system with a new registration and ticketing platform.</li>
-            <li>Drag-and-drop, canvas-based page builder with configurable dynamic UI blocks.</li>
-            <li>Per-event ticketing routes attendees into only the events they can join, with automated confirmation and reminder emails.</li>
-            <li>Release pipeline cut from 45 to ~15 minutes, enabling ~20 releases a day.</li>
-            <li>Interviewed candidates and mentored engineers.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#9a6cff">
-          <h3><a href="https://vue.ai" target="_blank" rel="noopener">Vue.ai</a> <span>Software Development Engineer</span></h3>
-          <p class="when"><time datetime="2020-03">Mar 2020</time> – <time datetime="2021-02">Feb 2021</time> · Chennai</p>
-          <ul>
-            <li>Integrated computer-vision models that auto-tag fashion product images on upload: category, colour, pattern, sleeve.</li>
-            <li>Tags stored in Amazon DynamoDB keyed by product ID; catalogues searchable by attribute.</li>
-            <li>CI/CD for ML microservices on AWS with Jenkins and Spotinst.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#e0b030">
-          <h3><a href="https://weinvest.net" target="_blank" rel="noopener">WeInvest</a> <span>Software Development Engineer</span></h3>
-          <p class="when"><time datetime="2019-01">Jan 2019</time> – <time datetime="2020-02">Feb 2020</time> · Chennai</p>
-          <ul>
-            <li>Personalised portfolio dashboards.</li>
-            <li>GraphQL API.</li>
-            <li>Daily syncs from mutual fund (NAV) and Singapore stock market feeds.</li>
-            <li>Retirement-planning and gold-investment trackers.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#00b880">
-          <h3><a href="https://www.freshworks.com" target="_blank" rel="noopener">Freshworks</a> <span>Software Engineer</span></h3>
-          <p class="when"><time datetime="2017-06">Jun 2017</time> – <time datetime="2019-01">Jan 2019</time> · Chennai</p>
-          <ul>
-            <li>Core engineer on Freshcaller, the cloud contact centre, from beta to GA.</li>
-            <li>Browser-based calling on Twilio Voice APIs; every call becomes a ticket.</li>
-            <li>Worked on a multi-tenant Ruby on Rails platform hosted in regional data centres in the US, EU, India and Australia, with tenant isolation at query level and dedicated databases for the largest customers such as Ola.</li>
-            <li>Freshdesk and Freshsales integrations; company-wide SSO.</li>
-          </ul>
-        </div>
-        <div class="card role" style="--c:#4488ff">
-          <h3><a href="https://www.cognizant.com" target="_blank" rel="noopener">Cognizant</a> <span>Programmer Analyst</span></h3>
-          <p class="when"><time datetime="2015-06">Jun 2015</time> – <time datetime="2017-06">Jun 2017</time> · Chennai</p>
+      <ul class="s-tech" aria-label="Stack in this role"><li>Java</li><li>AJAX</li><li>Mainframe migration</li></ul>
+      <div class="s-actions">
+        <button type="button" class="sys" data-role="cognizant">See the system I built <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <details class="s-more" open>
+          <summary>More about this role</summary>
           <ul>
             <li>Moved Chubb Insurance’s mainframe claims and billing applications to a Java web application.</li>
             <li>AJAX dynamic forms auto-filled from back-end lookups.</li>
             <li>CMMI Level 5 process.</li>
           </ul>
-        </div>
+        </details>
       </div>
-    </section>
+      <p class="s-note">3D set piece is an illustration, not live data.</p>
+    </article>
 
-    <section class="sec" id="skills">
-      <h2>Skills</h2>
-      <div class="grid g2">
-        <div class="card"><h3>Languages</h3><ul class="chips"><li>TypeScript / Node.js</li><li>Python</li><li>Ruby</li></ul></div>
-        <div class="card"><h3>AI Stack</h3><ul class="chips"><li>AI Coding Agents (Claude Code workflows)</li><li>Agent Pipelines &amp; MCP (OAuth 2.1)</li><li>LLM Evals &amp; RAG Architecture</li><li>Recommendation Engines &amp; Eval Harnesses</li></ul></div>
-        <div class="card"><h3>Cloud &amp; Infrastructure</h3><ul class="chips"><li>AWS (Solutions Architect)</li><li>Infrastructure as Code (Terraform)</li><li>Docker &amp; Kubernetes</li><li>CI/CD, Preview Envs &amp; Gated Deploys</li><li>Amazon SQS &amp; DynamoDB</li><li>Observability &amp; On-call (Datadog, Sentry)</li></ul></div>
-        <div class="card"><h3>Design Systems, Data &amp; Performance</h3><ul class="chips"><li>Design Systems (Tokens, Storybook, a11y in CI)</li><li>Product Analytics &amp; BI (ClickHouse, Mixpanel, Snowflake)</li><li>Performance Engineering (k6, Lighthouse)</li><li>E2E Automation (Playwright, Cypress)</li></ul></div>
-      </div>
-    </section>
-
-    <section class="sec" id="leadership">
-      <h2>Leadership</h2>
-      <p class="sec-lede">How I build teams, ship products, and drive impact.</p>
-      <div class="grid g3">
-        <div class="card"><h3>AI-Augmented Engineering</h3><p>Embedding AI tools and workflows into every stage of the SDLC – from code generation and review to intelligent testing and deployment.</p></div>
-        <div class="card"><h3>Team Growth</h3><p>Investing in people through mentorship, clear career ladders, and creating psychological safety that empowers engineers to take bold bets.</p></div>
-        <div class="card"><h3>Strategic Planning</h3><p>Translating business goals into engineering roadmaps with clear milestones, measurable outcomes, and adaptive execution.</p></div>
-        <div class="card"><h3>Cross-functional Collaboration</h3><p>Breaking silos between product, design, and engineering to align on shared outcomes. Building bridges across distributed teams and time zones.</p></div>
-        <div class="card"><h3>Operational Excellence</h3><p>Driving reliability through SLOs, incident management, runbooks, and a culture of blameless post-mortems and continuous improvement.</p></div>
-        <div class="card"><h3>Data-Driven Decisions</h3><p>Using engineering metrics, user data, and experimentation to prioritize ruthlessly and make confident product and technical decisions.</p></div>
-      </div>
-    </section>
-
-    <section class="sec" id="open-source">
-      <h2>Open source</h2>
-      <p class="sec-lede">42 public repositories on GitHub; packages published on npm, PyPI and RubyGems.</p>
-      <ul class="repos">
-        <li><h3><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener">PyRest-Python</a></h3><i>Python</i><p>REST API automation framework with snap mode, includes comparing image files</p><p class="more"><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/PyRest-Python/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener">newman-run</a></h3><i>JavaScript</i><p>Run multiple postman collections along with predefined configs using a single feed file.</p><p class="more"><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/newman-run/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener">GhostEdit</a></h3><i>TypeScript</i><p>Free, open-source AI grammar checker. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener">Cypress-PageObjectModel</a></h3><i>JavaScript</i><p>Page Object Model framework using Cypress</p><p class="more"><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/Cypress-PageObjectModel/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener">bonsai</a></h3><i>Go</i><p>CLI for running prism-ml&#x27;s 1-bit Bonsai models locally. Auto-manages llama.cpp server, downloads from HuggingFace, exposes OpenAI-compatible API.</p><p class="more"><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/bonsai/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener">GhostEdit-mac-app</a></h3><i>Swift</i><p>Free, open-source AI grammar checker for macOS. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit-mac-app/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener">tneb-solar</a></h3><i>TypeScript</i><p>TNEB Solar — Net metering bill tracker for Tamil Nadu rooftop solar consumers.</p><p class="more"><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/tneb-solar/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener">chirp</a></h3><i>Dart</i><p>Chirp - Free, cross-platform digital wellness app with smart break reminders, Pomodoro timer, blink &amp; posture nudges, health score.</p><p class="more"><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/chirp/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener">dobbe-mcp</a></h3><i>TypeScript</i><p>AI-powered MCP server + Claude Code skills - scan vulnerabilities, fix dependencies, review PRs, generate tests, triage incidents, track DORA metrics</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe-mcp/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener">dobbe</a></h3><i>Python</i><p>CLI that runs Claude Code agents to autonomously scan, fix, and verify vulnerable dependencies</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener">aDictive</a></h3><i>TypeScript</i><p>Free, open-source alternative to Wispr Flow, local-first voice-to-text with whisper.cpp (offline) and optional Groq cloud transcription</p><p class="more"><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/aDictive/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-        <li><h3><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener">shelldone</a></h3><i>Shell</i><p>shelldone - terminal notifications for long-running commands. Desktop alerts, sounds, Slack, Discord, Telegram, Email, WhatsApp.</p><p class="more"><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/shelldone/" target="_blank" rel="noopener">Project page ↗</a></p></li>
-      </ul>
-      <ul class="links small">
-        <li><a href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="https://www.npmjs.com/~nareshnavinash" target="_blank" rel="noopener">npm ↗</a></li>
-        <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI ↗</a></li>
-        <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
-      </ul>
-    </section>
-
-    <section class="sec" id="writing">
-      <h2>Writing</h2>
-      <div class="card book">
-        <h3>Management In Action</h3>
-        <p class="when">by Naresh Sekar · Published on Amazon Kindle</p>
-        <p>A hands-on guide to effective engineering management – covering team building, decision-making, stakeholder alignment, and leadership practices that drive real impact in fast-paced technology organizations.</p>
-        <p class="more"><a href="https://www.amazon.com/s?i=digital-text&amp;rh=p_27%3ANaresh%2BSekar" target="_blank" rel="noopener">View on Amazon ↗</a> · <a href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">Read on Medium ↗</a></p>
-      </div>
-      <div class="grid g2">
-        <div class="card"><h3>Pinned articles</h3><ul class="arts"><li><a href="https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74" target="_blank" rel="noopener">An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI</a></li><li><a href="https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8" target="_blank" rel="noopener">You’re Paying for Claude Max. But Are You Actually Using It?</a></li><li><a href="https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39" target="_blank" rel="noopener">I Replaced Grammarly with Local AI with 3 days of Vibe coding</a></li><li><a href="https://medium.com/@nareshnavinash/why-i-ditched-grammarly-to-build-my-own-ai-writing-assistant-6504278ca754" target="_blank" rel="noopener">Why I Ditched Grammarly to Build My Own AI Writing Assistant</a></li><li><a href="https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b" target="_blank" rel="noopener">A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt</a></li><li><a href="https://medium.com/@nareshnavinash/can-our-economy-grow-forever-on-a-finite-planet-39c0b1134023" target="_blank" rel="noopener">Can Our Economy Grow Forever on a Finite Planet?</a></li></ul></div>
-        <div class="card"><h3>Latest articles</h3><ul class="arts"><li><a href="https://medium.com/@nareshnavinash/my-daughter-asked-why-those-fans-were-showing-their-fingers-91c1bd419f14" target="_blank" rel="noopener">My Daughter Asked Why Those Fans Were Showing Their Fingers.</a></li><li><a href="https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c" target="_blank" rel="noopener">How Spotify Rewrote the Rules of Agile at Scale</a></li><li><a href="https://medium.com/@nareshnavinash/beyond-the-box-dominos-recipe-for-a-successful-project-landing-e9b3f0458e9f" target="_blank" rel="noopener">Beyond the Box: Domino’s Recipe for a Successful Project Landing</a></li><li><a href="https://medium.com/@nareshnavinash/vision-without-sight-the-google-glass-lesson-in-project-landings-eb2974180a09" target="_blank" rel="noopener">Vision Without Sight: The Google Glass Lesson in Project Landings</a></li><li><a href="https://medium.com/@nareshnavinash/project-landing-disneys-billion-dollar-wristband-94d95de16887" target="_blank" rel="noopener">Project Landing: Disney’s Billion-Dollar Wristband</a></li><li><a href="https://medium.com/@nareshnavinash/taming-the-ai-tongue-f7e92333e306" target="_blank" rel="noopener">Taming the AI Tongue</a></li></ul></div>
-      </div>
-      <p class="sec-foot">850+ posts written on Medium, about engineering management, AI, and software delivery.</p>
-    </section>
-
-    <section class="sec" id="certifications">
-      <h2>Certifications and education</h2>
-      <ul class="certs">
-        <li><b>AWS Certified Solutions Architect – Associate</b><span>Amazon Web Services (AWS)</span></li>
-        <li><b>Strategic Business Analytics</b><span>ESSEC Business School</span></li>
-        <li><b>AI For Business Specialization</b><span>University of Pennsylvania</span></li>
-        <li><b>Google Project Management Specialization</b><span>Google</span></li>
-        <li><b>Engineering Project Management</b><span>Rice University</span></li>
-        <li><b>Strategic Technology Management Specialization</b><span>Gies College of Business – University of Illinois Urbana-Champaign</span></li>
-        <li><b>Strategic Leadership and Management Specialization</b><span>Gies College of Business – University of Illinois Urbana-Champaign</span></li>
-        <li><b>Engineering Management, Technical Strategy &amp; Scaling Product Delivery</b><span>Reforge</span></li>
-        <li><b>Cisco Certified Network Professional (CCNP)</b><span>Cisco Networking Academy</span></li>
-        <li><b>Cisco Certified Network Associate Industrial (CCNA I)</b><span>Cisco Networking Academy</span></li>
-        <li><b>Business English Certificate – Vantage</b><span>University of Cambridge</span></li>
-      </ul>
-      <div class="card edu">
-        <h3>Education</h3>
-        <p><b>Bachelor of Engineering – Electronics &amp; Communication</b></p>
-        <p class="when">Anna University · 2011–2015 · Chennai, India</p>
-      </div>
-    </section>
-
-    <section class="sec" id="links">
-      <h2>Say hello</h2>
-      <p class="sec-lede">Open to conversations about engineering leadership, AI, and collaboration.</p>
-      <ul class="links">
-        <li><a href="https://www.linkedin.com/in/nareshnavinash/" target="_blank" rel="noopener" class="primary">Message me on LinkedIn ↗</a></li>
-        <li><a href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">Medium ↗</a></li>
-        <li><a href="https://x.com/navinashnaresh" target="_blank" rel="noopener">X ↗</a></li>
-        <li><a href="https://www.npmjs.com/~nareshnavinash" target="_blank" rel="noopener">npm ↗</a></li>
-        <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI ↗</a></li>
-        <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
-        <li><a href="https://nareshnavinash.github.io/world.html" target="_blank" rel="noopener">Drive the 3D world ↗</a></li>
+    <section class="panel stop final" id="more" data-color="#b8b5d6" style="--c:#b8b5d6">
+      <p class="f-eyebrow">Where the road starts</p>
+      <h2 class="f-title">Beyond the day job</h2>
+      <p class="f-edu"><b>2011–2015</b> · B.E. Electronics &amp; Communication, Anna University, Chennai</p>
+      <ul class="tiles">
+        <li><a class="tile" href="#sheet-writing" data-sheet="writing" data-obj="0" style="--c:#e0b030"><b>Writing</b><span>1 book · 850+ posts</span></a></li>
+        <li><a class="tile" href="#sheet-open-source" data-sheet="open-source" data-obj="1" style="--c:#00b880"><b>Open source</b><span>12 repos · 3 registries</span></a></li>
+        <li><a class="tile" href="#sheet-certifications" data-sheet="certifications" data-obj="2" style="--c:#9a6cff"><b>Certifications</b><span>11 certifications</span></a></li>
+        <li><a class="tile" href="#sheet-hello" data-sheet="hello" data-obj="3" style="--c:#ff7744"><b>Say hello</b><span>LinkedIn + 7 more links</span></a></li>
       </ul>
       <div class="end-actions">
         <button type="button" class="again" id="again">↑ Fly again</button>
         <button type="button" class="sys-site" data-role="site">See how this site works →</button>
       </div>
     </section>
-  </section>
+  </div>
+
+  <div id="track" aria-hidden="true"></div>
+
+  <div class="sheets" id="sheets">
+    <section class="sheet" id="sheet-lead" aria-labelledby="sheet-lead-h" style="--c:#00b880">
+      <div class="sheet-head">
+        <h2 id="sheet-lead-h">How I lead</h2>
+        <button type="button" class="sheet-close" aria-label="Close How I lead">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-lede">How I build teams, ship products, and drive impact.</p>
+        <div class="grid g2">
+          <div class="card mini"><h3>AI-Augmented Engineering</h3><p>Embedding AI tools and workflows into every stage of the SDLC.</p></div>
+          <div class="card mini"><h3>Team Growth</h3><p>Investing in people through mentorship, clear career ladders, and creating psychological safety.</p></div>
+          <div class="card mini"><h3>Strategic Planning</h3><p>Translating business goals into engineering roadmaps with clear milestones.</p></div>
+          <div class="card mini"><h3>Cross-functional Collaboration</h3><p>Breaking silos between product, design, and engineering to align on shared outcomes.</p></div>
+          <div class="card mini"><h3>Operational Excellence</h3><p>Driving reliability through SLOs, incident management, runbooks, and a culture of blameless post-mortems.</p></div>
+          <div class="card mini"><h3>Data-Driven Decisions</h3><p>Using engineering metrics, user data, and experimentation to prioritize ruthlessly.</p></div>
+        </div>
+        <h3 class="sheet-sub">In practice</h3>
+        <ul class="rows">
+          <li><b>TestGorilla · Engineering Manager</b><span>Ran weekly 1:1s, wrote performance reviews, built career-growth plans and promotion cases, and was hiring manager for the team.</span></li>
+          <li><b>Distributed team</b><span>Led engineers across Europe, Asia and the Americas.</span></li>
+          <li><b>Across the business</b><span>Collaborated with Product, Design, Sales, Marketing, GTM, and Finance to scope and prioritize projects aligned with business goals.</span></li>
+          <li><b>Measured delivery</b><span>Defined and tracked team OKRs and DORA metrics.</span></li>
+          <li><b>Hopin · Senior SDE</b><span>Interviewed candidates and mentored engineers.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet-writing" aria-labelledby="sheet-writing-h" style="--c:#e0b030">
+      <div class="sheet-head">
+        <h2 id="sheet-writing-h">Writing</h2>
+        <button type="button" class="sheet-close" aria-label="Close Writing">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="card book">
+          <h3>Management In Action</h3>
+          <p class="when">by Naresh Sekar · Published on Amazon Kindle</p>
+          <p>A hands-on guide to effective engineering management – covering team building, decision-making, stakeholder alignment, and leadership practices that drive real impact in fast-paced technology organizations.</p>
+          <p class="more"><a href="https://www.amazon.com/s?i=digital-text&amp;rh=p_27%3ANaresh%2BSekar" target="_blank" rel="noopener">View the book on Amazon ↗</a> · <a href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">All 850+ posts on Medium ↗</a></p>
+        </div>
+        <h3 class="sheet-sub">Pinned articles</h3>
+        <ul class="arts">
+          <li><a href="https://medium.com/@nareshnavinash/an-8b-model-that-fits-in-1-2-gb-changed-how-i-think-about-local-ai-78665d154f74" target="_blank" rel="noopener">An 8B Model That Fits in 1.2 GB Changed How I Think About Local AI</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/youre-paying-for-claude-max-but-are-you-actually-using-it-8125696d96f8" target="_blank" rel="noopener">You’re Paying for Claude Max. But Are You Actually Using It?</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/i-replaced-grammarly-with-local-ai-with-3-days-of-vibe-coding-72724bc37a39" target="_blank" rel="noopener">I Replaced Grammarly with Local AI with 3 days of Vibe coding</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/why-i-ditched-grammarly-to-build-my-own-ai-writing-assistant-6504278ca754" target="_blank" rel="noopener">Why I Ditched Grammarly to Build My Own AI Writing Assistant</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/a-fine-tuned-grammar-model-lost-to-a-1-bit-llm-with-a-two-sentence-prompt-bf1a6376f03b" target="_blank" rel="noopener">A Fine-Tuned Grammar Model Lost to a 1-Bit LLM With a Two-Sentence Prompt</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/can-our-economy-grow-forever-on-a-finite-planet-39c0b1134023" target="_blank" rel="noopener">Can Our Economy Grow Forever on a Finite Planet?</a></li>
+        </ul>
+        <h3 class="sheet-sub">Latest articles</h3>
+        <ul class="arts">
+          <li><a href="https://medium.com/@nareshnavinash/my-daughter-asked-why-those-fans-were-showing-their-fingers-91c1bd419f14" target="_blank" rel="noopener">My Daughter Asked Why Those Fans Were Showing Their Fingers.</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/how-spotify-rewrote-the-rules-of-agile-at-scale-90b6f870823c" target="_blank" rel="noopener">How Spotify Rewrote the Rules of Agile at Scale</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/beyond-the-box-dominos-recipe-for-a-successful-project-landing-e9b3f0458e9f" target="_blank" rel="noopener">Beyond the Box: Domino’s Recipe for a Successful Project Landing</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/vision-without-sight-the-google-glass-lesson-in-project-landings-eb2974180a09" target="_blank" rel="noopener">Vision Without Sight: The Google Glass Lesson in Project Landings</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/project-landing-disneys-billion-dollar-wristband-94d95de16887" target="_blank" rel="noopener">Project Landing: Disney’s Billion-Dollar Wristband</a></li>
+          <li><a href="https://medium.com/@nareshnavinash/taming-the-ai-tongue-f7e92333e306" target="_blank" rel="noopener">Taming the AI Tongue</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet-open-source" aria-labelledby="sheet-open-source-h" style="--c:#00b880">
+      <div class="sheet-head">
+        <h2 id="sheet-open-source-h">Open source</h2>
+        <button type="button" class="sheet-close" aria-label="Close Open source">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-lede">42 public repositories on GitHub; packages published on npm, PyPI and RubyGems.</p>
+        <ul class="repos">
+          <li><h3><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener">PyRest-Python</a></h3><i>Python</i><p>REST API automation framework with snap mode, includes comparing image files</p><p class="more"><a href="https://github.com/nareshnavinash/PyRest-Python" target="_blank" rel="noopener" aria-label="PyRest-Python on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/PyRest-Python/" target="_blank" rel="noopener" aria-label="PyRest-Python project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener">newman-run</a></h3><i>JavaScript</i><p>Run multiple postman collections along with predefined configs using a single feed file.</p><p class="more"><a href="https://github.com/nareshnavinash/newman-run" target="_blank" rel="noopener" aria-label="newman-run on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/newman-run/" target="_blank" rel="noopener" aria-label="newman-run project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener">GhostEdit</a></h3><i>TypeScript</i><p>Free, open-source AI grammar checker. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit" target="_blank" rel="noopener" aria-label="GhostEdit on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit/" target="_blank" rel="noopener" aria-label="GhostEdit project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener">Cypress-PageObjectModel</a></h3><i>JavaScript</i><p>Page Object Model framework using Cypress</p><p class="more"><a href="https://github.com/nareshnavinash/Cypress-PageObjectModel" target="_blank" rel="noopener" aria-label="Cypress-PageObjectModel on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/Cypress-PageObjectModel/" target="_blank" rel="noopener" aria-label="Cypress-PageObjectModel project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener">bonsai</a></h3><i>Go</i><p>CLI for running prism-ml&#x27;s 1-bit Bonsai models locally.</p><p class="more"><a href="https://github.com/nareshnavinash/bonsai" target="_blank" rel="noopener" aria-label="bonsai on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/bonsai/" target="_blank" rel="noopener" aria-label="bonsai project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener">GhostEdit-mac-app</a></h3><i>Swift</i><p>Free, open-source AI grammar checker for macOS. Fix grammar, spelling, and punctuation in any app with a single hotkey.</p><p class="more"><a href="https://github.com/nareshnavinash/GhostEdit-mac-app" target="_blank" rel="noopener" aria-label="GhostEdit-mac-app on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/GhostEdit-mac-app/" target="_blank" rel="noopener" aria-label="GhostEdit-mac-app project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener">tneb-solar</a></h3><i>TypeScript</i><p>TNEB Solar — Net metering bill tracker for Tamil Nadu rooftop solar consumers.</p><p class="more"><a href="https://github.com/nareshnavinash/tneb-solar" target="_blank" rel="noopener" aria-label="tneb-solar on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/tneb-solar/" target="_blank" rel="noopener" aria-label="tneb-solar project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener">chirp</a></h3><i>Dart</i><p>Chirp - Free, cross-platform digital wellness app with smart break reminders, Pomodoro timer, blink &amp; posture nudges.</p><p class="more"><a href="https://github.com/nareshnavinash/chirp" target="_blank" rel="noopener" aria-label="chirp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/chirp/" target="_blank" rel="noopener" aria-label="chirp project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener">dobbe-mcp</a></h3><i>TypeScript</i><p>AI-powered MCP server + Claude Code skills - scan vulnerabilities, fix dependencies, review PRs, generate tests.</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe-mcp" target="_blank" rel="noopener" aria-label="dobbe-mcp on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe-mcp/" target="_blank" rel="noopener" aria-label="dobbe-mcp project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener">dobbe</a></h3><i>Python</i><p>CLI that runs Claude Code agents to autonomously scan, fix, and verify vulnerable dependencies</p><p class="more"><a href="https://github.com/nareshnavinash/dobbe" target="_blank" rel="noopener" aria-label="dobbe on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/dobbe/" target="_blank" rel="noopener" aria-label="dobbe project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener">aDictive</a></h3><i>TypeScript</i><p>Free, open-source alternative to Wispr Flow, local-first voice-to-text with whisper.cpp (offline) and optional Groq…</p><p class="more"><a href="https://github.com/nareshnavinash/aDictive" target="_blank" rel="noopener" aria-label="aDictive on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/aDictive/" target="_blank" rel="noopener" aria-label="aDictive project page">Project page ↗</a></p></li>
+          <li><h3><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener">shelldone</a></h3><i>Shell</i><p>shelldone - terminal notifications for long-running commands.</p><p class="more"><a href="https://github.com/nareshnavinash/shelldone" target="_blank" rel="noopener" aria-label="shelldone on GitHub">GitHub ↗</a> · <a href="https://nareshnavinash.github.io/shelldone/" target="_blank" rel="noopener" aria-label="shelldone project page">Project page ↗</a></p></li>
+        </ul>
+        <ul class="links small">
+          <li><a href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub profile ↗</a></li>
+          <li><a href="https://www.npmjs.com/~nareshnavinash" target="_blank" rel="noopener">npm packages ↗</a></li>
+          <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI packages ↗</a></li>
+          <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet-certifications" aria-labelledby="sheet-certifications-h" style="--c:#9a6cff">
+      <div class="sheet-head">
+        <h2 id="sheet-certifications-h">Certifications</h2>
+        <button type="button" class="sheet-close" aria-label="Close Certifications">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+        <ul class="certs">
+          <li><b>AWS Certified Solutions Architect – Associate</b><span>Amazon Web Services (AWS)</span></li>
+          <li><b>Strategic Business Analytics</b><span>ESSEC Business School</span></li>
+          <li><b>AI For Business Specialization</b><span>University of Pennsylvania</span></li>
+          <li><b>Google Project Management Specialization</b><span>Google</span></li>
+          <li><b>Engineering Project Management</b><span>Rice University</span></li>
+          <li><b>Strategic Technology Management Specialization</b><span>Gies College of Business – University of Illinois Urbana-Champaign</span></li>
+          <li><b>Strategic Leadership and Management Specialization</b><span>Gies College of Business – University of Illinois Urbana-Champaign</span></li>
+          <li><b>Engineering Management, Technical Strategy &amp; Scaling Product Delivery</b><span>Reforge</span></li>
+          <li><b>Cisco Certified Network Professional (CCNP)</b><span>Cisco Networking Academy</span></li>
+          <li><b>Cisco Certified Network Associate Industrial (CCNA I)</b><span>Cisco Networking Academy</span></li>
+          <li><b>Business English Certificate – Vantage</b><span>University of Cambridge</span></li>
+        </ul>
+        <h3 class="sheet-sub">Education</h3>
+        <ul class="certs">
+          <li><b>Bachelor of Engineering – Electronics &amp; Communication</b><span>Anna University · 2011–2015 · Chennai, India</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet-hello" aria-labelledby="sheet-hello-h" style="--c:#ff7744">
+      <div class="sheet-head">
+        <h2 id="sheet-hello-h">Say hello</h2>
+        <button type="button" class="sheet-close" aria-label="Close Say hello">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-lede">Open to conversations about engineering leadership, AI, and collaboration.</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/nareshnavinash/" target="_blank" rel="noopener" class="primary">Message me on LinkedIn ↗</a></li>
+          <li><a href="https://github.com/nareshnavinash" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">Medium ↗</a></li>
+          <li><a href="https://x.com/navinashnaresh" target="_blank" rel="noopener">X ↗</a></li>
+          <li><a href="https://www.npmjs.com/~nareshnavinash" target="_blank" rel="noopener">npm ↗</a></li>
+          <li><a href="https://pypi.org/user/nareshnavinash/" target="_blank" rel="noopener">PyPI ↗</a></li>
+          <li><a href="https://rubygems.org/profiles/nareshnavinash" target="_blank" rel="noopener">RubyGems ↗</a></li>
+          <li><a href="https://nareshnavinash.github.io/world.html" target="_blank" rel="noopener">Drive the 3D world ↗</a></li>
+        </ul>
+        <div class="card chat" role="note">
+          <h3>Ask about Naresh</h3>
+          <p>AI chat connects here on the live site. It is not running in this prototype.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet-role" aria-labelledby="sheet-role-h" style="--c:#ff7744">
+      <div class="sheet-head">
+        <h2 id="sheet-role-h">More about this role</h2>
+        <button type="button" class="sheet-close" aria-label="Close More about this role">Close ✕</button>
+      </div>
+      <div class="sheet-body">
+      </div>
+    </section>
+
+  </div>
 </main>
+
+<div class="veil" id="veil"></div>
 
 <nav class="rail" id="rail" aria-label="Career stops">
   <button type="button" data-k="0" aria-label="Home" title="Home">Home</button>
@@ -850,7 +965,7 @@
   <button type="button" data-k="6" style="--c:#e0b030" aria-label="2019: WeInvest, Software Development Engineer" title="2019: WeInvest, Software Development Engineer">2019</button>
   <button type="button" data-k="7" style="--c:#00b880" aria-label="2017: Freshworks, Software Engineer" title="2017: Freshworks, Software Engineer">2017</button>
   <button type="button" data-k="8" style="--c:#4488ff" aria-label="2015: Cognizant, Programmer Analyst" title="2015: Cognizant, Programmer Analyst">2015</button>
-  <button type="button" data-k="9" aria-label="About, experience, writing and contact" title="About, experience, writing and contact">More</button>
+  <button type="button" data-k="9" aria-label="Beyond the day job: writing, open source, certifications, contact" title="Beyond the day job">More</button>
 </nav>
 
 <!-- SYSMAP-ROOT -->
@@ -861,12 +976,12 @@
 // ---------------------------------------------------------------------------
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const trackEl = $('track'), landingEl = $('landing'), scrimEl = $('scrim'), homeEl = $('home'), railEl = $('rail'), glEl = $('gl');
+const trackEl = $('track'), scrimEl = $('scrim'), homeEl = $('home'), railEl = $('rail'), glEl = $('gl');
 const stopPanels = Array.from(document.querySelectorAll('.panel.stop'));
-const STOPS = stopPanels.map((el) => ({ year: el.querySelector('.s-year').textContent.trim(), color: el.dataset.color }));
+const STOPS = stopPanels.map((el) => { const y = el.querySelector('.s-year'); return { year: y ? y.textContent.trim() : '', color: el.dataset.color }; });
 const railButtons = Array.from(railEl.querySelectorAll('button'));
-const N = STOPS.length;        // 8 stops, newest first; u = 0 is the home screen, u = 1..8 the stops, u = 9 the landing
-const U_MAX = N + 1;
+const N = STOPS.length;        // 9 stops: eight roles, newest first, then the closing plaza; u = 0 is the home screen, u = 1..9 the stops
+const U_MAX = N;
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
@@ -886,10 +1001,11 @@ let uSmooth = 0;       // eased value that drives the camera and the sculptures
 let dirty = true;
 let flying = false;    // true once WebGL is running
 let sysOpen = false;   // true while the system-map overlay is open
+let sheetOpen = null;  // the sheet element that is open, if any (never at the same time as the overlay)
 const flight = { pause() {}, resume() {}, relayout() {}, redraw() {} };
 const headerEl = document.querySelector('.top');
 
-const TRACK_STEPS = 8.5;         // the landing section starts to slide in half a step after the last stop
+const TRACK_STEPS = N;           // the page ends exactly on the last stop
 let homeExtra = 0;              // how far the home screen scrolls before the flight starts (0 when it fits one screen)
 const homeMainEl = homeEl.querySelector('.home-main'), tlEl = homeEl.querySelector('.tl');
 function measure() {
@@ -898,20 +1014,22 @@ function measure() {
   readScroll();
 }
 // scroll position of a point on the journey (u may be fractional)
-const topOf = (u) => (u >= U_MAX ? landingEl.offsetTop : u <= 0 ? 0 : Math.round(homeExtra + u * stepPx));
+const topOf = (u) => (u <= 0 ? 0 : Math.round(homeExtra + Math.min(U_MAX, u) * stepPx));
 function readScroll() {
   if (sysOpen) return;
+  if (sheetOpen) {                     // the page does not move under an open sheet
+    if (Math.abs(window.scrollY - sheetScrollY) > 1) window.scrollTo(0, sheetScrollY);
+    return;
+  }
   uTarget = Math.min(U_MAX, Math.max(0, (window.scrollY - homeExtra) / stepPx));
   dirty = true;
-  // the header gets a solid backing once the landing section slides under it
-  root.classList.toggle('at-end', window.scrollY > landingEl.offsetTop - headerEl.offsetHeight - 24);
   armIdle();
 }
 let pendingStop = null, pendingTimer = 0;
 function goTo(k) {
   k = Math.min(U_MAX, Math.max(0, k));
   if (!flying) {                       // plain page: jump to the section itself
-    const el = k === 0 ? homeEl : k >= U_MAX ? landingEl : stopPanels[k - 1];
+    const el = k === 0 ? homeEl : stopPanels[k - 1];
     el.scrollIntoView();
     return;
   }
@@ -933,12 +1051,11 @@ let wantCut = false;
 let idleTimer = 0, touching = false;
 function armIdle() {
   clearTimeout(idleTimer);
-  if (!flying || reduced || sysOpen) return;
+  if (!flying || reduced || sysOpen || sheetOpen) return;
   idleTimer = setTimeout(idleSettle, 900);
 }
 function idleSettle() {
-  if (!flying || reduced || sysOpen || touching || scrollAnim || document.hidden) return;
-  if (uTarget > N + 0.45) return;                 // on the way into the ending: leave it alone
+  if (!flying || reduced || sysOpen || sheetOpen || touching || scrollAnim || document.hidden) return;
   const k = Math.round(uTarget), d = Math.abs(k - uTarget);
   if (d < 0.012) return;
   if (k === 0 && window.scrollY < homeExtra) return;   // still reading the home screen
@@ -974,22 +1091,21 @@ document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('clic
 }));
 
 window.addEventListener('keydown', (e) => {
-  if (sysOpen || !flying || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (sysOpen || sheetOpen || !flying || e.altKey || e.ctrlKey || e.metaKey) return;
   const fwd = e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown';
   const back = e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp';
   if (!fwd && !back && e.key !== 'Home' && e.key !== 'End') return;
-  const inLanding = window.scrollY >= landingEl.offsetTop - 4;
   if (e.key === 'Home') { e.preventDefault(); goTo(0); return; }
   if (e.key === 'End') { e.preventDefault(); goTo(U_MAX); return; }
   if (fwd) {
-    if (inLanding || window.scrollY < homeExtra - 4) return;   // the landing section and a tall home screen scroll normally
+    if (window.scrollY < homeExtra - 4) return;        // a home screen taller than the window scrolls normally
+    if (pendingStop === null && uTarget > U_MAX - 0.02) return;
     e.preventDefault();
     goTo(pendingStop !== null ? pendingStop + 1 : Math.floor(uTarget + 0.02) + 1);
   } else {
-    if (inLanding && window.scrollY > landingEl.offsetTop + 4) return;
     if (pendingStop === null && uTarget < 0.02) return;
     e.preventDefault();
-    goTo(pendingStop !== null ? pendingStop - 1 : inLanding ? N : Math.ceil(uTarget - 0.02) - 1);
+    goTo(pendingStop !== null ? pendingStop - 1 : Math.ceil(uTarget - 0.02) - 1);
   }
 });
 
@@ -997,14 +1113,14 @@ window.addEventListener('keydown', (e) => {
 // "See the system" hook. The overlay is provided separately as window.SystemMap.
 // While it is open the flight is frozen; on sysmap:close it resumes in place.
 // ---------------------------------------------------------------------------
-let sysButton = null, sysStop = null, sysLandingOff = 0, sysOpenedAt = -1e9;
+let sysButton = null, sysStop = null, sysOpenedAt = -1e9;
 function accentOf(btn) {
   const panel = btn.closest('.panel');
   return panel ? panel.dataset.color : '#ff7744';
 }
 function openSystem(btn) {
   const SM = window.SystemMap, now = performance.now();
-  if (sysOpen || now - sysOpenedAt < 600 || !SM || typeof SM.open !== 'function') return;   // also swallows a double click
+  if (sysOpen || sheetOpen || now - sysOpenedAt < 600 || !SM || typeof SM.open !== 'function') return;   // also swallows a double click
   sysOpenedAt = now;
   cancelScrollAnim();
   clearTimeout(idleTimer);
@@ -1012,7 +1128,7 @@ function openSystem(btn) {
   sysOpen = true;
   sysButton = btn;
   sysStop = panel ? stopPanels.indexOf(panel) + 1 : null;     // remember the stop itself, not a pixel offset
-  sysLandingOff = window.scrollY - landingEl.offsetTop;
+  sysScrollY = window.scrollY;
   root.classList.add('sys-open');
   flight.pause();
   let ok = false;
@@ -1040,7 +1156,7 @@ function closeSystem() {
   sysOpen = false;
   flight.relayout();                                          // the window may have been resized or rotated meanwhile
   measure();
-  const top = sysStop !== null ? topOf(sysStop) : Math.max(0, landingEl.offsetTop + sysLandingOff);
+  const top = sysStop !== null ? topOf(sysStop) : sysScrollY;
   window.scrollTo(0, top);
   readScroll();
   if (sysStop !== null) uTarget = sysStop;
@@ -1055,6 +1171,138 @@ function closeSystem() {
 document.querySelectorAll('.sys, .sys-site').forEach((b) => b.addEventListener('click', () => openSystem(b)));
 window.addEventListener('sysmap:role', followRole);
 window.addEventListener('sysmap:close', closeSystem);
+let sysScrollY = 0;
+
+// ---------------------------------------------------------------------------
+// Sheets: one component for "How I lead", "More about this role" and the four tiles of the last screen.
+// Their content is static HTML (ordinary sections on the plain page). In the flight a sheet opens over
+// the scene: focus stays inside it, Escape closes it, focus goes back to what opened it, the flight pauses.
+// ---------------------------------------------------------------------------
+const veilEl = $('veil');
+let sheetOpener = null, sheetScrollY = 0, sheetSize = '', sheetAt = 0;
+function openSheet(name, opener) {
+  const el = $('sheet-' + name);
+  if (!flying || sysOpen || sheetOpen || !el) return;
+  cancelScrollAnim();
+  clearTimeout(idleTimer);
+  sheetOpen = el;
+  sheetOpener = opener || null;
+  sheetScrollY = window.scrollY;
+  sheetAt = Math.abs(uTarget - Math.round(uTarget)) < 0.2 ? Math.round(uTarget) : uTarget;
+  sheetSize = window.innerWidth + 'x' + window.innerHeight;
+  el.classList.add('open');
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  root.classList.add('sheet-open');
+  el.querySelector('.sheet-body').scrollTop = 0;
+  flight.pause();
+  el.querySelector('.sheet-close').focus({ preventScroll: true });
+}
+function closeSheet() {
+  const el = sheetOpen;
+  if (!el) return;
+  el.classList.remove('open');
+  el.removeAttribute('role');
+  el.removeAttribute('aria-modal');
+  root.classList.remove('sheet-open');
+  sheetOpen = null;
+  if (sheetSize !== window.innerWidth + 'x' + window.innerHeight) {
+    // resized or rotated while open: lay the flight out again and return to the same stop
+    flight.relayout();
+    measure();
+    if (sheetAt > 0) window.scrollTo(0, topOf(sheetAt));
+    readScroll();
+    uSmooth = reduced ? Math.round(uTarget) : uTarget;
+  } else if (Math.abs(window.scrollY - sheetScrollY) > 1) window.scrollTo(0, sheetScrollY);
+  clearTimeout(idleTimer);
+  flight.redraw();
+  flight.resume();
+  if (sheetOpener && sheetOpener.isConnected) sheetOpener.focus({ preventScroll: true });
+  sheetOpener = null;
+}
+document.querySelectorAll('[data-sheet]').forEach((a) => a.addEventListener('click', (e) => {
+  if (!flying) return;                 // plain page: the link jumps to the section
+  e.preventDefault();
+  openSheet(a.dataset.sheet, a);
+}));
+// "More about this role": on the plain page a native disclosure, in the flight the same list in a sheet
+const roleSheet = $('sheet-role');
+document.querySelectorAll('.s-more > summary').forEach((sum) => sum.addEventListener('click', (e) => {
+  if (!flying) return;
+  e.preventDefault();
+  const panel = sum.closest('.panel');
+  const co = panel.querySelector('.s-co');
+  roleSheet.style.setProperty('--c', panel.dataset.color);
+  roleSheet.querySelector('h2').textContent = co.firstElementChild.textContent.trim();
+  const body = roleSheet.querySelector('.sheet-body');
+  body.textContent = '';
+  const lede = document.createElement('p');
+  lede.className = 'sheet-lede';
+  lede.textContent = panel.querySelector('.s-role').textContent.trim() + ' · ' + panel.querySelector('.s-dates').textContent.trim();
+  const facts = sum.parentElement.querySelector('ul').cloneNode(true);
+  facts.className = 'facts';
+  const sub = document.createElement('h3');
+  sub.className = 'sheet-sub';
+  sub.textContent = 'Stack in this role';
+  const tech = panel.querySelector('.s-tech').cloneNode(true);
+  tech.className = 'chips';
+  tech.removeAttribute('aria-label');
+  body.append(lede, facts, sub, tech);
+  openSheet('role', sum);
+}));
+document.querySelectorAll('.sheet-close').forEach((b) => b.addEventListener('click', closeSheet));
+veilEl.addEventListener('click', closeSheet);
+veilEl.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+veilEl.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+window.addEventListener('keydown', (e) => {
+  if (!sheetOpen) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
+  if (e.key !== 'Tab') return;
+  const items = Array.from(sheetOpen.querySelectorAll('a[href], button')).filter((x) => x.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1], at = document.activeElement;
+  if (!sheetOpen.contains(at)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+});
+const setDisclosures = (open) => document.querySelectorAll('.s-more').forEach((d) => { d.open = open; });
+
+// The last screen: four tiles, each paired with an object in the scene. Hovering or focusing one lights the other.
+const tiles = Array.from(document.querySelectorAll('.tile'));
+let plazaHot = -1;
+const plazaSpots = tiles.map(() => ({ x: -1e4, y: -1e4, r: 0 }));     // where each object is on screen, set by the scene
+function setHot(i) {
+  if (i === plazaHot) return;
+  plazaHot = i;
+  tiles.forEach((t, j) => t.classList.toggle('hot', j === i));
+  dirty = true;
+}
+tiles.forEach((t, i) => {
+  t.addEventListener('pointerenter', () => setHot(i));
+  t.addEventListener('pointerleave', () => setHot(-1));
+  t.addEventListener('focus', () => setHot(i));
+  t.addEventListener('blur', () => setHot(-1));
+});
+function spotAt(e) {
+  if (!flying || sheetOpen || sysOpen || uSmooth < N - 0.12 || root.classList.contains('cut')) return -1;
+  if (e.target && e.target.closest && e.target.closest('a, button, summary, .sheet, .veil, .top, .rail')) return -1;
+  for (let i = 0; i < plazaSpots.length; i++) {
+    const sp = plazaSpots[i];
+    if (Math.hypot(e.clientX - sp.x, e.clientY - sp.y) < sp.r) return i;
+  }
+  return -1;
+}
+window.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  if (e.target && e.target.closest && e.target.closest('.tile')) return;       // the tile's own handlers decide
+  const i = spotAt(e);
+  setHot(i);
+  root.style.cursor = i >= 0 ? 'pointer' : '';
+});
+window.addEventListener('click', (e) => {
+  const i = spotAt(e);
+  if (i >= 0) openSheet(tiles[i].dataset.sheet, tiles[i]);
+});
 
 // HTML that follows the flight: panel fades, scrim, rail state
 let railActive = -1;
@@ -1074,10 +1322,9 @@ function setPanel(el, idx, o, shiftPx, mobile) {
 // of flight without text and never two texts readable at once.
 const HAND = 0.03;                    // each half of the hand-over, in stops
 const FIRST_IN = 0.46;                // the first stop's text comes in once the home screen has scrolled away
-const LAST_OUT = N + 0.64;            // the last stop's text leaves as the landing section slides in
 function panelOpacity(i, u) {
   const k = i + 1;
-  const inAt = i === 0 ? FIRST_IN : k - 0.5, outAt = i === N - 1 ? LAST_OUT : k + 0.5;
+  const inAt = i === 0 ? FIRST_IN : k - 0.5, outAt = i === N - 1 ? 1e9 : k + 0.5;   // the last screen stays
   return sstep(inAt, inAt + HAND, u) * (1 - sstep(outAt - HAND, outAt, u));
 }
 function updateHtml(u, mobile) {
@@ -1165,6 +1412,8 @@ function showPlain() {
   root.classList.remove('fly', 'ready', 'cut');
   railEl.style.opacity = ''; railEl.style.visibility = '';
   homeEl.style.opacity = ''; homeEl.style.visibility = '';
+  if (sheetOpen) closeSheet();
+  setDisclosures(true);
   measure();
 }
 
@@ -1194,6 +1443,7 @@ if (!renderer) {
   showPlain();
 } else {
   flying = true;
+  setDisclosures(false);
   startFlight();
 }
 
@@ -1210,7 +1460,7 @@ function startFlight() {
 
   renderer.setClearColor(INK, 1);
   const scene = new THREE.Scene();
-  const FOG = 0.0135, FOG_END = 0.004;
+  const FOG = 0.0135;
   scene.fog = new THREE.FogExp2(INK, FOG);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
   camera.rotation.order = 'YXZ';      // yaw then pitch, never any roll
@@ -1373,11 +1623,11 @@ function startFlight() {
   // ----- world layout ---------------------------------------------------------
   const SPACING = 28, FLOOR = -3.4, Z0 = -24;
   const P = STOPS.map((s, i) => new THREE.Vector3((i % 2 ? 1 : -1) * 5, 0, Z0 - i * SPACING));
-  // per stop, newest first (Picari ... Cognizant): camera azimuth (degrees, always on the inner side) and elevation
-  const AZ = [12, -20, 18, -30, 20, -16, 24, -26];
-  const EL = [8, 16, 12, 22, 7, 27, 13, 9];
+  // per stop, newest first (Picari ... Cognizant, then the closing plaza): camera azimuth (degrees, always on the inner side) and elevation
+  const AZ = [12, -20, 18, -30, 20, -16, 24, -26, 10];
+  const EL = [8, 16, 12, 22, 7, 27, 13, 9, 19];
 
-  // ----- floor: dot grid with a pool of light under each set piece -----------
+  // ----- floor: clean ground with a soft pool of light under each set piece --
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(420, 520),
     new THREE.ShaderMaterial({
@@ -1397,22 +1647,17 @@ function startFlight() {
         }`,
       fragmentShader: /* glsl */`
         uniform float uFog; uniform vec3 uInk;
-        uniform vec3 uPoolPos[8]; uniform vec3 uPoolCol[8];
+        uniform vec3 uPoolPos[${N}]; uniform vec3 uPoolCol[${N}];
         varying vec3 vW; varying float vDepth;
         void main() {
-          vec2 g = fract(vW.xz / 2.0) - 0.5;
-          float r = length(g) * 2.0;
-          float aa = fwidth(r) + 0.004;
-          float dotMask = (1.0 - smoothstep(0.045, 0.045 + aa, r)) * clamp(1.0 - aa * 6.0, 0.0, 1.0);
           vec3 c = uInk * 1.25;
           vec3 pool = vec3(0.0);
-          for (int i = 0; i < 8; i++) {
+          for (int i = 0; i < ${N}; i++) {
             vec2 dv = vW.xz - uPoolPos[i].xz;
             float d2 = dot(dv, dv);
-            pool += uPoolCol[i] * (exp(-d2 / 30.0) * 0.036 + exp(-d2 / 3.0) * 0.03);
+            pool += uPoolCol[i] * (exp(-d2 / 34.0) * 0.03 + exp(-d2 / 4.0) * 0.018);
           }
           c += pool;
-          c += (vec3(0.16, 0.18, 0.36) + pool * 7.0) * dotMask;
           float f = uFog * vDepth;
           c = mix(uInk, c, exp(-f * f));
           gl_FragColor = vec4(c, 1.0);
@@ -1427,7 +1672,8 @@ function startFlight() {
   {
     const pts = [new THREE.Vector3(0, 0, 60), new THREE.Vector3(0, 0, 22), new THREE.Vector3(0.6, 0, -4)];
     P.forEach((p) => pts.push(new THREE.Vector3(p.x * 0.5, 0, p.z)));
-    pts.push(new THREE.Vector3(0, 0, P[N - 1].z - 34), new THREE.Vector3(0, 0, P[N - 1].z - 90));
+    pts.pop();                                                   // the road starts at the gate of the last plaza
+    pts.push(new THREE.Vector3(P[N - 1].x * 0.62, 0, P[N - 1].z + 13), new THREE.Vector3(P[N - 1].x * 0.93, 0, P[N - 1].z + 3.6));
     const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
     const SEG = 700, RW = 0.42;
     const pos = new Float32Array((SEG + 1) * 6), uv = new Float32Array((SEG + 1) * 4), colr = new Float32Array((SEG + 1) * 6);
@@ -1453,8 +1699,8 @@ function startFlight() {
       colr.set([c.r, c.g, c.b, c.r, c.g, c.b], i * 6);
       if (i < SEG) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
       // marker posts every few units, skipped under the set pieces
-      if (len >= nextPost && a.z < 14 && a.z > P[N - 1].z - 40) {
-        nextPost = len + 3.4;
+      if (len >= nextPost && a.z < 14 && a.z > P[N - 1].z + 8) {
+        nextPost = len + 9;
         let clear = true;
         for (let k = 0; k < N; k++) if (Math.hypot(a.x - P[k].x, a.z - P[k].z) < 6.5) clear = false;
         if (clear) posts.push([a.x - side.x * 0.8, a.z - side.z * 0.8, c.clone()], [a.x + side.x * 0.8, a.z + side.z * 0.8, c.clone()]);
@@ -1466,7 +1712,7 @@ function startFlight() {
     g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
     g.setIndex(idx);
     const ribbon = new THREE.Mesh(g, new THREE.ShaderMaterial({
-      uniforms: { uFog, uTime },
+      uniforms: { uFog },
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       vertexShader: /* glsl */`
         attribute vec3 color;
@@ -1478,15 +1724,15 @@ function startFlight() {
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: /* glsl */`
-        uniform float uFog, uTime;
+        uniform float uFog;
         varying vec2 vUv; varying vec3 vColor; varying float vDepth;
         void main() {
+          // a still road: two rails and a dashed centre line, nothing travelling along it
           float x = abs(vUv.x - 0.5);
           float rails = smoothstep(0.36, 0.44, x);
           float centre = 1.0 - smoothstep(0.03, 0.09, x);
-          float dash = step(0.55, fract(vUv.y * 0.42 - uTime * 0.35));
-          float pulse = pow(0.5 + 0.5 * sin(vUv.y * 0.12 - uTime * 0.9), 6.0);
-          vec3 c = vColor * (rails * 0.55 + centre * dash * 0.9 + 0.05 + pulse * 0.25);
+          float dash = step(0.55, fract(vUv.y * 0.42));
+          vec3 c = vColor * (rails * 0.45 + centre * dash * 0.6 + 0.04);
           float f = uFog * vDepth;
           gl_FragColor = vec4(c * exp(-f * f), 1.0);
         }`
@@ -1526,98 +1772,44 @@ function startFlight() {
     scene.add(sky);
   }
 
-  // ----- stars and dust -------------------------------------------------------
+  // ----- stars: a sparse, still field, high in the sky only -------------------
   {
-    const COUNT = 3000;
-    const pos = new Float32Array(COUNT * 3), aSize = new Float32Array(COUNT), aCol = new Float32Array(COUNT * 3), aTw = new Float32Array(COUNT);
-    const tints = [PAL.text, PAL.text, PAL.text, PAL.blue, PAL.lav, PAL.peach];
+    const COUNT = 140;
+    const pos = new Float32Array(COUNT * 3), aSize = new Float32Array(COUNT), aCol = new Float32Array(COUNT * 3);
     for (let i = 0; i < COUNT; i++) {
-      const dust = i < 800;
-      let x, y, z;
-      if (dust) {
-        x = (rnd() - 0.5) * 50; y = FLOOR + 0.4 + rnd() * 13; z = 30 - rnd() * 320;
-      } else {
-        x = (rnd() - 0.5) * 300; y = 4 + Math.pow(rnd(), 1.6) * 110; z = 60 - rnd() * 480;
-        if (Math.abs(x) < 16 && y < 14) y += 14;
-      }
-      pos.set([x, y, z], i * 3);
-      aSize[i] = dust ? 0.5 + rnd() * 0.6 : 0.8 + Math.pow(rnd(), 3) * 2.6;
-      const c = tints[Math.floor(rnd() * tints.length)];
-      const b = dust ? 0.24 : 0.22 + Math.pow(rnd(), 2.0) * 0.6;
-      aCol.set([c.r * b, c.g * b, c.b * b], i * 3);
-      aTw[i] = rnd() * 6.28;
+      const a = rnd() * Math.PI * 2, elev = 0.2 + rnd() * 0.75, R = 400;      // always well above the horizon
+      pos.set([Math.cos(a) * Math.cos(elev) * R, Math.sin(elev) * R, Math.sin(a) * Math.cos(elev) * R], i * 3);
+      aSize[i] = 1.0 + Math.pow(rnd(), 3) * 1.2;
+      const b = 0.16 + Math.pow(rnd(), 2.0) * 0.34;
+      aCol.set([PAL.text.r * b, PAL.text.g * b, PAL.text.b * b], i * 3);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('aSize', new THREE.BufferAttribute(aSize, 1));
     g.setAttribute('aCol', new THREE.BufferAttribute(aCol, 3));
-    g.setAttribute('aTw', new THREE.BufferAttribute(aTw, 1));
     const stars = new THREE.Points(g, new THREE.ShaderMaterial({
-      uniforms: { uTime, uPx },
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uPx },
+      transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
       vertexShader: /* glsl */`
-        attribute float aSize, aTw; attribute vec3 aCol;
-        uniform float uTime, uPx;
+        attribute float aSize; attribute vec3 aCol;
+        uniform float uPx;
         varying vec3 vCol;
         void main() {
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          float tw = 0.75 + 0.25 * sin(uTime * 1.3 + aTw);
-          vCol = aCol * tw * smoothstep(1.5, 9.0, -mv.z);       // dust fades out before it reaches the lens
-          gl_PointSize = clamp(aSize * uPx * 90.0 / -mv.z, 1.0, 4.5 * uPx);
-          gl_Position = projectionMatrix * mv;
+          vCol = aCol;
+          vec4 mv = viewMatrix * vec4(mat3(modelMatrix) * position, 0.0);   // fixed to the sky: they do not drift as the camera travels
+          gl_PointSize = aSize * uPx * 1.6;
+          gl_Position = projectionMatrix * vec4(mv.xyz, 1.0);
         }`,
       fragmentShader: /* glsl */`
         varying vec3 vCol;
         void main() {
           float d = length(gl_PointCoord - 0.5);
-          gl_FragColor = vec4(vCol * smoothstep(0.5, 0.12, d), 1.0);
+          gl_FragColor = vec4(vCol * smoothstep(0.5, 0.15, d), 1.0);
         }`
     }));
+    stars.renderOrder = -9;
     stars.frustumCulled = false;
     scene.add(stars);
-  }
-
-  // ----- beacons: a column of light behind every stop, visible far down the path
-  const beaconAlpha = new THREE.InstancedBufferAttribute(new Float32Array(N), 1);
-  {
-    const g = new THREE.CylinderGeometry(1, 1, 1, 16, 1, true);
-    g.translate(0, 0.5, 0);
-    const bc = new Float32Array(N * 3);
-    stopColors.forEach((c, i) => bc.set([c.r, c.g, c.b], i * 3));
-    g.setAttribute('iColor', new THREE.InstancedBufferAttribute(bc, 3));
-    g.setAttribute('iAlpha', beaconAlpha);
-    const beacons = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({
-      uniforms: { uFog },
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      vertexShader: /* glsl */`
-        attribute vec3 iColor; attribute float iAlpha;
-        varying vec3 vColor; varying float vH, vDepth, vFace;
-        void main() {
-          vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0);
-          vec4 mv = viewMatrix * wp;
-          vec3 n = normalize(mat3(viewMatrix) * mat3(modelMatrix) * mat3(instanceMatrix) * vec3(normal.x, 0.0, normal.z));
-          vFace = abs(n.z);
-          vH = position.y;
-          vColor = iColor * iAlpha;
-          vDepth = -mv.z;
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: /* glsl */`
-        uniform float uFog;
-        varying vec3 vColor; varying float vH, vDepth, vFace;
-        void main() {
-          float core = pow(vFace, 3.0);
-          float fall = exp(-vH * 3.2) + 0.06 * (1.0 - vH);
-          float f = uFog * 0.45 * vDepth;                           // beacons cut through more fog than solid things
-          gl_FragColor = vec4(vColor * core * fall * 0.55 * exp(-f * f), 1.0);
-        }`
-    }), N);
-    for (let i = 0; i < N; i++) {
-      _m.compose(_p.set(P[i].x + Math.sign(P[i].x) * 1.5, FLOOR, P[i].z - 5.5), _q.identity(), _s.set(0.3, 52, 0.3));
-      beacons.setMatrixAt(i, _m);
-    }
-    beacons.frustumCulled = false;
-    scene.add(beacons);
   }
 
   // =========================================================================
@@ -1702,7 +1894,7 @@ function startFlight() {
     const group = new THREE.Group();
     const B = new Blocks(6 + 18 + 9);
     group.add(B.mesh);
-    const RINGS = 6, rings = [];
+    const RINGS = 3, rings = [];
     const ringGeo = new THREE.TorusGeometry(1, 0.016, 6, 72);
     for (let i = 0; i < RINGS; i++) {
       const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: PAL.mint, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }));
@@ -1814,8 +2006,8 @@ function startFlight() {
         const reach = smooth((p - 0.3 - k * 0.1) / 0.35);
         const ex = lerp(x, x * 0.45, reach), ey = lerp(top, BASE + 1.5, reach), ez = lerp(feedZ, -0.6, reach);
         setSeg(feedLines, k, x, top, feedZ, ex, ey, ez);
-        for (let j = 0; j < 2; j++) {
-          const f = (t * 0.3 + j * 0.5 + k * 0.25) % 1;
+        for (let j = 0; j < 1; j++) {
+          const f = (t * 0.22 + k * 0.5) % 1;
           const sc = 0.12 * Math.sin(Math.PI * f) * reach;
           B.put(n, lerp(x, ex, f), lerp(top, ey, f), lerp(feedZ, ez, f), sc, sc, sc, f * 3, f * 2, 0); B.tint(n++, PAL.text, 1.0);
         }
@@ -1977,8 +2169,8 @@ function startFlight() {
         const g = gates[k];
         B.put(n, g[0], g[1], g[2], 0.62 * open, 0.62 * open, 0.14, 0, -0.5, 0); B.tint(n++, gateCols[k], 0.55);
       }
-      for (let j = 0; j < 9; j++) {
-        const s = (t * 0.13 + j / 9) % 1;
+      for (let j = 0; j < 3; j++) {
+        const s = (t * 0.11 + j / 3) % 1;
         const g = gates[j % 3];
         let x, y, z;
         if (s < 0.4) { const a = s / 0.4; x = lerp(root[0], junc[0], a); y = lerp(root[1], junc[1], a); z = lerp(root[2], junc[2], a); }
@@ -2004,7 +2196,7 @@ function startFlight() {
   // 6. TestGorilla (Lead): a release belt. Before the CI/CD gate, two lonely releases; after it, a dense stream that launches.
   function pieceConveyor() {
     const group = new THREE.Group();
-    const SP = 2, DN = 16, TR = 12;
+    const SP = 2, DN = 6, TR = 4;
     const B = new Blocks(2 + 4 + 5 + 3 + SP + DN + TR);
     group.add(B.mesh);
     const lblA = makeLabel('bi-weekly', { size: 0.36 });
@@ -2073,12 +2265,12 @@ function startFlight() {
   // 7. TestGorilla (EM): tokens flow through a meter into credit stacks; integration spokes.
   function pieceBilling() {
     const group = new THREE.Group();
-    const RING = 18, TOK = 46, STACK = [3, 5, 7, 9, 12];
+    const RING = 18, TOK = 12, STACK = [3, 5, 7, 9, 12];
     const chips = STACK.reduce((a, b) => a + b, 0);
     const B = new Blocks(2 + RING + 1 + TOK + chips + 4 + 4);
     group.add(B.mesh);
     const tok = [];
-    for (let j = 0; j < TOK; j++) tok.push({ a: rnd() * 6.28, r: 0.3 + rnd() * 1.3, o: rnd() });
+    for (let j = 0; j < TOK; j++) tok.push({ a: 0, r: 0, o: j / TOK });   // one evenly spaced queue into the meter
     const spokes = [
       { name: 'Stripe', x: -3.2, y: 2.3, z: -1.8 },
       { name: 'Chargebee', x: -1.3, y: 3.7, z: -2.3 },
@@ -2103,14 +2295,14 @@ function startFlight() {
       }
       const needle = -2.3 + p * 3.4 + Math.sin(t * 2.1) * 0.08;
       B.put(n, 0.1, MY + Math.cos(needle) * 0.45, Math.sin(needle) * 0.45, 0.05, 0.9, 0.05, needle, 0, 0); B.tint(n++, PAL.text, 1.4);
-      const flow = t * 0.07;
+      const flow = t * 0.05;
       const on = sstep(0.05, 0.35, p);
       for (let j = 0; j < TOK; j++) {
         const s = (tok[j].o + flow) % 1;
         const spread = Math.pow(1 - s, 1.4) * tok[j].r;
-        const sc = 0.1 * on * smooth(s * 8) * smooth((1 - s) / 0.08);   // tokens shrink into the meter instead of vanishing
-        B.put(n, -4.6 + s * 4.6, MY + Math.cos(tok[j].a) * spread, Math.sin(tok[j].a) * spread, sc, sc, sc, s * 4 + j, j, 0);
-        B.tint(n++, j % 4 === 0 ? PAL.text : PAL.lav, 1.0);
+        const sc = 0.13 * on * smooth(s * 8) * smooth((1 - s) / 0.08);   // tokens shrink into the meter instead of vanishing
+        B.put(n, -4.6 + s * 4.6, MY + Math.cos(tok[j].a) * spread, Math.sin(tok[j].a) * spread, sc, sc, sc);
+        B.tint(n++, PAL.lav, 0.6);
       }
       let idx = 0;
       for (let k = 0; k < STACK.length; k++) {
@@ -2140,7 +2332,7 @@ function startFlight() {
     return { group, update };
   }
 
-  // 8. Picari: one core, a swarm of agent motes, three services assembled around it.
+  // 8. Picari: one core, nine agents, three services assembled around it.
   function pieceCore() {
     const group = new THREE.Group();
     const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 6), new THREE.ShaderMaterial({
@@ -2175,55 +2367,16 @@ function startFlight() {
     const hc = document.createElement('canvas'); hc.width = hc.height = 128;
     const hx = hc.getContext('2d');
     const grad = hx.createRadialGradient(64, 64, 4, 64, 64, 64);
-    grad.addColorStop(0, 'rgba(255,150,100,0.3)'); grad.addColorStop(0.35, 'rgba(255,119,68,0.1)'); grad.addColorStop(1, 'rgba(255,119,68,0)');
+    grad.addColorStop(0, 'rgba(255,150,100,0.2)'); grad.addColorStop(0.4, 'rgba(255,119,68,0.05)'); grad.addColorStop(1, 'rgba(255,119,68,0)');
     hx.fillStyle = grad; hx.fillRect(0, 0, 128, 128);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: true }));
-    halo.scale.setScalar(6.5);
+    halo.scale.setScalar(3.4);
     group.add(halo);
-    // agent motes: orbits computed in the vertex shader
-    const M = 380;
-    const aSeed = new Float32Array(M * 4), aCol = new Float32Array(M * 3);
-    const moteCols = [PAL.peach, PAL.peach, PAL.text, PAL.gold, PAL.blue, PAL.mint, PAL.lav];
-    for (let i = 0; i < M; i++) {
-      aSeed.set([1.25 + Math.pow(rnd(), 1.5) * 3.4, rnd() * 6.283, (rnd() - 0.5) * 1.9, (0.25 + rnd() * 0.5) * (rnd() < 0.5 ? 1 : -1)], i * 4);
-      const c = moteCols[Math.floor(rnd() * moteCols.length)];
-      aCol.set([c.r, c.g, c.b], i * 3);
-    }
-    const mg = new THREE.BufferGeometry();
-    mg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(M * 3), 3));
-    mg.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 4));
-    mg.setAttribute('aCol', new THREE.BufferAttribute(aCol, 3));
-    const uGather = { value: 0 };
-    const motes = new THREE.Points(mg, new THREE.ShaderMaterial({
-      uniforms: { uTime, uPx, uFog, uGather },
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: /* glsl */`
-        attribute vec4 aSeed; attribute vec3 aCol;
-        uniform float uTime, uPx, uFog, uGather;
-        varying vec3 vCol;
-        void main() {
-          float a = aSeed.y + uTime * aSeed.w;
-          float rad = aSeed.x * mix(1.9, 1.0, uGather);
-          vec3 p = vec3(cos(a), 0.0, sin(a)) * rad;
-          float ci = cos(aSeed.z), si = sin(aSeed.z);
-          p = vec3(p.x, p.y * ci - p.z * si, p.y * si + p.z * ci);
-          float b = aSeed.y * 3.7;
-          p = vec3(p.x * cos(b) + p.z * sin(b), p.y, -p.x * sin(b) + p.z * cos(b));
-          vec4 mv = modelViewMatrix * vec4(p, 1.0);
-          float f = uFog * -mv.z;
-          vCol = aCol * exp(-f * f) * (0.8 + 0.4 * sin(a * 3.0 + aSeed.x * 9.0)) * smoothstep(1.0, 5.0, -mv.z);
-          gl_PointSize = clamp(uPx * 85.0 / -mv.z, 2.0, 9.0 * uPx);
-          gl_Position = projectionMatrix * mv;
-        }`,
-      fragmentShader: /* glsl */`
-        varying vec3 vCol;
-        void main() {
-          float d = length(gl_PointCoord - 0.5);
-          gl_FragColor = vec4(vCol * smoothstep(0.5, 0.1, d), 1.0);
-        }`
-    }));
-    motes.frustumCulled = false;
-    group.add(motes);
+    // nine agents: on three clean orbits round the core at first, then carrying work between the core and the three services
+    const AG = 9;
+    const MB = new Blocks(AG);
+    group.add(MB.mesh);
+    const ORBIT_R = [1.75, 2.3, 2.85], ORBIT_TILT = [0.5, -0.38, 0.16];
 
     // three service forms, each a small solid model in its own tilted frame
     const forms = [
@@ -2258,7 +2411,7 @@ function startFlight() {
       f.B = new Blocks(f.blocks.length);
       f.group.add(f.B.mesh);
       group.add(f.group);
-      f.blocks.forEach((b) => { b.sa = rnd() * 6.28; b.sr = 0.9 + rnd() * 1.4; b.sy = (rnd() - 0.5) * 2.0; b.ord = rnd(); });
+      f.blocks.forEach((b) => { b.ord = rnd(); });
       f.label = makeLabel(f.name, { size: 0.3 });
       group.add(f.label);
     });
@@ -2266,8 +2419,7 @@ function startFlight() {
     group.add(lines);
     function update(p, t) {
       const gp = smooth(p);
-      uGather.value = gp;
-      core.scale.setScalar(lerp(0.55, 1, gp));
+      core.scale.setScalar(lerp(0.7, 1, gp));
       halo.material.opacity = lerp(0.5, 1, p);
       const lq = sstep(0.5, 0.95, p);
       for (let fi = 0; fi < 3; fi++) {
@@ -2277,11 +2429,11 @@ function startFlight() {
         for (let j = 0; j < f.blocks.length; j++) {
           const b = f.blocks[j];
           const q = smoother((p - 0.12 - fi * 0.1 - b.ord * 0.3) / 0.34);
-          // unassembled blocks circle near the core (expressed in the form's own frame)
-          const ang = b.sa + t * 0.4 * (1 - q);
-          const sx = -f.at[0] * 0.8 + Math.cos(ang) * b.sr, sz = -f.at[2] + Math.sin(ang) * b.sr, sy = -f.at[1] * 0.8 + b.sy;
+          // each block comes out of the core and grows into its place (nothing circles while it waits)
+          const sx = -f.at[0] * 0.85, sy = -f.at[1] * 0.85, sz = -f.at[2];
+          const g = smooth(q * 3);
           f.B.put(j, lerp(sx, b.x, q), lerp(sy, b.y, q), lerp(sz, b.z, q),
-            lerp(0.09, b.w, q), lerp(0.09, b.h, q), lerp(0.09, b.d, q), 0, (b.ry || 0) * q + (1 - q) * 2.5, (b.rz || 0) * q);
+            b.w * g * lerp(0.3, 1, q), b.h * g * lerp(0.3, 1, q), b.d * g * lerp(0.3, 1, q), 0, (b.ry || 0) * q, (b.rz || 0) * q);
           f.B.tint(j, mixCol(PAL.peach, f.color, q), lerp(1.0, b.g, q));
         }
         f.B.commit();
@@ -2291,11 +2443,100 @@ function startFlight() {
         f.label.material.opacity = sstep(0.75, 1, p);
       }
       lines.material.opacity = 0.5 * lq;
+      for (let j = 0; j < AG; j++) {
+        const fi = j % 3, slot = Math.floor(j / 3), f = forms[fi];
+        // orbit: three agents per ring, a third of a turn apart
+        const a = t * 0.2 * (fi === 1 ? -1 : 1) + slot * 2.0944 + fi * 0.7;
+        const ox = Math.cos(a) * ORBIT_R[fi], oz = Math.sin(a) * ORBIT_R[fi], oy = Math.sin(a) * ORBIT_R[fi] * ORBIT_TILT[fi];
+        // work: out along the line to a service and back, evenly spaced
+        const ph = (t * 0.07 + slot / 3 + fi * 0.11) % 1;
+        const sm = smooth(ph < 0.5 ? ph * 2 : 2 - ph * 2), along = lerp(0.3, 1, sm);
+        const bobY = Math.sin(t * 0.7 + fi * 2.1) * 0.07;
+        const tx = f.at[0] * 0.74 * along, ty = (f.at[1] + bobY) * 0.66 * along, tz = f.at[2] * 0.7 * along;
+        const w = sstep(0.35, 0.9, p);
+        MB.put(j, lerp(ox, tx, w), lerp(oy, ty, w), lerp(oz, tz, w), 0.12, 0.12, 0.12, 0.6, 0.6, 0);
+        MB.tint(j, mixCol(PAL.text, f.color, 0.75), 0.45);
+      }
+      MB.commit();
     }
     return { group, update };
   }
 
-  const builders = [pieceCore, pieceBilling, pieceConveyor, pieceBuilder, pieceVision, piecePortfolio, pieceCalls, pieceMainframe];   // the journey runs newest first
+  // 9. The closing plaza: four objects that stand for what he does beyond the day job, and the gate where the road starts.
+  //    Each object pairs with a tile on the last screen; whichever is hovered or focused lights up.
+  const PLAZA = [
+    { name: 'Writing', color: PAL.gold, x: -3.5, z: -0.5 },
+    { name: 'Open source', color: PAL.mint, x: -1.2, z: -1.7 },
+    { name: 'Certifications', color: PAL.lav, x: 1.2, z: -1.7 },
+    { name: 'Say hello', color: PAL.peach, x: 3.5, z: -0.5 }
+  ];
+  function piecePlaza() {
+    const group = new THREE.Group();
+    const G0 = -2.3;                                   // ground level of the plaza
+    const base = new Blocks(1 + 3);
+    group.add(base.mesh);
+    const objs = PLAZA.map((o) => { const B = new Blocks(24); group.add(B.mesh); return B; });
+    PLAZA.forEach((o) => { o.label = makeLabel(o.name, { size: 0.34 }); group.add(o.label); });
+    const eduLabel = makeLabel('B.E. · Anna University · 2011–15', { size: 0.3 });
+    group.add(eduLabel);
+    const bookH = [0.56, 0.62, 0.5, 0.66, 0.58, 0.6, 0.52, 0.64, 0.56, 0.66, 0.5, 0.6, 0.62, 0.54, 0.6];
+    function update(p) {
+      // ground and gate
+      base.put(0, 0, G0 - 0.06, 0.3, 10.4, 0.1, 6.6); base.tint(0, PAL.slate, 0.05);
+      const gq = smoother((p - 0.1) / 0.4), gh = 1.3 * gq;
+      base.put(1, -0.9, G0 + gh / 2, 3.0, 0.1, Math.max(gh, 0.0001), 0.1); base.tint(1, PAL.slate, 0.3);
+      base.put(2, 0.9, G0 + gh / 2, 3.0, 0.1, Math.max(gh, 0.0001), 0.1); base.tint(2, PAL.slate, 0.3);
+      base.put(3, 0, G0 + gh, 3.0, 2.0 * gq, 0.1 * gq, 0.1 * gq); base.tint(3, PAL.blue, 0.5);
+      base.commit();
+      eduLabel.position.set(0, G0 - 0.55, 4.3); eduLabel.material.opacity = sstep(0.6, 0.95, p);
+      for (let i = 0; i < 4; i++) {
+        const o = PLAZA[i], B = objs[i], q = backOut((p - 0.2 - i * 0.1) / 0.36), hot = plazaHot === i ? 1 : 0;
+        const c = o.color, lift = 1 + hot * 1.6;
+        let n = 0;
+        // every part grows up from the ground: positions and sizes scale with q
+        const put = (x, y, z, w, h, d, glow, col, ry = 0, rz = 0) => {
+          B.put(n, o.x + x * q, G0 + y * q, o.z + z, w * q, Math.max(h * q, 0.0001), d * q, 0, ry, rz);
+          B.tint(n++, col || c, glow * lift + hot * 0.12);
+        };
+        if (i === 0) {
+          // bookshelf: three shelves of books, one of them his own
+          put(-0.8, 1.25, 0, 0.08, 2.5, 0.56, 0.2, PAL.slate); put(0.8, 1.25, 0, 0.08, 2.5, 0.56, 0.2, PAL.slate);
+          for (let k = 0; k < 4; k++) put(0, 0.04 + k * 0.81, 0, 1.6, 0.07, 0.56, 0.22, PAL.slate);
+          for (let k = 0; k < 15; k++) {
+            const row = Math.floor(k / 5), own = k === 7;
+            put(-0.52 + (k % 5) * 0.26, 0.08 + row * 0.81 + bookH[k] / 2, 0.04, 0.17, bookH[k], 0.4, own ? 1.0 : 0.16, own ? PAL.peach : c);
+          }
+        } else if (i === 1) {
+          // workbench: a laptop and a stack of packages
+          put(0, 1.0, 0, 2.0, 0.1, 0.95, 0.25, PAL.slate);
+          for (let k = 0; k < 4; k++) put((k % 2 ? 0.88 : -0.88), 0.5, (k < 2 ? 0.36 : -0.36), 0.1, 1.0, 0.1, 0.12, PAL.slate);
+          put(-0.42, 1.08, 0.1, 0.72, 0.04, 0.5, 0.3);
+          put(-0.42, 1.36, -0.18, 0.72, 0.5, 0.04, 0.75);
+          put(0.5, 1.21, 0, 0.36, 0.32, 0.36, 0.35); put(0.5, 1.53, 0, 0.3, 0.3, 0.3, 0.5); put(0.5, 1.81, 0, 0.24, 0.24, 0.24, 0.8);
+        } else if (i === 2) {
+          // a wall of eleven framed certificates
+          put(0, 1.45, -0.1, 2.3, 2.7, 0.08, 0.1, PAL.slate);
+          for (let k = 0; k < 11; k++) {
+            const row = k < 4 ? 0 : k < 8 ? 1 : 2, colN = row === 2 ? 3 : 4, ci = k - row * 4;
+            put((ci - (colN - 1) / 2) * 0.52, 2.3 - row * 0.74, 0, 0.4, 0.52, 0.06, 0.4 + (k === 0 ? 0.4 : 0));
+          }
+        } else {
+          // signpost
+          put(0, 0.06, 0, 0.6, 0.12, 0.6, 0.2, PAL.slate);
+          put(0, 1.45, 0, 0.1, 2.8, 0.1, 0.3, PAL.slate);
+          put(0.38, 2.55, 0.02, 1.05, 0.28, 0.06, 0.8, null, 0.25);
+          put(-0.38, 2.12, 0.02, 1.05, 0.28, 0.06, 0.55, null, -0.3);
+          put(0.34, 1.69, 0.02, 0.95, 0.28, 0.06, 0.4, null, 0.1);
+        }
+        B.commit();
+        o.label.position.set(o.x, G0 + [3.3, 4.05, 3.3, 4.9][i], o.z);     // staggered, so neighbours never run into each other
+        o.label.material.opacity = sstep(0.75, 1, p);
+      }
+    }
+    return { group, update };
+  }
+
+  const builders = [pieceCore, pieceBilling, pieceConveyor, pieceBuilder, pieceVision, piecePortfolio, pieceCalls, pieceMainframe, piecePlaza];   // the journey runs newest first
   const pieces = builders.map((make, i) => {
     buildingStop = i;
     const piece = make();
@@ -2311,6 +2552,7 @@ function startFlight() {
   // year signs stand beside the road on the approach to each stop, so mid-flight there is always the next year ahead
   buildingStop = -1;
   const yearSigns = STOPS.map((s, i) => {
+    if (!s.year) return null;                // the closing plaza has no year
     const sp = makeLabel(s.year, { display: true, size: 1.9, color: s.color });
     sp.position.set(-Math.sign(P[i].x) * 2.4, FLOOR + 1.3, P[i].z + 8.5);
     scene.add(sp);
@@ -2491,44 +2733,27 @@ function startFlight() {
       KEYS.push(key);
       camPts.push(key.pos);
       const sgn = Math.sign(P[i].x);
-      if (i < N - 1) {
-        // pass the piece high and wide on the inner side: 10+ units of clearance from its centre
-        camPts.push(new THREE.Vector3(P[i].x - sgn * (portrait ? 9.5 : 11.5), 7, P[i].z - 2));
-      } else {
-        // the ending: swing round the last piece, climb, and look back down the whole road
-        // (the last piece stays large in the foreground, the other seven line up to the horizon behind it)
-        camPts.push(new THREE.Vector3(P[i].x - sgn * 14, 7, P[i].z - 5));
-        const endPos = new THREE.Vector3(-sgn * 4, 7, P[i].z - (portrait ? 38 : 30));
-        const end = aim(endPos, new THREE.Vector3(0, portrait ? -30 : -3.5, P[i].z + 90));
-        while (end.yaw < key.yaw) end.yaw += Math.PI * 2;          // turn the way the camera is already swinging
-        while (end.yaw - key.yaw > Math.PI * 2) end.yaw -= Math.PI * 2;
-        KEYS.push(end);
-        camPts.push(endPos);
-      }
+      // between two stops: pass the piece high and wide on the inner side, 10+ units of clearance from its centre
+      if (i < N - 1) camPts.push(new THREE.Vector3(P[i].x - sgn * (portrait ? 9.5 : 11.5), 7, P[i].z - 2));
     }
     camCurve = new THREE.CatmullRomCurve3(camPts, false, 'catmullrom', 0.5);
   }
   const camPos = new THREE.Vector3(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-  // the closing move waits while the last stop's text is up, and is complete before the landing section covers the view
-  const END_FROM = 0.3, END_TO = 0.78;
-  const endAmount = (u) => (u <= N ? 0 : smoother((u - N - END_FROM) / (END_TO - END_FROM)));
   function placeCamera(u, t) {
     const i = Math.min(U_MAX - 1, Math.floor(u)), f = u - i;
-    const last = i === N;
     // hold still for the first and last quarter of every step, glide in the middle half:
     // the text hand-over at the midpoint happens while the camera is between two pieces
     const g = i === 0 ? (f - 0.1) / 0.65 : (f - 0.25) / 0.5;
-    const e = last ? endAmount(u) : smoother(g);
+    const e = smoother(g);
     const ue = i + e;
-    const idx = ue <= 1 ? ue : ue <= N ? 1 + (ue - 1) * 2 : (2 * N - 1) + (ue - N) * 2;
+    const idx = ue <= 1 ? ue : 1 + (ue - 1) * 2;
     camCurve.getPoint(clamp01(idx / (camPts.length - 1)), camPos);
     const a = KEYS[i], b = KEYS[i + 1];
-    const eh = last ? e : smoother(g * 1.22);    // the heading turns to the next stop a little ahead of the move
+    const eh = smoother(g * 1.22);    // the heading turns to the next stop a little ahead of the move
     let yaw = lerp(a.yaw, b.yaw, eh), pitch = lerp(a.pitch, b.pitch, eh);
-    if (!reduced) {
-      camPos.y += Math.sin(t * 0.3) * 0.04;
-      yaw += Math.sin(t * 0.21) * 0.003 - mouse.sx * 0.02;
-      pitch += Math.cos(t * 0.17) * 0.002 - mouse.sy * 0.012;
+    if (!reduced) {                      // the camera itself never drifts; it only leans a little with the pointer
+      yaw -= mouse.sx * 0.014;
+      pitch -= mouse.sy * 0.008;
     }
     camPos.y = Math.max(camPos.y, FLOOR + 1.2);
     camera.position.copy(camPos);
@@ -2545,7 +2770,7 @@ function startFlight() {
   // ----- post-processing ------------------------------------------------------
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.5, 0.7, 0.3));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.25, 0.45));
   composer.addPass(new OutputPass());
 
   let layoutKey = '';
@@ -2570,8 +2795,11 @@ function startFlight() {
       camera.aspect = W / H;
       uPx.value = dpr * Math.max(0.7, H / 900);
     }
+    const keep = uTarget;
     buildPath(W / H);
     measure();
+    // the scroll length depends on the window height: stay on the same stop after a resize
+    if (keep > 0.01 && !sysOpen && !sheetOpen && Math.abs(uTarget - keep) > 0.01) { window.scrollTo(0, topOf(keep)); readScroll(); }
     dirty = true;
   }
   window.addEventListener('resize', () => resize());
@@ -2582,21 +2810,18 @@ function startFlight() {
   function draw(u, t) {
     uTime.value = t;
     placeCamera(u, t);
-    // the ending looks back down the whole road, so the fog thins out for it
-    const endE = endAmount(u);
-    uFog.value = scene.fog.density = lerp(FOG, FOG_END, endE);
     for (let i = 0; i < N; i++) {
       const k = i + 1;
       const dist = camera.position.distanceTo(P[i]);
       const piece = pieces[i];
-      piece.group.visible = dist < 150 || endE > 0;
+      piece.group.visible = dist < 150;
       // the build plays while the piece is in view on the approach, and is complete on arrival
       const p = smooth((u - (k - 0.66)) / 0.52);
       if (piece.group.visible) piece.update(p, t);               // every piece in view is rebuilt from (p, t) each frame
-      beaconAlpha.setX(i, sstep(17, 36, dist) * (i === N - 1 ? 1 - 0.75 * endE : 1));   // the nearest column steps back in the closing view
       // captions belong to their own stop: in on arrival, out as the camera leaves
       const lf = sstep(k - 0.36, k - 0.18, u) * (1 - sstep(k + 0.22, k + 0.36, u));
       if (lf < 1) for (let j = 0; j < pieceLabels[i].length; j++) pieceLabels[i][j].material.opacity *= lf;
+      if (!yearSigns[i]) continue;
       // a year sign shows only on the approach to its own stop, never behind another stop's text
       const sd = camera.position.distanceTo(yearSigns[i].position);
       const so = i === 0 ? 0 : sstep(k - 0.68, k - 0.6, u) * (1 - sstep(k - 0.46, k - 0.38, u)) * sstep(6.5, 13, sd);
@@ -2606,7 +2831,18 @@ function startFlight() {
       YB.tint(i, stopColors[i], 1.2 * so);
     }
     YB.commit();
-    beaconAlpha.needsUpdate = true;
+    // where the plaza objects are on screen, for hover and click
+    if (u > N - 0.2) {
+      const plaza = pieces[N - 1].group, fpx = (H / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.updateMatrixWorld(true);
+      for (let i = 0; i < PLAZA.length; i++) {
+        _v.set(PLAZA[i].x, -1.0, PLAZA[i].z).applyMatrix4(plaza.matrixWorld);
+        const depth = camera.position.distanceTo(_v);
+        _v.project(camera);
+        const sp = plazaSpots[i];
+        sp.x = (_v.x * 0.5 + 0.5) * W; sp.y = (-_v.y * 0.5 + 0.5) * H; sp.r = Math.max(22, 1.25 * fpx / depth);
+      }
+    }
     updateHtml(u, narrow);
     composer.render();
   }
@@ -2652,7 +2888,7 @@ function startFlight() {
     if (first) { first = false; root.classList.add('ready'); }
   }
   function start() {
-    if (running || document.hidden || sysOpen) return;
+    if (running || document.hidden || sysOpen || sheetOpen) return;
     running = true;
     last = performance.now();
     dirty = true;
@@ -2691,13 +2927,14 @@ function startFlight() {
         return { text: sprite.userData.L.text, x0: q[0] - hw, x1: q[0] + hw, y0: q[1] - hh, y1: q[1] + hh, opacity: sprite.material.opacity };
       };
       const caps = pieceLabels[i].filter((sp) => sp.material.opacity > 0.05).map(rectOf);
-      const signs = yearSigns.filter((sp) => sp.visible && sp.material.opacity > 0.03).map(rectOf);
+      const signs = yearSigns.filter((sp) => sp && sp.visible && sp.material.opacity > 0.03).map(rectOf);
       return { W, H, layoutH, piece, caps, signs, free: k === 0 ? homeFree() : freeRect(i), dist: stopDist[i], scale: k === 0 ? 1 : panelScale[k] };
     },
     stepPx: () => stepPx,
     top: (u) => topOf(u),
     panelMax: (u) => { let m = 0; for (let i = 0; i < N; i++) m = Math.max(m, panelOpacity(i, u)); return m; },
     homeFree: () => homeFree(),
+    spots: () => plazaSpots.map((sp) => ({ ...sp })),
     state: () => ({ uTarget, uSmooth, running, cut, time })
   };
 

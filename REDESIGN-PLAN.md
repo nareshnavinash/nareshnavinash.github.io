@@ -25,6 +25,8 @@ Working notes for replacing the homepage with the 3D "career flight". Written De
 - Picari title on the site: **Founding Engineer / Engineering Manager** (Naresh, Dec 2026; Engineering Manager is the target role). `resume.json` and LinkedIn currently say "Founding Engineer": make them consistent before launch.
 - Journey order is newest first: Picari → TestGorilla EM → TestGorilla Lead → Hopin → Vue.ai → WeInvest → Freshworks → Cognizant.
 - A stop's text stays on screen until the next stop's text replaces it; no text-free stretches.
+- Calm scene: no ground specks, drifting dust or light pillars; about 140 static stars in the sky only; few, ordered particles (9 agents at Picari); tight glow.
+- No long raw-text section after the flight. Skills are tech chips on each stop; leadership principles sit behind "How I lead" on the TestGorilla EM stop; About is three chips on the home screen; education is the origin of the road; writing, open source, certifications and contact are four 3D objects on one final screen, each opening a side sheet. Sheet text stays in the page source for search.
 - Do not claim Three.js/WebGL as past-job experience. Do not use "scaling teams from 5 to 30+" (`resume.json:176`) until confirmed.
 - System-view wiring is an illustrative reading of the resume. **Naresh to check each role's diagram against the real design.**
 - Open question: show email on the homepage (the live profile has `mailto:`; the prototype omits email and phone).
