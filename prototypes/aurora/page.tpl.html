@@ -171,7 +171,18 @@ html.js .bar{transition:opacity .4s}
 html.js .tag{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
 html.js .tag b{font-weight:400;color:var(--mut);margin-left:8px}
 html.js .tag.a,html.js .tag.a b{color:var(--acc)}
-html.js .tag.r::before{content:"";position:absolute;left:50%;bottom:calc(100% + 6px);width:1px;height:22px;background:var(--acc);opacity:.7}
+html.js .tag.mi{font-size:9.5px;letter-spacing:.12em}
+html.js .tag.fl{color:var(--dim);letter-spacing:.12em}
+html.js .tag.ld-u::after,html.js .tag.ld-d::after{content:"";position:absolute;left:var(--lx);width:1px;height:var(--ld);background:currentColor;opacity:.5}
+html.js .tag.ld-u::after{top:calc(100% + 2px)}
+html.js .tag.ld-d::after{bottom:calc(100% + 2px)}
+html.js .tag.tks i{position:absolute;width:1px;opacity:.75}
+html.js .tag .n{display:none}
+html.js.narrow .tag .w{display:none}
+html.js.narrow .tag .n{display:inline}
+html.js.narrow .tag{font-size:9px;letter-spacing:.08em}
+html.js.narrow .tag b{margin-left:5px}
+html.js.narrow .tag em{margin-right:5px}
 html.js .tag em{font-style:normal;display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:9px;vertical-align:1px}
 html.js .d-only{display:inline-flex}
 html.js #track{pointer-events:none}
@@ -495,31 +506,85 @@ const GLYPH = {
 };
 
 /* ---------- journey structure: one entry per .scene, in page order ---------- */
-const P4 = [.45, .15, -.15, -.45];
+// Every stop is a small composition of up to ten strands. A strand's centre line passes through five
+// stations along x (st); y holds its height at each station. x runs from -0.92 (left) to 1.45 (right).
+const P4 = [.45, .15, -.15, -.45], H4 = ['v', 'c', 'p', 't'];
+const ST = [-.9, -.4, .1, .6, 1.1], FAN = [-.9, -.46, -.45, .6, 1.1];
 const SC = [
-  { off: [.6, .43, .26, .09, -.09, -.26, -.43, -.6], n: 8, dir: 0, accK: 0, w: .03, N: 2, braid: .04,
-    tags: (c) => c.compact ? [[c.tx, 0, 'u', '2015'], [c.fx - .3, .6, 'u', 'Today<b>Picari</b>', 'a']]
-      : [[c.tx, 0, 'u', '2015<b>One origin</b>']].concat([['2026–now', 'Picari'], ['2023–26', 'TestGorilla'], ['2022–23', 'TestGorilla'], ['2021–22', 'Hopin'], ['2020–21', 'Vue.ai'], ['2019–20', 'WeInvest'], ['2017–19', 'Freshworks'], ['2015–17', 'Cognizant']].map((r, i) => [.58, SC[0].off[i], 'u', `${r[0]}<b>${r[1]}</b>`, i ? '' : 'a'])) },
-  { off: [.47, -.02, -.5], n: 3, dir: 1, accM: 1, w: .108, N: 6, braid: .19,
-    tags: (c) => [[c.tx, .47, 'u', '01<b>Recommendation engine</b>', 'h0'], [c.tx, -.02, 'u', '02<b>Vendor + buyer backend</b>', 'h1'], [c.tx, -.5, 'd', '03<b>Admin platform</b>', 'h2'], [c.rx, -.19, 'r', 'This role', 'a']] },
-  { off: [.5, .17, -.17, -.5], n: 4, dir: 1, accM: 1, w: .066, N: 4, braid: .12,
-    tags: (c) => [[c.tx, .5, 'u', '01<b>Stripe</b>', 'h0'], [c.tx, .17, 'u', '02<b>Chargebee</b>', 'h1'], [c.tx, -.17, 'd', '03<b>HubSpot</b>', 'h2'], [c.tx, -.5, 'd', '04<b>18 ATS platforms</b>', 'h3'], [c.rx, -.19, 'r', 'This role', 'a']] },
-  { off: [0, .16, -.16, .32, -.32], n: 5, dir: 0, accS: 1, w: .034, N: 2, braid: .03,
-    tags: (c) => [[c.tx, 0, 'u', 'Before<b>Bi-weekly</b>'], [c.fx - .1, .32, 'u', 'After<b>5× a day</b>', 'a']] },
-  { off: [.2, -.2], n: 2, dir: 0, par: 1, accK: 1, w: .07, N: 5, braid: 0, wave: .03, short: 1,
-    tags: (c) => [[c.tx, .2, 'u', 'Before<b>45 min</b>'], [c.tx, -.2, 'd', 'After<b>~15 min</b>', 'a']] },
-  { off: P4, n: 4, dir: 0, accM: 1, w: .06, N: 4, braid: .05,
-    tags: (c) => [[c.tx, 0, 'u', 'Upload<b>Product image</b>', 'a']].concat(['Category', 'Colour', 'Pattern', 'Sleeve'].map((t, i) => [c.fx, P4[i], 'u', t, 'h' + i])) },
-  { off: [.3, -.3], n: 2, dir: 1, accM: 1, w: .085, N: 5, braid: .12,
-    tags: (c) => [[c.tx, .3, 'u', '01<b>Mutual fund NAV feed</b>', 'h0'], [c.tx, -.3, 'd', '02<b>Singapore stock feed</b>', 'h1'], [c.rx, -.19, 'r', 'Daily sync', 'a']] },
-  { off: P4, n: 4, dir: 0, accM: 1, w: .06, N: 4, braid: .05,
-    tags: (c) => [[c.tx, 0, 'u', 'Freshcaller<b>Multi-tenant</b>', 'a']].concat(['US', 'EU', 'India', 'Australia'].map((t, i) => [c.fx, P4[i], 'u', t, 'h' + i])) },
-  { off: [0], n: 1, dir: 0, par: 1, accX: 1, w: .1, N: 6, braid: 0, wave: .045,
-    tags: (c) => [[c.tx, 0, 'u', 'From<b>Mainframe</b>'], [c.fx - .15, 0, 'u', 'To<b>Java web app</b>', 'a']] },
-  { off: P4, n: 4, dir: 0, w: .06, N: 4, braid: .05,
-    tags: (c) => [[c.tx, 0, 'u', '2011–2015<b>Anna University</b>']].concat(['Writing', 'Open source', 'Certifications', 'Say hello'].map((t, i) => [c.fx, P4[i], 'u', t, 'h' + i])) },
+  { st: FAN, w: .03, N: 2, braid: .04, bell: [.05, .6],
+    s: [.6, .43, .26, .09, -.09, -.26, -.43, -.6].map((o, i) => ({ y: [0, 0, 0, o, o], hue: H4[i % 4], ac: i ? 0 : 1 })),
+    tags: [{ k: 0, x: -.9, s: 'u', h: '2015<b class="w">One origin</b>', p: 1 }, { k: 0, x: .58, s: 'u', h: '<span class="w">2026–now</span><span class="n">Today</span><b>Picari</b>', c: 'a', p: 1 }]
+      .concat([['2023–26', 'TestGorilla'], ['2022–23', 'TestGorilla'], ['2021–22', 'Hopin'], ['2020–21', 'Vue.ai'], ['2019–20', 'WeInvest'], ['2017–19', 'Freshworks'], ['2015–17', 'Cognizant']].map((r, i) => ({ k: i + 1, x: .58, s: 'u', h: `${r[0]}<b>${r[1]}</b>`, p: 2 }))) },
+  // Picari: three services braid into one product; the customer's assistant joins over MCP
+  { st: [-.9, -.55, 0, .62, 1.1], w: .1, N: 6, braid: .19, bell: [.1, .75], acX: [.15, .75], warm: 1, glint: 1,
+    s: [{ y: [.47, .44, .2, 0, 0], hue: 'v', ac: [0, 1] }, { y: [-.02, -.02, -.01, 0, 0], hue: 'c', ac: [0, 1] }, { y: [-.5, -.47, -.2, 0, 0], hue: 'p', ac: [0, 1] },
+      { y: [.9, .9, .9, .52, 0], hue: 't', wk: .28, x0: -.5, ac: [0, 1] }],
+    tags: [{ k: 0, x: -.9, s: 'u', h: '01<b>Recommendation engine</b>', dot: 1, p: 1 }, { k: 1, x: -.9, s: 'u', h: '02<b>Vendor + buyer backend</b>', dot: 1, p: 1, f: 1 }, { k: 2, x: -.9, s: 'd', h: '03<b>Admin platform</b>', dot: 1, p: 1 },
+      { k: 1, x: 1.42, al: 'r', s: 'd', lead: 20, h: 'This role<b>Three core services</b>', c: 'a', p: 1 },
+      { k: 3, x: -.46, s: 'u', h: 'MCP + OAuth 2.1<b>from the customer’s AI assistant</b>', dot: 1, m: 1, p: 2 },
+      { at: 'floor', x: .3, h: 'Lovable → AWS · Terraform · single Node.js backend', p: 2 }] },
+  // TestGorilla EM: four integrations and the pricing engine feed one team's stream
+  { st: ST, w: .06, N: 4, braid: .1, bell: [.12, .5], acX: [.2, .7], warm: 1, glint: 1,
+    s: [{ y: [.7, .7, .3, 0, 0], hue: 'v', ac: [0, 1] }, { y: [.47, .47, .2, 0, 0], hue: 'c', ac: [0, 1] }, { y: [.24, .24, .1, 0, 0], hue: 'p', ac: [0, 1] }, { y: [.01, .01, 0, 0, 0], hue: 't', ac: [0, 1] },
+      { y: [-.38, -.52, -.52, -.24, 0], hue: 'c', wk: .4, ac: [0, 1] }, { y: [-.66, -.52, -.52, -.24, 0], hue: 'v', wk: .4, ac: [0, 1] }],
+    tags: [{ k: 0, x: -.9, s: 'u', h: '01<b>Stripe</b>', dot: 1, p: 1 }, { k: 1, x: -.9, s: 'u', h: '02<b>Chargebee</b>', dot: 1, p: 1 }, { k: 2, x: -.9, s: 'u', h: '03<b>HubSpot</b>', dot: 1, p: 1 }, { k: 3, x: -.9, s: 'u', h: '04<b>18 ATS platforms</b>', dot: 1, p: 1 },
+      { k: 3, x: 1.42, al: 'r', s: 'd', lead: 20, h: '~3 days<b>complex-epic cycle time</b>', c: 'a', p: 1 },
+      { k: 4, x: -.9, s: 'u', h: 'Tokens', m: 1, p: 2 }, { k: 5, x: -.9, s: 'd', h: 'Compute', m: 1, p: 2 },
+      { k: 5, x: -.36, s: 'd', h: 'Credit-based pricing engine<b>meters Generative AI usage</b>', m: 1, p: 2 },
+      { at: 'floor', x: .3, h: 'Team across Europe, Asia and the Americas', p: 2 }] },
+  // TestGorilla Lead: one bi-weekly release becomes five a day; sync and baselines run alongside
+  { st: [-.9, -.45, -.05, .5, 1.1], w: .04, N: 3, braid: .07, bell: [-.12, .3], acX: [-.1, .5], warm: 1, glint: 1,
+    s: [0, .11, -.11, .22, -.22].map(o => ({ y: [0, 0, 0, o, o], hue: 'i', ac: [0, 1] })).concat([
+      { y: [.7, .7, .54, .7, .54], hue: 'v', wk: .4 }, { y: [.54, .54, .7, .54, .7], hue: 'c', wk: .4 },
+      { y: -.5, hue: 'p', wk: .3, a: .8 }, { y: -.62, hue: 't', wk: .3, a: .8 }]),
+    tags: [{ k: 0, x: -.9, s: 'u', h: 'Before<b>Bi-weekly</b>', p: 1 }, { k: 3, x: 1.42, al: 'r', s: 'u', h: 'After<b>5× a day</b>', c: 'a', p: 1 },
+      { k: 0, x: -.42, s: 'd', lead: 12, h: 'Rebuilt CI/CD', m: 1, p: 1 },
+      { k: 5, x: -.9, s: 'u', h: 'HubSpot ⇄ Chargebee<b>billing data sync</b>', m: 1, p: 2 },
+      { k: 7, x: -.9, s: 'u', h: 'k6 load tests', m: 1, p: 2 }, { k: 8, x: -.9, s: 'd', h: 'Lighthouse baselines', m: 1, p: 2 }] },
+  // Hopin: legacy hands over to the new platform, blocks assemble a page, access splits per event, the pipeline shortens
+  { st: [-.9, -.45, 0, .55, 1.1], w: .045, N: 3, braid: .03, bell: [.3, .4], acX: [.55, 1.1], glint: 1,
+    s: [.2, 0, -.2].map((d, i) => ({ y: [.5, .5, .5, .5, .5 + d], hue: H4[i], x0: -.62, ac: [0, .7] })).concat(
+      [{ y: [.63, .63, .6, .6, .6], hue: 'i', a: .5, x1: -.3 }],
+      [.2, 0, -.2].map((d, i) => ({ y: [.17 - i * .11, .17 - i * .11, .06, .5, .5 + d], hue: H4[i], wk: .5, x0: -.9 + i * .1, ac: [0, .7] })),
+      [{ y: -.42, hue: 'i', a: .6, x1: 1.2 }, { y: -.64, hue: 'i', ac: 1, x1: -.21 }, { y: -.64, hue: 'i', ac: 1, wk: .2, x0: -.14 }]),
+    tags: [{ k: 3, x: -.9, s: 'u', h: 'Legacy registration', m: 1, p: 2 }, { k: 1, x: -.26, s: 'u', h: 'Registration + ticketing platform', p: 1, only: 'w' }, { k: 1, x: -.3, s: 'u', h: 'New platform', p: 1, only: 'n' },
+      { k: 0, x: 1.42, al: 'r', s: 'u', h: 'Per-event access', dot: 1, p: 2 },
+      { k: 6, x: -.9, s: 'd', h: 'Page builder<b>blocks → one page</b>', m: 1, p: 2 },
+      { k: 7, x: -.9, s: 'u', h: 'Before<b>45 min</b>', p: 1 }, { k: 8, x: -.9, s: 'd', h: 'After<b>~15 min</b>', c: 'a', p: 1 },
+      { ticks: 20, k: 9, x0: -.06, x1: 1.4, p: 1 }, { k: 9, x: 1.42, al: 'r', s: 'd', h: '~20 releases a day', c: 'a', p: 1 }] },
+  // Vue.ai: one upload splits into four attributes and re-joins as a searchable record
+  { st: [-.9, -.3, .1, .4, .8], w: .055, N: 4, braid: .05, bell: [-.5, .3], acX: [.45, .85], warm: 1, glint: 1,
+    s: P4.map((o, i) => ({ y: [0, 0, o, o, 0], hue: H4[i], ac: [0, 1] })),
+    tags: [{ k: 1, x: -.9, s: 'u', h: 'Upload<b>Product image</b>', p: 1 }, { k: 2, x: -.9, s: 'd', h: 'Computer-vision models', m: 1, p: 2 }]
+      .concat(['Category', 'Colour', 'Pattern', 'Sleeve'].map((t, i) => ({ k: i, x: .12, s: 'u', h: t, dot: 1, p: 1 })),
+        [{ k: 1, x: 1.42, al: 'r', s: 'u', h: 'DynamoDB<b>by product ID</b>', c: 'a', p: 2 }, { k: 2, x: 1.42, al: 'r', s: 'd', h: 'Searchable catalogue', c: 'a', p: 1 },
+          { at: 'floor', x: .3, h: 'CI/CD for ML microservices · AWS · Jenkins · Spotinst', p: 2 }]) },
+  // WeInvest: two feeds sync daily into one API, which fans out to three views
+  { st: [-.9, -.5, -.1, .35, .9], w: .07, N: 5, braid: .07, bell: [-.3, .3], acX: [-.45, -.05], glint: 1,
+    s: [{ y: [.3, .3, 0, 0, .42], hue: 'v', ac: [0, 1] }, { y: [-.3, -.3, 0, 0, -.42], hue: 'c', ac: [0, 1] }, { y: 0, hue: 'p', ac: 1, x0: -.15 }],
+    tags: [{ k: 0, x: -.9, s: 'u', h: '01<b>Mutual fund NAV feed</b>', dot: 1, p: 1 }, { k: 1, x: -.9, s: 'd', h: '02<b>Singapore stock feed</b>', dot: 1, p: 1 },
+      { k: 0, x: -.3, s: 'u', lead: 14, h: 'Daily sync', m: 1, p: 1 }, { k: 1, x: .1, al: 'c', s: 'd', lead: 14, h: 'GraphQL API', m: 1, p: 2 },
+      { k: 0, x: 1.42, al: 'r', s: 'u', h: 'Portfolio dashboards', c: 'a', p: 1 }, { k: 2, x: 1.42, al: 'r', s: 'u', h: 'Retirement planning', c: 'a', p: 2 }, { k: 1, x: 1.42, al: 'r', s: 'd', h: 'Gold investment', c: 'a', p: 2 }] },
+  // Freshworks: a call runs straight through to a ticket; the platform beneath fans out to four regions
+  { st: [-.9, -.35, .0, .6, 1.1], w: .05, N: 4, braid: 0, bell: [-.5, .4], acX: [.2, .9], glint: 1,
+    s: [{ y: .5, hue: 'i', ac: [0, 1] }].concat([.14, -.08, -.3, -.52].map((e, i) => ({ y: [.5, .5, .5, e, e], hue: H4[i] }))),
+    tags: [{ k: 0, x: -.9, s: 'u', h: 'Browser call', m: 1, p: 2 }, { k: 0, x: -.42, s: 'u', h: 'Twilio Voice', m: 1, p: 2 }, { k: 0, x: .1, s: 'u', h: 'Freshcaller', p: 1 },
+      { k: 0, x: 1.42, al: 'r', s: 'u', h: 'Every call<b>a ticket</b>', c: 'a', p: 1 }]
+      .concat(['US', 'EU', 'India', 'Australia'].map((t, i) => ({ k: i + 1, x: .64, s: 'u', h: t, dot: 1, p: 1 })),
+        [{ k: 4, x: .64, s: 'd', h: 'Tenant isolation at query level', m: 1, p: 2 }, { at: 'floor', x: .3, h: 'Multi-tenant Ruby on Rails · regional data centres', p: 2 }]) },
+  // Cognizant: two mainframe applications become one web application; forms loop out to lookups and back
+  { st: [-.9, -.5, -.1, .4, .9], w: .075, N: 5, braid: .05, bell: [-.3, .25], acX: [-.5, -.05], glint: 1,
+    s: [{ y: [.2, .2, 0, 0, 0], hue: 'i', ac: [0, 1] }, { y: [-.2, -.2, 0, 0, 0], hue: 'p', ac: [0, 1] }, { y: [0, 0, 0, .44, 0], hue: 'c', wk: .28, x0: -.1 }],
+    tags: [{ k: 0, x: -.9, s: 'u', h: 'Mainframe<b>Claims</b>', p: 1 }, { k: 1, x: -.9, s: 'd', h: 'Mainframe<b>Billing</b>', p: 1 },
+      { k: 0, x: 1.42, al: 'r', s: 'd', h: 'Java web application', c: 'a', p: 1 },
+      { k: 2, x: .4, al: 'c', s: 'u', h: 'Back-end lookup', dot: 1, m: 1, p: 2 }, { k: 1, x: -.02, s: 'd', lead: 12, h: 'AJAX dynamic forms', m: 1, p: 2 },
+      { at: 'floor', x: .3, h: 'CMMI Level 5 process', p: 2 }] },
+  { st: [-.9, -.26, -.25, .7, 1.1], w: .06, N: 4, braid: .05, bell: [.2, .5],
+    s: P4.map((o, i) => ({ y: [0, 0, 0, o, o], hue: H4[i] })),
+    tags: [{ k: 0, x: -.9, s: 'u', h: '2011–2015<b>Anna University</b>', p: 1 }].concat(['Writing', 'Open source', 'Certifications', 'Say hello'].map((t, i) => ({ k: i, x: .74, s: 'u', h: t, dot: 1, p: 1 }))) },
 ];
-const HUES = ['#bab5ff', '#99e3ff', '#ccdbff', '#9df2e6'];
+const NK = 10, XL = -1.6, XR = 2.2;
+const TINT = { v: [.73, .71, 1], c: [.6, .89, 1], p: [.8, .86, 1], t: [.62, .95, .9], i: [.91, .95, 1] };
 
 const doc = document.documentElement;
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
@@ -527,10 +592,15 @@ const scenes = $$('.scene'), NS = scenes.length;
 const railLinks = $$('.rail a'), tagsEl = $('#tags'), track = $('#track'), canvas = $('#gl');
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 SC.forEach((s, i) => {
-  const o = new Float32Array(8), a = new Float32Array(8), k = new Float32Array(8), x1 = new Float32Array(8).fill(9);
-  s.off.forEach((v, j) => { o[j] = v; }); for (let j = 0; j < s.n; j++) a[j] = 1;
-  if (s.accK != null) k[s.accK] = 1;
-  s.o = o; s.a = a; s.k = k; s.x1 = x1;
+  const Y = new Float32Array(NK * 5), X0 = new Float32Array(NK).fill(XL), X1 = new Float32Array(NK).fill(XR), AC = new Float32Array(NK * 2), WK = new Float32Array(NK).fill(1), TN = new Float32Array(NK * 3), A = new Float32Array(NK), BR = new Float32Array(NK);
+  for (let j = 0; j < NK; j++) {
+    const d = s.s[j] || { y: s.s[0].y, hue: 'i', a: 0 }, y = Array.isArray(d.y) ? d.y : [d.y, d.y, d.y, d.y, d.y], ac = Array.isArray(d.ac) ? d.ac : [d.ac || 0, d.ac || 0];
+    for (let q = 0; q < 5; q++) Y[j * 5 + q] = y[q];
+    if (d.x0 != null) X0[j] = d.x0; if (d.x1 != null) X1[j] = d.x1;
+    AC[j * 2] = ac[0]; AC[j * 2 + 1] = ac[1]; WK[j] = d.wk || 1; A[j] = d.a == null ? 1 : d.a; BR[j] = d.br == null ? (d.wk && d.wk < .6 ? 0 : 1) : d.br;
+    TN.set(TINT[d.hue || 'i'], j * 3);
+  }
+  Object.assign(s, { Y, X0, X1, AC, WK, TN, A, BR, ST: new Float32Array(s.st), acX: s.acX || [0, 1], bell: s.bell || [0, .5] });
   s.acc = getComputedStyle(scenes[i]).getPropertyValue('--acc').trim() || '#ff7744'; s.rgb = hex(s.acc);
   s.id = scenes[i].id; s.role = scenes[i].dataset.role || (s.id === 'more' ? 'site' : '');
 });
@@ -547,9 +617,9 @@ precision highp float;
 out vec4 outC;
 uniform vec2 uRes; uniform vec2 uC; uniform float uS; uniform float uDpr;
 uniform float uT; uniform float uM; uniform vec3 uPtr; uniform float uCam;
-uniform float uOff[8]; uniform float uA[8]; uniform float uAccK[8]; uniform float uX1[8];
-uniform float uDir; uniform float uPar; uniform float uOpen; uniform float uW; uniform float uN; uniform float uBraid; uniform float uWave;
-uniform float uAccM; uniform float uAccS; uniform float uAccX; uniform vec3 uAcc; uniform float uFadeL; uniform float uFloor; uniform float uNarrow;
+uniform float uY[50]; uniform float uSt[5]; uniform float uX0[10]; uniform float uX1[10]; uniform float uAc[20]; uniform float uWk[10]; uniform float uA[10]; uniform float uBr[10]; uniform vec3 uTint[10];
+uniform float uOpen; uniform float uW; uniform float uN; uniform float uBraid; uniform float uWave; uniform vec2 uBell; uniform vec2 uAcX;
+uniform float uWarm; uniform float uGl; uniform float uAx; uniform vec3 uAcc; uniform float uFadeL; uniform float uFloor; uniform float uNarrow;
 uniform float uH; uniform float uL; uniform float uPitch; uniform vec3 uBase;
 uniform float uPulseS; uniform float uPulseA; uniform float uTail; uniform float uPDir; uniform vec3 uPulseC;
 const float PI = 3.14159265;
@@ -562,17 +632,12 @@ const vec3 PER = vec3(0.80, 0.86, 1.0);
 const vec3 TEA = vec3(0.62, 0.95, 0.90);
 const vec3 GOLD = vec3(1.0, 0.80, 0.52);
 
-float spreadF(float x){
-  float fan = smoothstep(-0.45, 0.6, x);
-  float mrg = 1.0 - smoothstep(-0.95, 0.62, x);
-  return mix(mix(fan, mrg, uDir), 1.0, uPar) * uOpen;
+float pathY(int k, float x){
+  int b = k * 5;
+  float y = uY[b];
+  for (int i = 0; i < 4; i++) y += (uY[b + i + 1] - uY[b + i]) * smoothstep(uSt[i], max(uSt[i + 1], uSt[i] + 0.001), x);
+  return y;
 }
-float bellF(float x){
-  float bm = smoothstep(-0.62, -0.1, x) * (1.0 - smoothstep(0.2, 0.8, x));
-  float bf = smoothstep(-0.5, -0.1, x) * (1.0 - smoothstep(0.2, 0.7, x));
-  return mix(bf, bm, uDir);
-}
-vec3 hueOf(int k){ int m = k - (k / 4) * 4; return m == 0 ? VIO : (m == 1 ? CYA : (m == 2 ? PER : TEA)); }
 float strokes(float g, float nv){
   float fw = max(fwidth(g), 1e-5);
   float d = abs(fract(g + 0.5) - 0.5) / fw;
@@ -583,38 +648,38 @@ float strokes(float g, float nv){
 }
 void ribbon(vec2 p, int k, out float line, out float veil, out vec3 tint){
   float x = p.x, xw = x + uCam, ph = float(k) * 2.2;
-  float sp = spreadF(x);
-  float cs = uOff[k] * sp + uBraid * sin(xw * 3.3 + ph + uT * 0.11) * bellF(x) * (0.25 + 0.75 * uOpen);
-  cs += 0.035 * sin(xw * 1.4 - uT * 0.16) * (1.0 - sp) + uWave * sin(xw * 1.7 + ph + uT * 0.13);
+  float bell = smoothstep(uBell.x - uBell.y, uBell.x - 0.3 * uBell.y, x) * (1.0 - smoothstep(uBell.x + 0.3 * uBell.y, uBell.x + uBell.y, x));
+  float cs = pathY(k, x) + uBraid * uBr[k] * sin(xw * 3.3 + ph + uT * 0.11) * bell * (0.25 + 0.75 * uOpen);
+  cs += uWave * sin(xw * 1.5 - uT * 0.14);
   float dx = x - uPtr.x; float dy = cs - uPtr.y;
-  cs += uPtr.z * 0.06 * exp(-dx * dx * 5.0) * exp(-dy * dy * 6.0) * clamp(dy * 6.0, -1.0, 1.0);
+  cs += uPtr.z * 0.05 * exp(-dx * dx * 5.0) * exp(-dy * dy * 6.0) * clamp(dy * 6.0, -1.0, 1.0);
   float cd = k == 0 ? uH : -uH;
   float c = mix(cs, cd, uM);
   float th = xw * 2.3 + ph * 1.7 + uT * 0.2;
   float ct = mix(cos(th), 1.0, uM);
   float st = sin(th) * (1.0 - uM);
   float wf = sqrt(ct * ct + 0.13);
-  float wS = uW * (0.55 + 0.45 * sp) * wf;
-  float wD = uN * uPitch / uS;
-  float w = mix(wS, wD, uM);
+  float wk = uWk[k];
+  float nk = mix(max(1.0, uN * wk), 6.0, uM);
+  float w = mix(uW * wk * wf, 6.0 * uPitch / uS, uM);
   float s = (p.y - c) / w;
-  float g = s * uN;
-  float ln = strokes(g, mix(uN + 0.5, 2.5, uM));
+  float g = s * nk;
+  float ln = strokes(g, mix(nk + 0.5, 2.5, uM));
   float depth = clamp(s * st * ct / wf, -1.0, 1.0);
   float shS = 0.24 + 0.76 * smoothstep(-1.0, 1.0, depth);
   float shD = mix(1.0, 0.34, smoothstep(0.3, 2.2, abs(g)));
-  float fS = smoothstep(uFadeL - 0.2, uFadeL + 0.1, x) * (1.0 - smoothstep(uX1[k] - 0.05, uX1[k], x));
+  float fS = smoothstep(uFadeL - 0.2, uFadeL + 0.1, x) * smoothstep(uX0[k] - 0.02, uX0[k] + 0.12, x) * (1.0 - smoothstep(uX1[k] - 0.12, uX1[k] + 0.02, x));
   float fD = clamp((x + uL) * uS + 0.5, 0.0, 1.0) * clamp((uL - x) * uS + 0.5, 0.0, 1.0);
   float al = mix(uA[k], k < 2 ? 1.0 : 0.0, uM);
   line = ln * mix(shS, shD, uM) * mix(fS, fD, uM) * al;
-  float sv = s * mix(1.0, uN / 6.0 * 0.62, uM);
-  veil = exp(-sv * sv * 1.5) * mix(0.35 + 0.65 * shS, 1.0, uM) * mix(fS, fD, uM) * al;
-  float so = sp / max(uOpen, 0.05);
-  vec3 ts = mix(ICE, hueOf(k), 0.9 * so);
-  ts += 0.045 * cos(6.2832 * (x * 0.38 + s * 0.10 + ph * 0.13) + vec3(0.0, 2.1, 4.2));
-  float acc = clamp(uAccK[k] + uAccM * smoothstep(0.45, 0.95, 1.0 - so) + uAccS * smoothstep(0.45, 0.95, sp) + uAccX * smoothstep(-0.3, 0.45, x), 0.0, 1.0);
+  float sv = s * mix(1.0, 0.62, uM);
+  veil = exp(-sv * sv * 1.5) * mix((0.35 + 0.65 * shS) * (0.3 + 0.7 * wk), 1.0, uM) * mix(fS, fD, uM) * al;
+  vec3 ts = uTint[k] + 0.045 * cos(6.2832 * (x * 0.38 + s * 0.10 + ph * 0.13) + vec3(0.0, 2.1, 4.2));
+  float acc = clamp(mix(uAc[2 * k], uAc[2 * k + 1], smoothstep(uAcX.x, uAcX.y, x)), 0.0, 1.0);
   ts = mix(ts, uAcc, acc);
-  ts = mix(ts, mix(uAcc, GOLD, 0.6), 0.7 * smoothstep(0.95, 1.75, x) * uAccM * uDir);
+  ts = mix(ts, mix(uAcc, GOLD, 0.6), 0.6 * smoothstep(0.95, 1.75, x) * acc * uWarm);
+  float gx = mod(uT * 0.17, 4.4) - 1.5;
+  ts += vec3(0.42, 0.40, 0.36) * acc * uGl * exp(-(x - gx) * (x - gx) * 60.0);
   vec3 td;
   if (k == 0) td = mix(mix(ICE, CYA, smoothstep(-uL, -0.2 * uL, x)), VIO, smoothstep(0.3 * uL, uL, x));
   else { float t = (uL - x) / (2.0 * uL); td = mix(mix(VIO, uAcc, smoothstep(0.0, 0.3, t)), mix(uAcc, GOLD, 0.7), smoothstep(0.45, 1.0, t)); }
@@ -631,6 +696,7 @@ float arcS(vec2 p, float perim){
 void main(){
   vec2 fc = gl_FragCoord.xy;
   vec2 p = (fc - uC) / uS;
+  p.x /= mix(uAx, 1.0, uM);
   vec2 q = (fc - 0.5 * uRes) / uRes.y;
   float vy = fc.y / uRes.y;
   vec3 col = mix(INK, MID, smoothstep(1.05, 0.22, vy));
@@ -657,7 +723,7 @@ void main(){
   float fxD = smoothstep(uBase.y + 0.14, uBase.y - 0.12, abs(p.x)) * uBase.z;
   float fx = mix(fxS, fxD, uM);
   float fl = dyF > 0.0 ? exp(-dyF * mix(3.2, 7.0, uM)) : exp(dyF * mix(2.3, 5.0, uM));
-  float warm = smoothstep(0.1, 1.3, p.x) * (1.0 - uM) * uAccM * uDir;
+  float warm = smoothstep(0.1, 1.3, p.x) * (1.0 - uM) * uWarm;
   vec3 flC = mix(vec3(0.050, 0.092, 0.215), uAcc * 0.2, 0.6 * warm);
   float fxG = mix(fxS, smoothstep(uBase.y + 0.5, uBase.y - 0.3, abs(p.x)) * uBase.z, uM);
   col += flC * fl * fxG * mix(0.9 - 0.45 * uNarrow, 0.7, uM);
@@ -667,7 +733,7 @@ void main(){
 
   // strands: luminous veil behind, razor lines on top
   vec3 vs = vec3(0.0); vec3 lc = vec3(0.0); float la = 0.0;
-  for (int k = 7; k >= 0; k--) {
+  for (int k = 9; k >= 0; k--) {
     float l; float v; vec3 t; ribbon(p, k, l, v, t);
     vs += t * v;
     float a = l * 0.86;
@@ -722,7 +788,7 @@ function initGL() {
   gl.useProgram(pr);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uRes', 'uC', 'uS', 'uDpr', 'uT', 'uM', 'uPtr', 'uCam', 'uOff', 'uA', 'uAccK', 'uX1', 'uDir', 'uPar', 'uOpen', 'uW', 'uN', 'uBraid', 'uWave', 'uAccM', 'uAccS', 'uAccX', 'uAcc', 'uFadeL', 'uFloor', 'uNarrow', 'uH', 'uL', 'uPitch', 'uBase', 'uPulseS', 'uPulseA', 'uTail', 'uPDir', 'uPulseC'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
+  ['uRes', 'uC', 'uS', 'uDpr', 'uT', 'uM', 'uPtr', 'uCam', 'uY', 'uSt', 'uX0', 'uX1', 'uAc', 'uWk', 'uA', 'uBr', 'uTint', 'uOpen', 'uW', 'uN', 'uBraid', 'uWave', 'uBell', 'uAcX', 'uWarm', 'uGl', 'uAx', 'uAcc', 'uFadeL', 'uFloor', 'uNarrow', 'uH', 'uL', 'uPitch', 'uBase', 'uPulseS', 'uPulseA', 'uTail', 'uPDir', 'uPulseC'].forEach(n => { U[n] = gl.getUniformLocation(pr, n); });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; doc.classList.add('nogl'); });
   return true;
 }
@@ -734,7 +800,8 @@ const fStop = SC.map(() => ({ cx: 0, cy: 0, S: 100 })), fDet = { cx: 0, cy: 0, S
 let P = 0, Pt = 0, m = 0, mFrom = 0, mTo = 0, mStart = 0, jump = null, dirty = true, raf = 0, tPrev = performance.now(), time = 12;
 const M_DUR = 1300;
 const ptr = { x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0 };
-const vOff = new Float32Array(8), vA = new Float32Array(8), vK = new Float32Array(8), vX1 = new Float32Array(8);
+const vY = new Float32Array(NK * 5), vSt = new Float32Array(5), vX0 = new Float32Array(NK), vX1 = new Float32Array(NK), vAc = new Float32Array(NK * 2), vWk = new Float32Array(NK), vTn = new Float32Array(NK * 3), vA = new Float32Array(NK), vBr = new Float32Array(NK);
+let YS = 1, AX = 1, WSC = 1;
 const lastOp = new Float32Array(NS).fill(-1), lastTag = new Float32Array(NS).fill(-1);
 let lastRail = -1, fadeL = -.96, floorY = -.9, tagNodes = SC.map(() => []);
 // detail geometry (CSS px)
@@ -742,20 +809,67 @@ const G = { L: 200, H: 70, pitch: 3.2, baseY: -1, baseW: 0, baseOn: 0 };
 const pulse = { s: 0, a: 0, tail: 0, dir: 1, rgb: [1, .47, .27] };
 let overlay = null; // 'detail' | 'sheet' | null
 
+const yAt = (sc, k, x) => { let y = sc.Y[k * 5]; for (let i = 0; i < 4; i++) y += (sc.Y[k * 5 + i + 1] - sc.Y[k * 5 + i]) * sstep(sc.st[i], Math.max(sc.st[i + 1], sc.st[i] + .001), x); return y; };
+const hw = (sc, k, f) => sc.w * sc.WK[k] * f.S * WSC;
+const bellJ = (sc, x) => sstep(sc.bell[0] - sc.bell[1], sc.bell[0] - .3 * sc.bell[1], x) * (1 - sstep(sc.bell[0] + .3 * sc.bell[1], sc.bell[0] + sc.bell[1], x));
+const DBG = [];
 function buildTags() {
-  const f = fStop[1], compact = narrow || fStop[0].S < 215;
-  const ctx = { compact, narrow, tx: narrow ? (20 - f.cx) / f.S : -.9, fx: narrow ? .5 : .62, rx: narrow ? .62 : 1.02 };
-  let html = '';
-  const all = [];
-  SC.forEach((s, i) => { s.tags(ctx).forEach(t => { all.push([i, t]); const hue = /^h\d/.test(t[4] || '') ? HUES[+t[4][1] % 4] : ''; html += `<div class="tag mono ${t[4] === 'a' ? 'a' : ''}${t[2] === 'r' ? ' r' : ''}" style="--acc:${s.acc}">${hue ? `<em style="background:${hue}"></em>` : ''}${t[3]}</div>`; }); });
+  DBG.length = 0;
+  const barH = narrow ? 44 : 56, slotB = barH + parseFloat(getComputedStyle(doc).getPropertyValue('--slot'));
+  let html = ''; const all = [];
+  SC.forEach((sc, i) => sc.tags.forEach(t => {
+    all.push([i, t]);
+    if (t.ticks) { html += '<div class="tag tks"></div>'; return; }
+    const dot = t.dot ? `<em style="background:rgb(${Array.from(sc.TN.slice(t.k * 3, t.k * 3 + 3)).map(v => Math.round(v * 255)).join(',')})"></em>` : '';
+    html += `<div class="tag mono${t.c === 'a' ? ' a' : ''}${t.m ? ' mi' : ''}${t.at ? ' fl' : ''}" style="--acc:${sc.acc}">${dot}${t.h}</div>`;
+  }));
   tagsEl.innerHTML = html;
   tagNodes = SC.map(() => []);
-  Array.from(tagsEl.children).forEach((n, j) => {
-    const [i, t] = all[j], fr = fStop[i], w = SC[i].w * fr.S;
-    const x = fr.cx + t[0] * fr.S; let y = fr.cy - t[1] * fr.S;
-    if (t[2] === 'u') y += -w - (narrow ? 15 : 22); else if (t[2] === 'd') y += w + (narrow ? 5 : 10); else y += 30;
-    n.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)` + (t[2] === 'r' ? ' translateX(-50%)' : '');
+  const taken = SC.map(() => []);
+  const order = all.map((a, j) => j).sort((a, b) => (all[a][1].p || 1) - (all[b][1].p || 1));
+  order.forEach(j => {
+    const [i, t] = all[j], sc = SC[i], f = fStop[i], n = tagsEl.children[j], maxP = narrow ? 1 : f.S < 175 ? 2 : 3;
+    const px = x => f.cx + x * f.S * AX, py = y => f.cy - y * YS * f.S;
+    if ((t.p || 1) > maxP || (t.only === 'n' && !narrow) || (t.only === 'w' && narrow)) { n.style.display = 'none'; return; }
     tagNodes[i].push(n);
+    if (t.ticks) {
+      let h = ''; const hh = Math.round(hw(sc, t.k, f) * 2 + 7), nT = narrow ? Math.round(t.ticks / 2) : t.ticks;
+      for (let q = 0; q < nT; q++) { const x = lerp(t.x0, t.x1, q / (nT - 1)); h += `<i style="left:${px(x).toFixed(1)}px;top:${(py(yAt(sc, t.k, x)) - hh / 2).toFixed(1)}px;height:${hh}px;background:${sc.acc}"></i>`; }
+      n.innerHTML = h; return;
+    }
+    const wd = n.offsetWidth, ht = n.offsetHeight, X = px(t.x), gap = narrow ? 3 : f.S < 220 ? 4 : 6, lead = t.lead ? (narrow ? Math.round(t.lead * .6) : t.lead) : 0;
+    const left = clamp(t.al === 'r' ? X - wd : t.al === 'c' || t.at ? X - wd / 2 : X, narrow ? 8 : 0, W - wd - 8);
+    const rectFor = side => {
+      if (t.at) { const y0 = f.cy - floorY * f.S + 10; return { l: left, t: y0, r: left + wd, b: y0 + ht }; }
+      let br = 0; for (let q = 0; q <= 4; q++) br = Math.max(br, bellJ(sc, (lerp(left, left + wd, q / 4) - f.cx) / (f.S * AX)));
+      const yc = py(yAt(sc, t.k, t.x)), h2 = hw(sc, t.k, f) + br * sc.braid * sc.BR[t.k] * f.S * .85;
+      const top = side === 'u' ? yc - h2 - gap - lead - ht : yc + h2 + gap + lead;
+      return { l: left, t: top, r: left + wd, b: top + ht, yc, h2 };
+    };
+    const why = m2 => { DBG.push(i + ' ' + n.textContent.slice(0, 24) + ': ' + m2); return false; };
+    const ok = r => {
+      if (r.t < barH + 2 || r.b > (narrow ? slotB - 2 : H - 8) || r.r > W - 4) return why('bounds');
+      if (taken[i].some(q => r.l < q.r + 6 && r.r > q.l - 6 && r.t < q.b + 3 && r.b > q.t - 3)) return why('label');
+      if (t.at || (t.f && !narrow)) return true;
+      const yk = yAt(sc, t.k, t.x);
+      for (let q = 0; q <= 6; q++) {
+        const xn = (lerp(r.l, r.r, q / 6) - f.cx) / (f.S * AX);
+        if (xn < fadeL - .12) continue;
+        for (let k = 0; k < sc.s.length; k++) {
+          if (sc.A[k] < .05 || xn < sc.X0[k] + .02 || xn > sc.X1[k] - .02) continue;
+          if (k === t.k || (Math.abs(yAt(sc, k, t.x) - yk) < .03 && Math.abs(yAt(sc, k, xn) - yAt(sc, t.k, xn)) < .03)) continue;
+          const yc = py(yAt(sc, k, xn)), band = hw(sc, k, f) + 1 + bellJ(sc, xn) * sc.braid * sc.BR[k] * f.S * .6;
+          if (r.t < yc + band && r.b > yc - band) return why('strand ' + k + ' @' + xn.toFixed(2));
+        }
+      }
+      return true;
+    };
+    let side = t.s, r = rectFor(side);
+    if (!ok(r) && !t.at) { side = side === 'u' ? 'd' : 'u'; r = rectFor(side); }
+    if (!ok(r)) { n.style.display = 'none'; tagNodes[i].pop(); return; }
+    taken[i].push(r);
+    n.style.transform = `translate(${Math.round(r.l)}px,${Math.round(r.t)}px)`;
+    if (lead) { n.classList.add(side === 'u' ? 'ld-u' : 'ld-d'); n.style.setProperty('--ld', (lead + gap - 5) + 'px'); n.style.setProperty('--lx', Math.round(clamp(X - r.l, 4, wd - 4)) + 'px'); }
   });
 }
 
@@ -764,24 +878,23 @@ function layout() {
   narrow = W < 700;
   doc.classList.toggle('narrow', narrow); doc.classList.toggle('mid', !narrow && W < 1100); doc.classList.toggle('short', H < 780); doc.classList.toggle('tight', H < 760);
   const barH = narrow ? 44 : 56;
-  const slotH = Math.round(clamp(H * (H < 700 ? .22 : .26), 118, 230));
+  const slotH = Math.round(narrow ? clamp(H * (H < 700 ? .24 : .3), 118, 270) : clamp(H * (H < 700 ? .22 : .26), 118, 230));
   doc.style.setProperty('--slot', slotH + 'px');
   STEP = Math.round(H * 1.1);
   track.style.height = (STEP * (NS - 1) + H) + 'px';
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   if (gl) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
   const colW = W < 1100 ? .5 : .46;
+  const axN = (W - 14) / (2.37 * slotH * .62);
+  AX = narrow ? axN : 1; YS = narrow ? .82 : 1; WSC = narrow ? .68 : 1;
   for (let i = 0; i < NS; i++) {
     const f = fStop[i];
-    if (narrow) { f.cx = W * (i === 0 ? .56 : .6); f.cy = barH + slotH * .5; f.S = Math.min(W * .37, slotH * .5); }
+    if (narrow) { f.S = slotH * .62; f.cx = 16 + .92 * f.S * axN; f.cy = barH + slotH * .5 + 4; }
     else { const x0 = W * colW, sw = W - 30 - x0, tl = i === 0 ? 100 : 0, hh = H - barH - tl; f.cx = x0 + sw * .46; f.cy = barH + hh * .5; f.S = Math.min(sw * .4, hh * .56); }
   }
   const f1 = fStop[1];
-  fadeL = narrow ? (34 - f1.cx) / f1.S : -.92;
-  floorY = narrow ? -(slotH * .5 - 4) / f1.S : -.92;
-  // Hopin: the short strand is one third of the long one
-  const x0 = fadeL - .18, xl = narrow ? (W - 26 - f1.cx) / f1.S : 1.25;
-  SC[4].x1[0] = xl; SC[4].x1[1] = x0 + (xl - x0) / 3;
+  fadeL = -.92;
+  floorY = narrow ? -(slotH * .5 - 8) / f1.S : -.92;
   doc.classList.remove('fit1', 'fit2');
   const over = () => scenes.some(s => { const c = s.querySelector('.col'); return c.scrollHeight > c.clientHeight + 1; });
   if (over()) { doc.classList.add('fit1'); if (over()) doc.classList.add('fit2'); }
@@ -795,17 +908,21 @@ function layout() {
 function apply() {
   const i0 = clamp(Math.floor(P), 0, NS - 2), f = clamp(P - i0, 0, 1), e = ease(f);
   const A = SC[i0], B = SC[i0 + 1];
-  const bump = Math.pow(Math.sin(Math.PI * f), 2), open = 1 - .93 * bump;
-  for (let k = 0; k < 8; k++) { vOff[k] = lerp(A.o[k], B.o[k], e); vA[k] = lerp(A.a[k], B.a[k], e); vK[k] = lerp(A.k[k], B.k[k], e) * open; vX1[k] = f < .5 ? lerp(A.x1[k], 9, Math.min(1, f * 4)) : lerp(9, B.x1[k], Math.max(0, f * 4 - 3)); }
-  const fa = fStop[i0], fb = fStop[i0 + 1], km = ease(m);
+  const bump = Math.pow(Math.sin(Math.PI * f), 2), open = 1 - .93 * bump, km = ease(m);
+  for (let k = 0; k < NK * 5; k++) vY[k] = lerp(A.Y[k], B.Y[k], e) * open * YS;
+  for (let k = 0; k < 5; k++) vSt[k] = lerp(A.ST[k], B.ST[k], e);
+  for (let k = 0; k < NK; k++) { vX0[k] = lerp(A.X0[k], B.X0[k], e); vX1[k] = lerp(A.X1[k], B.X1[k], e); vWk[k] = lerp(A.WK[k], B.WK[k], e); vA[k] = lerp(A.A[k], B.A[k], e); vBr[k] = lerp(A.BR[k], B.BR[k], e); }
+  for (let k = 0; k < NK * 2; k++) vAc[k] = lerp(A.AC[k], B.AC[k], e);
+  for (let k = 0; k < NK * 3; k++) vTn[k] = lerp(A.TN[k], B.TN[k], e);
+  const fa = fStop[i0], fb = fStop[i0 + 1];
   fNow.cx = lerp(lerp(fa.cx, fb.cx, e), fDet.cx, km); fNow.cy = lerp(lerp(fa.cy, fb.cy, e), fDet.cy, km); fNow.S = lerp(lerp(fa.S, fb.S, e), fDet.S, km);
   if (gl) {
     gl.uniform2f(U.uRes, canvas.width, canvas.height); gl.uniform2f(U.uC, fNow.cx * dpr, (H - fNow.cy) * dpr); gl.uniform1f(U.uS, fNow.S * dpr); gl.uniform1f(U.uDpr, dpr);
     gl.uniform1f(U.uT, time); gl.uniform1f(U.uM, km); gl.uniform3f(U.uPtr, ptr.x, ptr.y, ptr.a * (1 - km)); gl.uniform1f(U.uCam, P * 2.4);
-    gl.uniform1fv(U.uOff, vOff); gl.uniform1fv(U.uA, vA); gl.uniform1fv(U.uAccK, vK); gl.uniform1fv(U.uX1, vX1);
-    gl.uniform1f(U.uDir, lerp(A.dir, B.dir, e)); gl.uniform1f(U.uPar, lerp(A.par || 0, B.par || 0, e)); gl.uniform1f(U.uOpen, open);
-    gl.uniform1f(U.uW, lerp(A.w, B.w, e)); gl.uniform1f(U.uN, lerp(A.N, B.N, e)); gl.uniform1f(U.uBraid, lerp(A.braid, B.braid, e)); gl.uniform1f(U.uWave, lerp(A.wave || 0, B.wave || 0, e));
-    gl.uniform1f(U.uAccM, lerp(A.accM || 0, B.accM || 0, e) * open); gl.uniform1f(U.uAccS, lerp(A.accS || 0, B.accS || 0, e) * open); gl.uniform1f(U.uAccX, lerp(A.accX || 0, B.accX || 0, e) * open);
+    gl.uniform1fv(U.uY, vY); gl.uniform1fv(U.uSt, vSt); gl.uniform1fv(U.uX0, vX0); gl.uniform1fv(U.uX1, vX1); gl.uniform1fv(U.uAc, vAc); gl.uniform1fv(U.uWk, vWk); gl.uniform1fv(U.uA, vA); gl.uniform1fv(U.uBr, vBr); gl.uniform3fv(U.uTint, vTn);
+    gl.uniform1f(U.uOpen, open); gl.uniform1f(U.uW, lerp(A.w, B.w, e) * lerp(WSC, 1, km)); gl.uniform1f(U.uN, lerp(A.N, B.N, e)); gl.uniform1f(U.uBraid, lerp(A.braid, B.braid, e)); gl.uniform1f(U.uWave, .018);
+    gl.uniform2f(U.uBell, lerp(A.bell[0], B.bell[0], e), lerp(A.bell[1], B.bell[1], e)); gl.uniform2f(U.uAcX, lerp(A.acX[0], B.acX[0], e), lerp(A.acX[1], B.acX[1], e));
+    gl.uniform1f(U.uWarm, lerp(A.warm || 0, B.warm || 0, e) * open); gl.uniform1f(U.uGl, reduced ? 0 : lerp(A.glint || 0, B.glint || 0, e) * open * (1 - km)); gl.uniform1f(U.uAx, AX);
     gl.uniform3f(U.uAcc, lerp(A.rgb[0], B.rgb[0], e), lerp(A.rgb[1], B.rgb[1], e), lerp(A.rgb[2], B.rgb[2], e));
     gl.uniform1f(U.uFadeL, fadeL); gl.uniform1f(U.uFloor, floorY); gl.uniform1f(U.uNarrow, narrow ? 1 : 0);
     gl.uniform1f(U.uH, G.H / fDet.S); gl.uniform1f(U.uL, G.L / fDet.S); gl.uniform1f(U.uPitch, G.pitch * dpr); gl.uniform3f(U.uBase, G.baseY, G.baseW, G.baseOn);
@@ -857,7 +974,7 @@ window.addEventListener('scroll', () => {
 window.addEventListener('wheel', () => { jump = null; }, { passive: true });
 window.addEventListener('touchstart', () => { jump = null; }, { passive: true });
 window.addEventListener('resize', layout);
-window.addEventListener('pointermove', ev => { ptr.tx = (ev.clientX - fNow.cx) / fNow.S; ptr.ty = -(ev.clientY - fNow.cy) / fNow.S; ptr.ta = 1; }, { passive: true });
+window.addEventListener('pointermove', ev => { ptr.tx = (ev.clientX - fNow.cx) / (fNow.S * lerp(AX, 1, m)); ptr.ty = -(ev.clientY - fNow.cy) / fNow.S; ptr.ta = 1; }, { passive: true });
 doc.addEventListener('pointerleave', () => { ptr.ta = 0; });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (!raf) { tPrev = performance.now(); raf = requestAnimationFrame(frame); } });
 mqR.addEventListener('change', () => { reduced = mqR.matches; if (reduced) { time = 12; ptr.a = 0; } dirty = true; });
@@ -1199,7 +1316,7 @@ tick(); setInterval(tick, 1000);
 layout();
 { const i = sceneIndex(location.hash.slice(1)); if (i > 0) jumpTo(i, true); else { Pt = clamp(window.scrollY / STEP, 0, NS - 1); P = Pt; } }
 raf = requestAnimationFrame(frame);
-window.__aurora = { jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
+window.__aurora = { DBG, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
 </script>
 </body>
 </html>
