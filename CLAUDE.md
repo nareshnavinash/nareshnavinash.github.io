@@ -10,6 +10,7 @@ Portfolio site for Naresh Sekar: a self-contained homepage, an optional driveabl
 
 - `/` homepage: `sources/index.html`, a single self-contained "Aurora" page (inline CSS + one inline script, raw WebGL2, no imports). Edit it directly, except regions between `gen:NAME` markers: those are rewritten from `resume.json` by `npm run generate-home` (part of `prebuild`), so change `resume.json` or `scripts/generate-home.js` instead.
 - `/world.html`: optional 3D world, code in `sources/Game/`.
+- `/talk.html`: voice conversation page, `sources/talk.html` (self-contained, third Vite input). At runtime it imports `js/naresh-ai.mjs` and calls `createAsk()` (`ai/src/headless.js`), the chat pipeline without its DOM. Not linked from the homepage yet.
 - `/profile.html`: résumé page (`profile.html`, `js/`, `css/`), prerendered from `resume.json`.
 - See `REDESIGN-PLAN.md` for decisions and `IMPROVEMENT-PLAN.md` for the second round and open items.
 

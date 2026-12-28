@@ -24,7 +24,8 @@ export default {
         rollupOptions: {
             input: {
                 index: resolve(sourcesDir, 'index.html'),
-                world: resolve(sourcesDir, 'world.html')
+                world: resolve(sourcesDir, 'world.html'),
+                talk: resolve(sourcesDir, 'talk.html')
             }
         }
     },

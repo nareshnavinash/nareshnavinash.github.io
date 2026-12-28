@@ -1488,6 +1488,20 @@ html.is-embedded body {
     color: var(--color-mint);
     background: var(--glow-mint);
 }
+.ai-section__talk {
+    margin: 22px 0 0;
+    font-size: 14px;
+}
+.ai-section__talk a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--border-strong);
+    transition: color 0.2s;
+}
+.ai-section__talk a:hover {
+    color: var(--color-mint);
+}
 .ai-section__chat {
     display: flex;
     align-items: center;

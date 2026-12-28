@@ -53,6 +53,10 @@ function findCachedAnswer(query, entries) {
     return bestScore >= 0.7 ? best : null
 }
 
+export async function findPrepared(query) {
+    return findCachedAnswer(query, await loadCache())
+}
+
 function diverseFallback(chunks) {
     const seen = new Set()
     const picks = []
@@ -89,7 +93,8 @@ export async function queryRAG(query, search, chunks) {
             type: 'answer',
             text: cached.a,
             sources: cached.sources || sources,
-            model: cached.model || 'cached'
+            model: cached.model || 'cached',
+            cached: true
         }
     }
 

@@ -15,6 +15,7 @@ const SITE = 'https://nareshnavinash.github.io/'
 export const PAGE_INPUTS = {
     '': ['sources/index.html'],
     'profile.html': ['profile.html', 'resume.json', 'css', 'js'],
+    'talk.html': ['sources/talk.html', 'js/naresh-ai.mjs', 'js/profile-render.js', 'resume.json'],
     'world.html': [
         'sources/world.html',
         'sources/index.js',

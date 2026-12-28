@@ -37,6 +37,8 @@ export function init({ resumeData, sectionRoot, chatRoot, handlers, suggestions 
     return chat
 }
 
+export { createAsk } from './headless.js'
+
 export function destroy() {
     state = null
 }
