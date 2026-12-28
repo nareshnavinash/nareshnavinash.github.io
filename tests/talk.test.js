@@ -42,13 +42,18 @@ describe('talk page', () => {
     })
 
     it('labels every prepared question in the answer cache', () => {
-        const meta = html.slice(html.indexOf('var META={'), html.indexOf('var FIRST='))
+        // the conversation code is shared with the homepage pane: js/talk-engine.js
+        expect(html).toContain('<script src="/js/talk-engine.js"></script>')
+        const engine = read('js/talk-engine.js')
+        const meta = engine.slice(engine.indexOf('var META = {'), engine.indexOf('var FIRST = '))
+        expect(meta.length).toBeGreaterThan(1000)
         const questions = JSON.parse(read('static/data/ai-cache.json')).map(({ q }) => q)
-        expect(questions.filter((q) => !meta.includes(`'${q.replace(/'/g, "\\'")}':[`))).toEqual([])
+        expect(questions.filter((q) => !meta.includes(`'${q}': [`) && !meta.includes(`"${q}": [`))).toEqual([])
     })
 
     it('is in the sitemap and in the sitemap hash inputs', () => {
         expect(read('static/sitemap.xml')).toContain(`<loc>${SITE}/talk.html</loc>`)
         expect(PAGE_INPUTS['talk.html']).toContain('sources/talk.html')
+        expect(PAGE_INPUTS['talk.html']).toContain('js/talk-engine.js')
     })
 })

@@ -13,9 +13,9 @@ const SITE = 'https://nareshnavinash.github.io/'
 
 // Keys are sitemap paths; values are files or folders relative to the repo root.
 export const PAGE_INPUTS = {
-    '': ['sources/index.html'],
+    '': ['sources/index.html', 'js/talk-engine.js'],
     'profile.html': ['profile.html', 'resume.json', 'css', 'js'],
-    'talk.html': ['sources/talk.html', 'js/naresh-ai.mjs', 'js/profile-render.js', 'resume.json'],
+    'talk.html': ['sources/talk.html', 'js/talk-engine.js', 'js/naresh-ai.mjs', 'js/profile-render.js', 'resume.json'],
     'world.html': [
         'sources/world.html',
         'sources/index.js',

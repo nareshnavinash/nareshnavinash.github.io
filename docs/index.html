@@ -458,6 +458,283 @@ html.js.narrow .d-h{font-size:27px}
 }
 @media (min-width:700px) and (max-width:900px){ html.js .val small{display:block;margin:2px 0 0;font-size:10px} html.js .stats{gap:0 16px} html.js .val{font-size:20px} }
 @media (max-width:700px){ html:not(.js) .grid.g2{grid-template-columns:1fr} html:not(.js) .tl ol{flex-direction:column;gap:0} html:not(.js) .tl li{flex:none!important;width:auto!important;padding:0 0 6px} html:not(.js) .tl li a{display:flex;justify-content:space-between;gap:12px} }
+/* ---- Talk to me: the icon sits where the home fan starts; the pane opens over the page ---- */
+.talk,.pv,.talkpill{display:none}
+html.js .talkpill{display:inline-flex;align-items:center;gap:7px;appearance:none;background:none;cursor:pointer;margin-right:-10px;line-height:inherit}
+.talkpill i{width:5px;height:5px;border-radius:50%;background:var(--acc)}
+html.js.tab .talkpill{display:none}
+html.js .talk{display:block;position:absolute;left:0;top:0;z-index:3;--r:43px}
+.tk-btn{appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;position:absolute;left:0;top:calc(var(--r)*-1);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--tg,18px);color:var(--ice);border-radius:14px;-webkit-tap-highlight-color:transparent}
+.tk-btn:focus-visible{outline:1px solid var(--acc);outline-offset:8px}
+.tk-ic{display:block;width:calc(var(--r)*2);height:calc(var(--r)*2);overflow:visible}
+.tk-ic *{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.tk-ic .tk-bg{fill:#060913;fill-opacity:.72}
+.tk-ic .tk-cap{fill:#070b1a}
+.tk-capo{stroke:var(--ice);stroke-opacity:.66;stroke-width:1}
+.tk-stand{stroke:var(--ice);stroke-opacity:.9;stroke-width:1.2}
+.tk-lead{stroke-width:1}
+.tk-w path{stroke-width:1.25}
+.tk-f path{stroke-width:1;opacity:.24;transition:opacity .3s}
+.tk-ring{stroke:var(--ice);stroke-opacity:.6;stroke-width:1;transition:stroke-opacity .3s}
+.tk-pulse{stroke:var(--acc);stroke-width:1;opacity:0}
+.tk-btn:hover .tk-ring,.tk-btn:focus-visible .tk-ring{stroke-opacity:1}
+.tk-btn:hover .tk-f path,.tk-btn:focus-visible .tk-f path{opacity:.42}
+.tk-btn:hover .tk-pulse,.tk-btn:focus-visible .tk-pulse{animation:tkpulse 1.8s ease-out infinite}
+@keyframes tkpulse{0%{opacity:.75;transform:scale(1)}100%{opacity:0;transform:scale(1.34)}}
+.tk-t{font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:var(--tf,26px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.tk-q{appearance:none;background:none;border:0;padding:3px 0;margin:0;cursor:pointer;position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content;font-size:14px;font-weight:300;line-height:1.45;color:var(--mut);text-align:center;text-wrap:balance;text-decoration:underline 1px var(--hair);text-underline-offset:6px;transition:color .2s,text-decoration-color .2s;-webkit-tap-highlight-color:transparent}
+.tk-q span{transition:opacity .35s}
+.tk-q.sw span{opacity:0}
+.tk-q svg{display:inline-block;width:15px;height:9px;margin-left:7px;stroke:var(--acc);fill:none;stroke-width:1.2;transition:opacity .35s}
+.tk-q:hover{color:var(--ice);text-decoration-color:var(--acc)}
+html.js.narrow #home .acts .tk-alt,html.js.flat #home .acts .tk-alt{display:none}
+html.js.narrow .tk-q,html.js.flat .tk-q,html.js.mid .tk-q{font-size:12.5px}
+html.js:not(.narrow):not(.tab) #home .col{width:40%}
+html.js.mid:not(.tab) #home .col{width:44%}
+html.js.flat:not(.tab):not(.narrow) #home .col{width:47%}
+html.js:not(.narrow):not(.tab) #home .name{font-size:clamp(38px,min(5.8vw,13vh),100px)}
+html.js.short:not(.narrow):not(.tab) #home .name{font-size:clamp(38px,min(5.8vw,11vh),90px)}
+@media (max-width:1300px){ html.js #home .val small{display:block;margin:2px 0 0;font-size:10px} }
+@media (max-width:1399px){ html.js:not(.narrow):not(.tab) #home .acts .brk{display:none} }
+.pv{--ink:#05070d;--ice:#e8f1ff;--mut:rgba(232,241,255,.66);--dim:rgba(232,241,255,.42);--hair:rgba(232,241,255,.14);--acc:#ff7744;--px:28px;
+  position:fixed;inset:0;z-index:60;display:none;background:rgba(3,5,11,.68);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.pv.open{display:block}
+.pv .pwrap{position:absolute;transform-origin:0 0}
+.pv .pane{width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(232,241,255,.2);border-radius:16px;outline:0;
+  background:linear-gradient(180deg,#05070d,#070b1a 70%,#05070d);color:var(--ice);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;font-size:16px;line-height:normal;-webkit-font-smoothing:antialiased;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.pv.open .pane{animation:pgrow .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pgrow{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.pv.tk-sheet .pane{border-radius:var(--rad,0px);border-color:transparent;box-shadow:none}
+.pv .pane button{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.pv .pane input,.pv .pane select{font:inherit;color:inherit}
+.pv .pane :focus-visible{outline:1px solid var(--acc);outline-offset:3px}
+.pv .pane p{margin:0}
+
+.pv .phead{flex:none;display:flex;align-items:center;gap:14px;height:52px;padding:0 14px 0 var(--px)}
+.pv .ptitle{font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin:0;white-space:nowrap}
+.pv .ptitle i{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.pv .pane .px{margin-left:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap;border:1px solid var(--hair);border-radius:999px;padding:7px 12px;line-height:1.3;transition:color .25s,border-color .25s}
+.pv .pane .px:hover{color:var(--ice);border-color:var(--ice)}
+.pv .pstrand{flex:none;position:relative;height:46px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);overflow:hidden}
+.pv .pstrand canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv .pstatus{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:9px;padding:0 44px 0 var(--px);color:var(--mut);background:linear-gradient(90deg,#05070d 62%,rgba(5,7,13,0));white-space:nowrap}
+.pv .pstatus i{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s}
+.pv[data-state=listening] .pstatus i,.pv[data-state=speaking] .pstatus i{background:var(--acc)}
+.pv[data-state=thinking] .pstatus i{animation:pblink 1.1s ease-in-out infinite}
+@keyframes pblink{50%{opacity:.25}}
+
+.pv .pbody{flex:1;min-height:0;display:flex}
+.pv .cvoice{flex:0 0 300px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;border-right:1px solid var(--hair);text-align:center}
+.pv .cvoice .or{position:absolute;right:-15px;top:50%;width:30px;margin-top:-13px;line-height:26px;text-align:center;background:#070b1a;font-size:9.5px}
+.pv .pane .bigmic{position:relative;width:104px;height:104px;border-radius:50%;border:1px solid rgba(232,241,255,.7);display:grid;place-items:center;margin-bottom:16px;transition:background .25s,border-color .25s}
+.pv .bigmic svg{width:30px;height:30px;stroke:var(--acc);transition:stroke .25s}
+.pv .bigmic::before{content:"";position:absolute;inset:-11px;border-radius:50%;border:1px solid var(--acc);animation:pbreathe 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes pbreathe{0%,100%{transform:scale(.97);opacity:.4}50%{transform:scale(1.06);opacity:.9}}
+.pv .pane .bigmic:hover{background:var(--ice);border-color:var(--ice)}
+.pv .bigmic:hover svg{stroke:var(--ink)}
+.pv[data-state=listening] .bigmic{border-color:var(--acc)}
+.pv .cv-t{font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.pv .cv-i{font-size:12.5px;line-height:1.5;color:var(--dim);max-width:24ch;margin-top:6px!important}
+
+.pv .pmain{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+.pv.start .pmain{justify-content:center}
+.pv .mt{font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:26px;letter-spacing:-.02em;line-height:1.15;padding:0 var(--px)}
+.pv .calm{display:none;font-size:12.5px;line-height:1.5;color:var(--mut);padding:8px var(--px) 0}
+.pv .log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px var(--px) 10px;scrollbar-width:thin;scrollbar-color:rgba(232,241,255,.18) transparent;position:relative}
+.pv .turn{margin:0 0 24px;animation:prise .45s ease both}
+@keyframes prise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pv .turn .who{margin:0 0 8px;display:block}
+.pv .turn.q{padding-top:20px;border-top:1px solid var(--hair);margin-bottom:16px}
+.pv .log>.turn.q:first-child{border-top:0;padding-top:0}
+.pv .turn.q p{font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:21px;line-height:1.3;letter-spacing:-.015em;overflow-wrap:anywhere}
+.pv .turn.a .body{font-size:14.5px;line-height:1.7;color:rgba(232,241,255,.8);overflow-wrap:anywhere;max-width:74ch}
+.pv .turn.a .body p{margin:0 0 10px}
+.pv .turn.a .body ul{margin:0 0 12px;padding:0;list-style:none}
+.pv .turn.a .body li{position:relative;padding-left:16px;margin:0 0 6px}
+.pv .turn.a .body li::before{content:"";position:absolute;left:0;top:.82em;width:7px;height:1px;background:var(--dim)}
+.pv .turn.a .body strong{font-weight:500;color:var(--ice)}
+.pv .turn.a .s{transition:color .3s}
+.pv .turn.a.speaking .s{color:var(--dim)}
+.pv .turn.a.speaking .s strong{color:inherit}
+.pv .turn.a.speaking .s.on,.pv .turn.a.speaking .s.on strong{color:var(--ice)}
+.pv .turn.a.speaking .s.done{color:rgba(232,241,255,.7)}
+.pv .dots{display:inline-flex;gap:6px;padding:8px 0}
+.pv .dots i{width:4px;height:4px;border-radius:50%;background:var(--mut);animation:pdot 1.2s ease-in-out infinite}
+.pv .dots i:nth-child(2){animation-delay:.15s}
+.pv .dots i:nth-child(3){animation-delay:.3s}
+@keyframes pdot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.pv .src{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;align-items:center;padding:0;list-style:none}
+.pv .src li{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--hair);border-radius:999px;padding:4px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv .src li.cap{border:0;padding:0 4px 0 0;text-transform:uppercase;letter-spacing:.14em}
+.pv .near{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.pv .interim{flex:none;padding:0 var(--px);font-family:Outfit,system-ui,sans-serif;font-weight:300;font-size:18px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere}
+.pv .interim:not(:empty){padding-top:10px;padding-bottom:6px}
+.pv .interim .ph{color:var(--dim)}
+.pv .sugg{flex:none;padding:12px var(--px) 0}
+.pv.chat .sugg{border-top:1px solid var(--hair);display:flex;align-items:center;gap:16px}
+.pv.chat .sugg .cap{margin:0;flex:none}
+.pv.chat .pchips{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--px));padding:1px var(--px) 1px 1px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.pv.chat .pchips::-webkit-scrollbar{display:none}
+.pv.chat .chip{flex:none}
+.pv .sugg .cap{display:block;margin:0 0 9px}
+.pv.start .sugg .cap{display:none}
+.pv.start .sugg{padding-top:18px}
+.pv .pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pv .pane .chip{font-size:12.5px;font-weight:300;line-height:1.2;color:var(--mut);border:1px solid var(--hair);border-radius:999px;padding:8px 13px;text-align:left;transition:color .2s,border-color .2s;white-space:nowrap}
+.pv .pane .chip:hover{color:var(--ice);border-color:rgba(232,241,255,.55)}
+.pv .notice{flex:none;font-size:12px;line-height:1.5;color:var(--mut);padding:8px var(--px) 0}
+.pv .notice:empty{display:none}
+.pv .pask{flex:none;display:flex;align-items:center;gap:12px;padding:12px var(--px) 8px}
+.pv.start .pask{padding-top:20px}
+.pv .pask input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(232,241,255,.3);border-radius:0;padding:11px 0;font-size:16px;font-weight:300;color:var(--ice);outline:0;transition:border-color .2s}
+.pv .pask input::placeholder{color:var(--dim);opacity:1}
+.pv .pask input:focus{border-bottom-color:var(--acc)}
+.pv .pane .pask input:focus-visible{outline:0}
+.pv .pane .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);display:grid;place-items:center;color:var(--mut);transition:color .2s,border-color .2s,opacity .2s;flex:none}
+.pv .ic svg{width:16px;height:16px}
+.pv .pane .ic:hover{color:var(--ice);border-color:rgba(232,241,255,.5)}
+.pv .pane .ic[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+.pv .pane .ic:disabled{opacity:.35;cursor:default}
+.pv .pane .mic2{border-color:rgba(232,241,255,.4);position:relative}
+.pv .mic2 svg{width:18px;height:18px;stroke:var(--acc)}
+.pv[data-state=listening] .mic2{border-color:var(--acc)}
+.pv[data-state=listening] .mic2::after,.pv[data-state=listening] .bigmic::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--acc);animation:pring 1.8s ease-out infinite;pointer-events:none}
+@keyframes pring{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.22)}}
+.pv .pane .send{border-color:rgba(232,241,255,.4);color:var(--ice)}
+.pv #p-mute .off{display:none}
+.pv #p-mute[aria-pressed=true] .on{display:none}
+.pv #p-mute[aria-pressed=true] .off{display:block}
+.pv .tools{flex:none;position:relative;display:flex;align-items:center;gap:8px 18px;padding:0 var(--px) 12px;min-height:50px}
+.pv .tools .right{margin-left:auto;display:flex;gap:8px}
+.pv .pane .switch{display:flex;align-items:center;gap:9px;height:38px;color:var(--mut);white-space:nowrap}
+.pv .switch .track{width:30px;height:16px;border-radius:999px;border:1px solid rgba(232,241,255,.35);position:relative;transition:border-color .2s;flex:none}
+.pv .switch .track::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--dim);transition:transform .2s,background .2s}
+.pv .pane .switch[aria-checked=true]{color:var(--ice)}
+.pv .switch[aria-checked=true] .track{border-color:var(--acc)}
+.pv .switch[aria-checked=true] .track::after{transform:translateX(14px);background:var(--acc)}
+.pv .switch .mono{color:inherit;font-size:9.5px;letter-spacing:.1em}
+.pv .vset{display:none;position:absolute;right:var(--px);bottom:calc(100% - 2px);z-index:3;align-items:center;gap:8px 20px;flex-wrap:wrap;background:#0a0f20;border:1px solid rgba(232,241,255,.22);border-radius:12px;padding:8px 16px;max-width:calc(100% - 2*var(--px))}
+.pv .vset.open{display:flex}
+.pv .field{display:flex;align-items:center;gap:10px}
+.pv .field select{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:6px 18px 6px 0;font-size:12.5px;font-weight:300;color:var(--mut);max-width:170px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,rgba(232,241,255,.5) 50%),linear-gradient(135deg,rgba(232,241,255,.5) 50%,transparent 50%);background-position:calc(100% - 7px) 55%,calc(100% - 3px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.pv .field select option{background:#0a0f20;color:var(--ice)}
+.pv .field input[type=range]{-webkit-appearance:none;appearance:none;width:90px;height:20px;background:transparent;margin:0}
+.pv .field input[type=range]::-webkit-slider-runnable-track{height:1px;background:rgba(232,241,255,.35)}
+.pv .field input[type=range]::-moz-range-track{height:1px;background:rgba(232,241,255,.35)}
+.pv .field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:var(--ice);margin-top:-5px}
+.pv .field input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ice)}
+.pv .field output{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10.5px;color:var(--mut);min-width:30px}
+.pv .pfoot{flex:none;border-top:1px solid var(--hair);padding:10px var(--px) 12px;font-size:11.5px;line-height:1.55;color:var(--dim)}
+.pv .pfoot b{font-weight:400;color:var(--mut)}
+.pv .pfoot a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--hair);white-space:nowrap;margin-left:6px}
+.pv .pfoot a:hover{color:var(--ice);border-bottom-color:var(--acc)}
+
+/* states */
+.pv.chat .cvoice,.pv.chat .mt,.pv.chat .calm,.pv.start .log,.pv.start .mic2{display:none}
+.pv.voff .cvoice,.pv.no-rec .cvoice{display:none}
+.pv.voff .mic2,.pv.no-rec .mic2,.pv.voff #p-hands,.pv.no-rec #p-hands,.pv.voff .right,.pv.voff .privacy,.pv.no-rec .privacy{display:none}
+.pv.no-tts #p-mute,.pv.no-tts #p-gear,.pv.no-tts .vset,.pv.no-tts #p-stop{display:none}
+.pv.no-rec.start:not(.voff) .calm{display:block}
+.pv.start.voff .mt,.pv.start.no-rec .mt,.pv.start.voff .calm,.pv.start.no-rec .calm,.pv.start.voff .sugg,.pv.start.no-rec .sugg,.pv.start.voff .pask,.pv.start.no-rec .pask,.pv.start.voff .notice,.pv.start.no-rec .notice{max-width:680px;width:100%;margin-left:auto;margin-right:auto}
+
+/* phone sheet */
+.pv.tk-sheet{--px:20px}
+.pv.tk-sheet .phead{height:50px;padding-right:12px}
+.pv.tk-sheet .pstrand{height:38px}
+.pv.tk-sheet .pbody{flex-direction:column}
+.pv.tk-sheet .cvoice{flex:none;flex-direction:row;justify-content:flex-start;gap:22px;padding:24px var(--px) 26px 30px;border-right:0;border-bottom:1px solid var(--hair);text-align:left}
+.pv.tk-sheet .cvoice .or{right:auto;left:50%;top:auto;bottom:-13px;margin:0 0 0 -15px}
+.pv.tk-sheet .bigmic{width:84px;height:84px;margin:0}
+.pv.tk-sheet .bigmic svg{width:26px;height:26px}
+.pv.tk-sheet .cv-t{font-size:24px}
+.pv.tk-sheet.start .pmain{justify-content:flex-start;padding-top:26px}
+.pv.tk-sheet.start.voff .pmain,.pv.tk-sheet.start.no-rec .pmain{padding-top:30px}
+.pv.tk-sheet .mt{font-size:22px}
+.pv.tk-sheet .turn.q p{font-size:19px}
+.pv.tk-sheet .interim{font-size:16px}
+.pv.tk-sheet.chat .sugg .cap{display:none}
+.pv.tk-sheet.chat .pchips{margin:0 calc(-1*var(--px));padding:1px var(--px)}
+.pv.tk-sheet .chip{flex:none}
+.pv.tk-sheet .tools{gap:8px 12px}
+.pv.tk-sheet .tools .right{gap:6px}
+.pv.tk-sheet .ic{width:36px;height:36px}
+.pv.tk-sheet .pfoot{font-size:10.5px;line-height:1.5;padding-bottom:14px}
+.pv.tk-sheet .vset{left:var(--px);right:var(--px);justify-content:space-between}
+.pv.tk-sheet .vset .field>.mono{display:none}
+.pv.tk-sheet .field select{max-width:140px}
+
+.pv .turn .who{font-weight:400}
+.pv .pwrap{left:50%;top:50%;width:min(920px,92%);height:min(640px,88%);transform:translate(-50%,-50%);transform-origin:50% 50%}
+.pv.tk-sheet .pwrap,.pv.tk-full .pwrap{left:0;top:0;width:100%;height:100%;transform:none}
+.pv.tk-full .pane{border-radius:0;border-color:transparent;box-shadow:none}
+/* follow-ups wrap onto at most two rows; the engine leaves out chips that do not fit this box */
+.pv.chat .sugg{align-items:flex-start}
+.pv.chat .sugg .cap{padding-top:11px}
+.pv.chat .pchips,.pv.tk-sheet.chat .pchips{flex-wrap:wrap;overflow:hidden;max-height:76px;margin:0;padding:1px;-webkit-mask-image:none;mask-image:none}
+.pv .pfoot a{margin-left:4px}
+/* short laptop screens: smaller header and controls, more room for the transcript */
+@media (max-height:760px){
+  .pv:not(.tk-sheet) .pwrap{height:min(660px,calc(100% - 24px))}
+  .pv:not(.tk-sheet) .phead{height:44px}
+  .pv:not(.tk-sheet) .pstrand{height:34px}
+  .pv:not(.tk-sheet).chat .log{padding-top:14px}
+  .pv:not(.tk-sheet).chat .sugg{padding-top:8px}
+  .pv:not(.tk-sheet).chat .pask{padding:4px var(--px) 2px}
+  .pv:not(.tk-sheet).chat .tools{min-height:42px;padding-bottom:6px}
+  .pv:not(.tk-sheet) .pfoot{display:flex;flex-wrap:wrap;gap:0 16px;padding:7px var(--px) 8px;font-size:10.5px}
+}
+/* small phones: a tighter opening view, and it scrolls rather than run under the footer */
+.pv.tk-sheet.start .pmain{overflow-y:auto}
+@media (max-height:700px){
+  .pv.tk-sheet .cvoice{padding:16px var(--px) 18px 28px;gap:18px}
+  .pv.tk-sheet .bigmic{width:64px;height:64px}
+  .pv.tk-sheet .bigmic svg{width:22px;height:22px}
+  .pv.tk-sheet .cv-t{font-size:21px}
+  .pv.tk-sheet.start .pmain{padding-top:18px}
+  .pv.tk-sheet .mt{font-size:20px}
+  .pv.tk-sheet.start .sugg{padding-top:12px}
+  .pv.tk-sheet .pchips{gap:6px}
+  .pv.tk-sheet .chip{padding:6px 11px;font-size:12px}
+  .pv.tk-sheet.start .pask{padding-top:8px}
+  .pv.tk-sheet .pfoot{padding:8px var(--px) 10px;font-size:10px}
+}
+@media (max-width:380px){
+  .pv.tk-sheet .tools{gap:8px 10px}
+  .pv.tk-sheet .tools .right{gap:5px}
+  .pv.tk-sheet .ic{width:32px;height:32px}
+  .pv.tk-sheet .switch{gap:7px}
+  .pv.tk-sheet .switch .mono{letter-spacing:.06em}
+}
+/* phone held sideways: full screen, two columns, one row of follow-ups */
+.pv.tk-full{--px:22px}
+.pv.tk-full .phead{height:40px}
+.pv.tk-full .pstrand{height:28px}
+.pv.tk-full .cvoice{flex-basis:210px;padding:8px}
+.pv.tk-full .bigmic{width:68px;height:68px;margin-bottom:6px}
+.pv.tk-full .bigmic svg{width:22px;height:22px}
+.pv.tk-full .cv-t,.pv.tk-full .mt{font-size:20px}
+.pv.tk-full .cv-i{font-size:11.5px;margin-top:2px!important}
+.pv.tk-full .pmain{overflow-y:auto}
+.pv.tk-full.start .sugg{padding-top:10px}
+.pv.tk-full.start .pask{padding-top:6px}
+.pv.tk-full .pchips{gap:6px}
+.pv.tk-full .chip{padding:6px 11px;font-size:12px}
+.pv.tk-full.chat .pchips{max-height:30px}
+.pv.tk-full.chat .log{padding-top:10px}
+.pv.tk-full .turn.q p{font-size:17px}
+.pv.tk-full .pask{padding:2px var(--px) 0}
+.pv.tk-full .pask input{padding:7px 0}
+.pv.tk-full .tools{min-height:40px;padding-bottom:4px}
+.pv.tk-full .ic{width:32px;height:32px}
+.pv.tk-full .switch{height:32px}
+.pv.tk-full .pfoot{display:flex;flex-wrap:wrap;gap:0 14px;padding:5px var(--px) 6px;font-size:10px}
+@media (prefers-reduced-motion:reduce){
+  .pv *,.pv *::before,.pv *::after{animation:none!important;transition:none!important}
+  .pv .dots i{opacity:.7}
+  .pv .bigmic::before{opacity:.8}
+  .tk-q,.tk-q span,.tk-q svg,.tk-ring,.tk-f path{transition:none}
+  .tk-btn .tk-pulse{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -469,6 +746,7 @@ html.js.narrow .d-h{font-size:27px}
   <nav class="rail" aria-label="Jump to">
     <a href="#home">Home</a><a href="#stop-2026" aria-label="2026"><span class="c">20</span>26</a><a href="#stop-2023" aria-label="2023"><span class="c">20</span>23</a><a href="#stop-2022" aria-label="2022"><span class="c">20</span>22</a><a href="#stop-2021" aria-label="2021"><span class="c">20</span>21</a><a href="#stop-2020" aria-label="2020"><span class="c">20</span>20</a><a href="#stop-2019" aria-label="2019"><span class="c">20</span>19</a><a href="#stop-2017" aria-label="2017"><span class="c">20</span>17</a><a href="#stop-2015" aria-label="2015"><span class="c">20</span>15</a><a href="#more">More</a>
   </nav>
+  <button class="world talkpill" id="talkpill" type="button" aria-haspopup="dialog" aria-label="Talk to my résumé: ask a question out loud or by typing"><i></i>Talk</button>
   <a class="world" href="/world.html" aria-label="Open the 3D world version of this portfolio">3D world ↗</a>
 </header>
 
@@ -496,9 +774,32 @@ html.js.narrow .d-h{font-size:27px}
         <a class="lnk" href="https://www.linkedin.com/in/nareshnavinash/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="lnk" href="https://medium.com/@nareshnavinash" target="_blank" rel="noopener">Medium ↗</a>
         <i class="brk"></i>
+        <a class="lnk tk-alt" href="/talk.html">Talk to my résumé →</a>
         <a class="lnk" href="/profile.html">Résumé page</a>
         <a class="lnk" href="/world.html">3D world ↗</a>
       </div>
+    </div>
+    <div class="talk" id="talk">
+      <button type="button" class="tk-btn" id="tk-btn" aria-haspopup="dialog" aria-label="Talk to me: ask about my work, out loud or by typing">
+        <svg class="tk-ic" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="tk-cr"><circle r="45.5"/></clipPath>
+            <clipPath id="tk-cc"><rect x="-14.5" y="-36" width="29" height="50" rx="14.5"/></clipPath>
+            <linearGradient id="tk-lg" gradientUnits="userSpaceOnUse" x1="-84" y1="0" x2="-46" y2="0"><stop offset="0" stop-color="#b9b4ff" stop-opacity="0"/><stop offset="1" stop-color="#b9b4ff" stop-opacity=".75"/></linearGradient>
+          </defs>
+          <path class="tk-lead" d="M-84 0H-46" stroke="url(#tk-lg)"/>
+          <circle class="tk-bg" r="46"/>
+          <g class="tk-f" clip-path="url(#tk-cr)"><path stroke="#8fd6ea"/><path stroke="#cfdcff"/><path stroke="#ff7744"/><path stroke="#b9b4ff"/><path stroke="#86e0d2"/></g>
+          <rect class="tk-cap" x="-14.5" y="-36" width="29" height="50" rx="14.5"/>
+          <g class="tk-w" clip-path="url(#tk-cc)"><path stroke="#8fd6ea"/><path stroke="#cfdcff"/><path stroke="#ff7744"/><path stroke="#b9b4ff"/><path stroke="#86e0d2"/><path stroke="#9fd8ff"/></g>
+          <rect class="tk-capo" x="-14.5" y="-36" width="29" height="50" rx="14.5"/>
+          <path class="tk-stand" d="M-22 3a22 22 0 0 0 44 0M0 25v12M-10 37h20"/>
+          <circle class="tk-ring" r="46"/>
+          <circle class="tk-pulse" r="46"/>
+        </svg>
+        <span class="tk-t">Talk to me</span>
+      </button>
+      <button type="button" class="tk-q" id="tk-q" aria-haspopup="dialog" data-q="what are you building at Picari"><span id="tk-qt">“What are you building at Picari?”</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h17M12.5 .8 17 5l-4.5 4.2"/></svg></button>
     </div>
     <nav class="tl" aria-label="Career timeline, 2015 to today">
       <p class="mono cap" style="margin:0">Career at a glance <span class="accent">/</span> 2015 → today <span class="accent">/</span> management years marked</p>
@@ -964,6 +1265,77 @@ html.js.narrow .d-h{font-size:27px}
     <div id="d-groups"></div>
     <div class="d-sec"><div class="mono">Stack</div><ul class="chips" id="d-chips" style="margin-top:12px"></ul></div>
   </div>
+</div>
+
+<div class="pv start" id="pv" data-state="idle">
+ <div class="pwrap" id="pwrap">
+  <div class="pane" id="pane" role="dialog" aria-modal="true" aria-labelledby="pvt" tabindex="-1">
+    <header class="phead">
+      <h2 class="ptitle"><i></i><span id="pvt">Talk to Naresh’s résumé</span></h2>
+      <button type="button" class="px" id="pvx" aria-label="Close the conversation">Close ✕</button>
+    </header>
+    <div class="pstrand">
+      <canvas id="p-strand" aria-hidden="true"></canvas>
+      <p class="pstatus mono" role="status" aria-live="polite"><i></i><span id="p-statustext">Ready</span></p>
+    </div>
+    <div class="pbody">
+      <section class="cvoice" aria-label="Talk">
+        <button type="button" class="bigmic" id="p-mic" aria-label="Start talking" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+        </button>
+        <div>
+          <p class="cv-t">Tap to talk</p>
+          <p class="cv-i">Ask out loud and hear the answer.</p>
+        </div>
+        <span class="or mono" aria-hidden="true">or</span>
+      </section>
+      <section class="pmain" aria-label="Conversation">
+        <p class="mt" id="p-mt">Or just type or pick a question</p>
+        <p class="calm" id="p-calm"></p>
+        <div class="log" id="p-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversation transcript"></div>
+        <p class="interim" id="p-interim" aria-hidden="true"></p>
+        <div class="sugg">
+          <span class="cap mono" id="p-suggcap">Try asking</span>
+          <div class="pchips" id="p-chips" role="group" aria-label="Suggested questions"><button type="button" class="chip" data-q="tell me about yourself">Tell me about yourself</button><button type="button" class="chip" data-q="what are you building at Picari">What are you building at Picari?</button><button type="button" class="chip" data-q="what did you do at TestGorilla">What did you do at TestGorilla?</button><button type="button" class="chip" data-q="what's your AI experience">What’s your AI experience?</button><button type="button" class="chip" data-q="how do you scale teams">How do you scale teams?</button><button type="button" class="chip" data-q="why should we hire you">Why should we hire you?</button></div>
+        </div>
+        <p class="notice" id="p-notice" role="status" aria-live="polite"></p>
+        <form class="pask" id="p-ask" autocomplete="off">
+          <button type="button" class="ic mic2" id="p-mic2" aria-label="Start talking" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+          </button>
+          <input id="p-q" type="text" placeholder="Type a question…" aria-label="Type a question" maxlength="240" enterkeyhint="send">
+          <button class="ic send" type="submit" aria-label="Send question">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+          </button>
+        </form>
+        <div class="tools">
+          <button class="switch" id="p-voff" type="button" role="switch" aria-checked="false" aria-label="Voice off: plain chat, nothing read aloud"><span class="track"></span><span class="mono">Voice off</span></button>
+          <button class="switch" id="p-hands" type="button" role="switch" aria-checked="false" aria-label="Hands-free: reopen the microphone after each answer"><span class="track"></span><span class="mono">Hands-free</span></button>
+          <div class="right">
+            <button class="ic" id="p-mute" type="button" aria-pressed="false" aria-label="Mute spoken answers">
+              <svg class="on" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6zM11 5.8a3.2 3.2 0 0 1 0 4.4M12.8 4a5.7 5.7 0 0 1 0 8"/></svg>
+              <svg class="off" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6zM11 6l3.5 4M14.5 6 11 10"/></svg>
+            </button>
+            <button class="ic" id="p-stop" type="button" aria-label="Stop" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="7" height="7" rx="1"/></svg>
+            </button>
+            <button class="ic" id="p-gear" type="button" aria-expanded="false" aria-controls="p-vset" aria-label="Voice settings">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 5h6M11.5 5h2M2.5 11h2M7.5 11h6"/><circle cx="10" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/></svg>
+            </button>
+          </div>
+          <div class="vset" id="p-vset">
+            <label class="field"><span class="mono">Voice</span><select id="p-voice" aria-label="Voice"><option value="">Browser default</option></select></label>
+            <label class="field"><span class="mono">Speed</span><input id="p-rate" type="range" min="0.8" max="1.4" step="0.1" value="1" aria-label="Speaking speed"><output id="p-rateout">1.0×</output></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="pfoot">
+      <p id="p-ainote">Answers are generated by an AI model from Naresh’s résumé and can be wrong. <a href="/talk.html" id="p-full">Open full page →</a></p>
+      <p class="privacy" id="p-privacy">Your browser turns speech into text. In Chrome, that audio is sent to Google’s speech service.</p>
+    </footer>
+  </div>
+ </div>
 </div>
 
 <script>
@@ -2497,7 +2869,7 @@ const ST = [-.9, -.4, .1, .6, 1.1], FAN = [-.9, -.46, -.45, .6, 1.1];
 const SC = [
   { st: FAN, w: .03, N: 2, braid: .04, bell: [.05, .6],
     s: [.6, .43, .26, .09, -.09, -.26, -.43, -.6].map((o, i) => ({ y: [0, 0, 0, o, o], hue: H4[i % 4], ac: i ? 0 : 1 })),
-    tags: [{ k: 0, x: -.9, s: 'u', h: '2015<b class="w">One origin</b>', p: 1 }, { k: 0, x: .58, s: 'u', h: /* gen:home-tag-now */"<span class=\"w\">2026–now</span><span class=\"n\">Today</span><b>Picari</b>"/* /gen:home-tag-now */, c: 'a', p: 1 }]
+    tags: [{ k: 0, x: .58, s: 'u', h: /* gen:home-tag-now */"<span class=\"w\">2026–now</span><span class=\"n\">Today</span><b>Picari</b>"/* /gen:home-tag-now */, c: 'a', p: 1 }]
       .concat(/* gen:home-tags */[["2023–26","TestGorilla"],["2022–23","TestGorilla"],["2021–22","Hopin"],["2020–21","Vue.ai"],["2019–20","WeInvest"],["2017–19","Freshworks"],["2015–17","Cognizant"]]/* /gen:home-tags */.map((r, i) => ({ k: i + 1, x: .58, s: 'u', h: `${r[0]}<b>${r[1]}</b>`, p: 2 }))) },
   // Picari: three services braid into one product; the customer's assistant joins over MCP
   { st: [-.9, -.55, 0, .62, 1.1], w: .1, N: 6, braid: .19, bell: [.1, .75], bellC: [.15, .7], acX: [.15, .75], warm: 1, glint: 1,
@@ -2871,6 +3243,61 @@ function buildTags() {
   });
 }
 
+/* ---------- "Talk to me": icon at the origin of the home fan ---------- */
+const talkEl = $('#talk'), tkBtn = $('#tk-btn'), tkT = tkBtn.querySelector('.tk-t'), tkQ = $('#tk-q'), tkQt = $('#tk-qt'), pill = $('#talkpill');
+const O8 = [.6, .43, .26, .09, -.09, -.26, -.43, -.6];
+function layoutHome(barH, slotH) {
+  const f = fStop[0], s = SC[0], pad = parseFloat(getComputedStyle($('.bar')).paddingLeft) || 20;
+  let R, ox, oy, colR;
+  if (stack) {
+    // phone and portrait tablet: the fan is on top; the icon sits in its upper left with the label and a question under it
+    R = tab ? 38 : 28; ox = Math.round(W * .3); colR = pad;
+    oy = barH + Math.round(Math.max(R + 6, Math.min(slotH * .36, slotH - R - (tab ? 100 : 88))));
+  } else {
+    // desktop: the icon moves toward the centre of the screen, and the fan runs from it to the labels on the right
+    R = flat ? 26 : clamp(Math.round(W * .03), 28, 43);
+    const cw = W * (flat ? .47 : W < 1100 ? .44 : .4), hh = H - barH - (flat ? 0 : 100), lx = W - clamp(W * .18, 150, 260);
+    colR = cw - 30; ox = Math.round(Math.max(W * .48, cw + R + (flat ? 36 : W < 1100 ? 44 : 64)));
+    f.S = Math.min((lx - ox) / 1.48, hh * .56); f.cx = ox + .9 * f.S; f.cy = oy = Math.round(barH + hh * .5);
+  }
+  const big = R >= 40, gap = big ? 18 : R >= 34 ? 13 : 8;
+  talkEl.style.setProperty('--r', R + 'px'); talkEl.style.setProperty('--tg', gap + 'px'); talkEl.style.setProperty('--tf', (big ? 26 : R >= 34 ? 22 : 18) + 'px');
+  talkEl.style.transform = `translate(${ox}px,${oy}px)`;
+  const qw = Math.round(clamp(2 * (ox - colR - 12), 150, 290)), qTop = R + gap + tkT.offsetHeight + (big ? 12 : 7);
+  tkQ.style.maxWidth = qw + 'px'; tkQ.style.top = qTop + 'px';
+  // the strands leave the ring's edge as a loose bundle and fan out to the labels; the lowest one stays clear of the label and the question
+  const u = f.S * AX, oxN = (ox - f.cx) / u, oyN = (f.cy - oy) / (YS * f.S), edge = oxN + R / u, fe = stack ? (W * .74 - f.cx) / u : .5;
+  const bun = R * .42, low = oy + bun + s.w * f.S * WSC + 4, drop = f.cy + .6 * YS * f.S - oy - bun;
+  const corners = [[ox + tkT.offsetWidth / 2 + 10, oy + R + gap - 2], [ox + qw / 2 + 10, oy + qTop - 2]];
+  let fs = edge + .01;
+  for (let i = 0; i < 45 && corners.some(c => low + sstep(fs, fe, (c[0] - f.cx) / u) * drop > c[1]); i++) fs += (fe - edge) / 50;
+  s.st = [oxN, oxN + .005, fs, fe, Math.max(fe + .5, 1.1)]; s.ST.set(s.st);
+  for (let k = 0; k < NK; k++) { const o = O8[k < 8 ? k : 0], y0 = oyN + o * bun / (.6 * YS * f.S); s.Y.set([y0, y0, y0, o, o], k * 5); s.X0[k] = edge - .02; }
+  const tx = stack ? (W * .76 - f.cx) / u : .58; s.tags.forEach(t => { t.x = tx; });
+}
+// the icon's wave lines: the same drifting sine pairs as the strands, livelier while the button is hovered or focused
+const icF = Array.from(tkBtn.querySelectorAll('.tk-f path')), icW = Array.from(tkBtn.querySelectorAll('.tk-w path'));
+const WF1 = [1.1, 1.6, .9, 1.4, 1.9, 1.2], WF2 = [2.7, 3.3, 2.2, 3.8, 2.9, 3.5], WS1 = [.9, .7, 1.1, .8, .6, 1], WS2 = [1.3, -1.1, 1.6, -1.2, 1.5, -1];
+let icPh = 2.6, icE = 0, icHot = false, icT = 0;
+function wavePath(xa, xb, j, n, cy, gap, amp, pin, ph, N) {
+  let d = '';
+  for (let k = 0; k <= N; k++) {
+    const t = k / N, env = pin ? Math.sqrt(Math.sin(Math.PI * t)) : 1;
+    const y = env * (cy + (j - (n - 1) / 2) * gap + amp * (.66 * Math.sin(t * 6.2832 * WF1[j] - ph * WS1[j] + j * 1.7) + .34 * (1 + icE) * Math.sin(t * 6.2832 * WF2[j] - ph * WS2[j] + j * 2.9)));
+    d += (k ? 'L' : 'M') + (xa + (xb - xa) * t).toFixed(1) + ' ' + y.toFixed(1);
+  }
+  return d;
+}
+function drawIcon() {
+  for (let j = 0; j < icF.length; j++) icF[j].setAttribute('d', wavePath(-46, 46, j, 5, -5, 6.5, 4.6 * (1 + 1.3 * icE), 1, icPh * 1.4, 36));
+  for (let j = 0; j < icW.length; j++) icW[j].setAttribute('d', wavePath(-15, 15, j, 6, -11, 7.4, 2.5 * (1 + .5 * icE), 0, icPh * 1.6, 14));
+}
+drawIcon();
+tkBtn.addEventListener('pointerenter', () => { icHot = true; });
+tkBtn.addEventListener('pointerleave', () => { icHot = document.activeElement === tkBtn && tkBtn.matches(':focus-visible'); });
+tkBtn.addEventListener('focus', () => { icHot = tkBtn.matches(':focus-visible'); });
+tkBtn.addEventListener('blur', () => { icHot = false; });
+
 function layout() {
   // clientWidth, not innerWidth: with an always-visible scrollbar (mouse attached) innerWidth includes it and labels ran under it
   const w = Math.max(1, document.documentElement.clientWidth || window.innerWidth), h = Math.max(1, window.innerHeight);
@@ -2905,9 +3332,11 @@ function layout() {
   doc.classList.remove('fit1', 'fit2');
   const over = () => scenes.some(s => { const c = s.querySelector('.col'); return c.scrollHeight > c.clientHeight + 1; });
   if (over()) { doc.classList.add('fit1'); if (over()) doc.classList.add('fit2'); }
+  layoutHome(barH, slotH);
   buildTags();
   lastOp.fill(-1); lastTag.fill(-1);
   if (overlay === 'detail') layoutDetail();
+  if (overlay === 'talk') placeTalk();
   window.scrollTo(0, Pt * STEP);
   dirty = true;
 }
@@ -2972,8 +3401,9 @@ function frame(now) {
     time += dt / 1000;
   }
   if (overlay === 'detail') { tickDetail(now); if (!arrived || pulse.tail > 0) busy = true; }
-  // at rest the field only drifts: 30 fps is plenty; behind an open sheet it does not redraw at all
-  if (!reduced && (busy || (overlay !== 'sheet' && now - lastDraw >= 32))) dirty = true;
+  if (!reduced && !overlay && P < .5) { icE += ((icHot ? 1 : 0) - icE) * Math.min(1, dt * .0045); icPh += dt * .001 * (1 + 2.3 * icE); if (icHot || icE > .01 || now - icT >= 32) { icT = now; drawIcon(); } }
+  // at rest the field only drifts: 30 fps is plenty; behind an open sheet or the talk pane it does not redraw at all
+  if (!reduced && (busy || (overlay !== 'sheet' && overlay !== 'talk' && now - lastDraw >= 32))) dirty = true;
   if (dirty) { apply(); dirty = false; lastDraw = now; drew = true; }
 }
 function sizeCanvas() {
@@ -3025,6 +3455,18 @@ document.addEventListener('click', ev => {
 });
 $('#scrim').addEventListener('click', () => closeSheet());
 window.addEventListener('keydown', ev => {
+  if (overlay === 'talk') {
+    if (ev.key === 'Escape') { ev.preventDefault(); if (!(talkApi && talkApi.escape())) closeTalk(); }
+    else if (ev.key === 'Tab') {
+      const f = Array.from(paneEl.querySelectorAll('button,a[href],input,select,[tabindex="0"]')).filter(n => !n.disabled && n.getClientRects().length);
+      if (!f.length) { ev.preventDefault(); return; }
+      const first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (!paneEl.contains(a) || a === paneEl) { ev.preventDefault(); (ev.shiftKey ? last : first).focus(); }
+      else if (ev.shiftKey && a === first) { ev.preventDefault(); last.focus(); }
+      else if (!ev.shiftKey && a === last) { ev.preventDefault(); first.focus(); }
+    }
+    return;
+  }
   if (overlay) {
     const box = overlay === 'sheet' ? curSheet : detailEl;
     if (ev.key === 'Escape') { ev.preventDefault(); overlay === 'sheet' ? closeSheet() : closeDetail(); return; }
@@ -3073,6 +3515,69 @@ function openRoleSheet(id, from) {
   openSheet('sheet-role', from);
 }
 
+/* ---------- talk pane ----------
+   Its markup and styles are in this page. The conversation code (js/talk-engine.js, the same file /talk.html runs),
+   the AI module and the résumé data load when a visitor first reaches for it. */
+const pv = $('#pv'), paneEl = $('#pane'), pIn = $('#p-q'), pNote = $('#p-notice');
+const QS = [['What are you building at Picari?', 'what are you building at Picari'], ['How do you lead teams?', ''], ['What did you do at TestGorilla?', 'what did you do at TestGorilla'], ['Why AI agents as a team?', ''], ['Why should we hire you?', 'why should we hire you']];
+let talkApi = null, talkLoad = null, talkReturn = null, qi = 0;
+function loadTalk() {
+  if (talkLoad) return talkLoad;
+  const p = talkLoad = new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = '/js/talk-engine.js'; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error('talk-engine')); };
+    document.head.appendChild(s);
+  }).then(() => (talkApi = window.NareshTalk.create({ root: pv, prefix: 'p-', pane: true, isOpen: () => overlay === 'talk' })));
+  p.catch(() => { if (talkLoad === p) talkLoad = null; });
+  return p;
+}
+const warmTalk = () => { loadTalk().catch(() => {}); };
+function talkAsk(q, query) {
+  loadTalk().then(api => { if (overlay !== 'talk') return; api.show(true); if (q) api.ask(q, query || ''); },
+    () => { pNote.textContent = 'The conversation could not load. Check your connection and try again, or open the full page.'; });
+}
+function placeTalk() {
+  const w = window.innerWidth, h = window.innerHeight;
+  pv.classList.toggle('tk-sheet', w <= 600); pv.classList.toggle('tk-full', w > 600 && h <= 500);
+}
+function openTalk(q, from, query) {
+  if (overlay === 'sheet') closeSheet(); else if (overlay === 'detail') closeDetail();
+  if (overlay !== 'talk') {
+    talkReturn = from || document.activeElement; overlay = 'talk'; jump = null;
+    placeTalk(); pNote.textContent = '';
+    pv.classList.add('open'); document.body.style.overflow = 'hidden';
+    // the pane grows out of whatever was clicked
+    const r = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null, b = $('#pwrap').getBoundingClientRect();
+    paneEl.style.transformOrigin = r && r.width ? `${Math.round(r.left + r.width / 2 - b.left)}px ${Math.round(r.top + r.height / 2 - b.top)}px` : '';
+    (!pv.classList.contains('tk-sheet') && window.matchMedia('(hover:hover)').matches ? pIn : paneEl).focus({ preventScroll: true });
+  }
+  talkAsk(q, query);
+}
+function closeTalk() {
+  if (overlay !== 'talk') return;
+  overlay = null; pv.classList.remove('open'); document.body.style.overflow = ''; dirty = true;
+  if (talkApi) talkApi.show(false);
+  const shown = n => n && n.isConnected && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden';
+  const back = shown(talkReturn) ? talkReturn : shown(tkBtn) ? tkBtn : shown(pill) ? pill : null;
+  talkReturn = null;
+  if (back) back.focus({ preventScroll: true });
+}
+tkBtn.addEventListener('click', () => openTalk('', tkBtn));
+tkQ.addEventListener('click', () => openTalk(QS[qi][0], tkQ, QS[qi][1]));
+pill.addEventListener('click', () => openTalk('', pill));
+[tkBtn, tkQ, pill].forEach(b => { b.addEventListener('pointerenter', warmTalk); b.addEventListener('focus', warmTalk); b.addEventListener('touchstart', warmTalk, { passive: true }); });
+$('#pvx').addEventListener('click', closeTalk);
+pv.addEventListener('click', ev => { if (ev.target === pv) closeTalk(); });
+// until the conversation code has loaded, the pane's own controls queue what was asked
+$('#p-ask').addEventListener('submit', ev => { if (talkApi) return; ev.preventDefault(); const v = pIn.value.trim(); if (v) { pIn.value = ''; talkAsk(v); } });
+$('#p-chips').addEventListener('click', ev => { const c = ev.target.closest('.chip[data-q]'); if (c) talkAsk(c.textContent, c.dataset.q); });
+$('#p-mic').addEventListener('click', () => { if (!talkApi) loadTalk().then(() => { if (overlay === 'talk') $('#p-mic').click(); }, () => {}); });
+// the example question under the icon changes every few seconds; it holds still while hovered or focused, and with reduced motion
+setInterval(() => {
+  if (reduced || overlay || document.hidden || P > .3 || tkQ.matches(':hover') || document.activeElement === tkQ) return;
+  tkQ.classList.add('sw');
+  setTimeout(() => { qi = (qi + 1) % QS.length; tkQt.textContent = '\u201c' + QS[qi][0] + '\u201d'; tkQ.dataset.q = QS[qi][1]; tkQ.classList.remove('sw'); }, 380);
+}, 4200);
+
 /* ---------- detail view ---------- */
 const detailEl = $('#detail'), dSlot = $('#d-slot'), dSvg = $('#d-svg'), dLabs = $('#d-labs'), dSpark = $('#d-spark');
 const ROLE_ORDER = SC.map(s => s.role).filter(r => r && DATA[r]);
@@ -3099,7 +3604,7 @@ function closeDetail() {
   window.scrollTo(0, Pt * STEP);
   mFrom = m; mTo = 0; mStart = performance.now(); pulse.a = 0; dSpark.style.opacity = 0; dirty = true;
   const back = detailReturn && detailReturn.offsetParent !== null ? detailReturn : (scenes[Math.round(Pt)].querySelector('[data-detail]') || null);
-  if (back) setTimeout(() => back.focus({ preventScroll: true }), reduced ? 0 : 500);
+  if (back) setTimeout(() => { if (!overlay) back.focus({ preventScroll: true }); }, reduced ? 0 : 500);
 }
 function setRole(role) {
   curRole = role; D = DATA[role]; flowI = 0;
@@ -3355,7 +3860,7 @@ function startGL() {
 { let started = false; const go = () => { if (!started) { started = true; setTimeout(startGL, 0); } };
   try { new PerformanceObserver(l => { if (l.getEntries().some(e => e.name === 'first-contentful-paint')) go(); }).observe({ type: 'paint', buffered: true }); } catch (e) { requestAnimationFrame(() => requestAnimationFrame(go)); }
   setTimeout(go, 600); }
-window.__aurora = { DBG, setP: (v, textOnly) => { jump = null; P = Pt = clamp(v, 0, NS - 1); apply(textOnly); dirty = true; }, setForce: v => { force = v; }, scale: () => dpr, jumpTo, openDetail, closeDetail, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
+window.__aurora = { DBG, setP: (v, textOnly) => { jump = null; P = Pt = clamp(v, 0, NS - 1); apply(textOnly); dirty = true; }, setForce: v => { force = v; }, scale: () => dpr, jumpTo, openDetail, closeDetail, openTalk: (q, query) => openTalk(q || '', null, query), closeTalk, talk: () => talkApi, goStep, setFlow, setRole, state: () => ({ P, Pt, m, overlay, step, flowI, curRole }) };
 })();
 </script>
 </body>

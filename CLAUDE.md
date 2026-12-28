@@ -10,7 +10,8 @@ Portfolio site for Naresh Sekar: a self-contained homepage, an optional driveabl
 
 - `/` homepage: `sources/index.html`, a single self-contained "Aurora" page (inline CSS + one inline script, raw WebGL2, no imports). Edit it directly, except regions between `gen:NAME` markers: those are rewritten from `resume.json` by `npm run generate-home` (part of `prebuild`), so change `resume.json` or `scripts/generate-home.js` instead.
 - `/world.html`: optional 3D world, code in `sources/Game/`.
-- `/talk.html`: voice conversation page, `sources/talk.html` (self-contained, third Vite input). At runtime it imports `js/naresh-ai.mjs` and calls `createAsk()` (`ai/src/headless.js`), the chat pipeline without its DOM. Not linked from the homepage yet.
+- `/talk.html`: voice conversation page, `sources/talk.html` (markup and styles; third Vite input). The conversation itself is `js/talk-engine.js` (`NareshTalk.create()`), a classic script synced to `static/js/`; at runtime it imports `js/naresh-ai.mjs` and calls `createAsk()` (`ai/src/headless.js`), the chat pipeline without its DOM.
+- "Talk to me" on the homepage: the icon at the origin of the home fan, the rotating question under it and the TALK pill open a chat pane (`#pv`, markup and styles inline in `sources/index.html`). The pane loads the same `js/talk-engine.js` on first use (`create({ root, prefix: 'p-', pane: true })`), so behaviour changes go in that one file. `layoutHome()` places the icon and moves the fan's origin to it.
 - `/profile.html`: résumé page (`profile.html`, `js/`, `css/`), prerendered from `resume.json`.
 - See `REDESIGN-PLAN.md` for decisions and `IMPROVEMENT-PLAN.md` for the second round and open items.
 
