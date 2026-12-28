@@ -2872,7 +2872,8 @@ function buildTags() {
 }
 
 function layout() {
-  const w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+  // clientWidth, not innerWidth: with an always-visible scrollbar (mouse attached) innerWidth includes it and labels ran under it
+  const w = Math.max(1, document.documentElement.clientWidth || window.innerWidth), h = Math.max(1, window.innerHeight);
   // a phone's address bar showing or hiding changes only the height: resize the canvas, keep the layout and the scroll position
   if (coarse && w === W && Hs && Math.abs(h - Hs) <= 180) { H = h; sizeCanvas(); return; }
   W = w; H = Hs = h;
